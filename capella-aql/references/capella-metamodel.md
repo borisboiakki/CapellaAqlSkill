@@ -36,9 +36,12 @@ not listed here, **run `scripts/lookup.py`; never guess a name.**
 | `activity`, `behavior` | Low-level behaviour base classes | `ActivityEdge`, `ActivityNode`, `AbstractEvent` |
 | `re`, `libraries`, `sharedmodel` | Replicable elements, libraries | rarely queried |
 
-> **To verify in Capella:** the sub-packages (`deployment`, `communication`,
-> `datatype`, `datavalue`) are expected to be written with their own short
-> name. See check 3 in `verification/phase1-checks.md`.
+> **Verified in Capella 7.1.1:** sub-packages (`deployment`, `communication`,
+> `datatype`, `datavalue`) are written with their own short name:
+> `datavalue::LiteralNumericValue` works. The nested form
+> `information::datavalue::LiteralNumericValue` returns an **empty result
+> without any error**. A wrong type name fails silently in the same way, so
+> an unexpected empty result usually means a misspelled type.
 
 ## 2. Model structure (containment)
 
@@ -64,8 +67,13 @@ Inside an architecture (`la` shown; `ctx` and `pa` follow the same pattern):
 | `system` | the root component (derived) |
 
 **Practical rule:** do not walk the containment tree by hand. Use
-`self.eAllContents(la::LogicalComponent)` from a suitable root, or
-`la::LogicalComponent.allInstances()` *(availability depends on the context: see contexts.md, phase 2)*.
+`self.eAllContents(la::LogicalComponent)` from a suitable root (the model root,
+an architecture, a package or a component).
+**Do not use `allInstances()`**: in the Capella 7.1.1 Interpreter
+`la::LogicalComponent.allInstances()->size()` returns `0` on IFE (23 expected).
+To start from any element, climb to the root first, e.g.
+`self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)`
+*(eContainerOrSelf to be verified in phase 2)*.
 
 ## 3. Key navigation features (verified in Capella 7.0.1)
 
@@ -140,7 +148,7 @@ Components are placed in diagrams through parts. `part.type` (or `part.abstractT
 | `ownedPropertyValueGroups`, `appliedPropertyValueGroups` | property value groups |
 | `incomingTraces`*, `outgoingTraces`* | generic traces (`modellingcore::AbstractTrace`, with `sourceElement` / `targetElement`) |
 | `ownedExtensions` | viewpoint data (e.g. Requirements VP). **Not described by this index** |
-| `getLabel()`, `getFullLabel()` | operations available on every element |
+| `getLabel()`, `getFullLabel()` | operations available on every element; `getFullLabel()` returns the path, e.g. `/In-Flight Entertainment System/In-Flight Entertainment System/Logical Architecture/Logical Functions/Root Logical Function` (verified) |
 
 ## 4. Naming patterns worth knowing
 
@@ -156,7 +164,8 @@ Components are placed in diagrams through parts. `part.type` (or `part.abstractT
 
 ## 5. What this index does not cover
 
-- **Diagram elements** (Sirius `DDiagram`, `DNode`, `DEdge`…). In a diagram context `self` may be a
-  graphical element and the model element is `self.target` (phase 2: `contexts.md`).
+- **Diagram elements** (Sirius `DDiagram`, `DNode`, `DNodeContainer`, `DEdge`…). **Verified:** when the
+  selection is in a diagram, `self` is the graphical element (e.g. `diagram::DNodeContainer`) and the
+  model element is `self.target` (`aql:self.target.name` → the component's name). More in phase 2: `contexts.md`.
 - **Viewpoint extensions** (Requirements VP, Property Values VP, mass/performance VPs…), stored under `ownedExtensions`.
 - **Capella-specific AQL services** registered by M2Doc or the semantic browser (phase 2).

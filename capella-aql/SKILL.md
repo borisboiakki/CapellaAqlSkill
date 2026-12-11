@@ -19,7 +19,8 @@ grounds every query in the real Capella 7.0 / 7.1 metamodel (identical in both).
    diagram filter or style, semantic browser, M2Doc template)? What is `self`
    (a model element selected in the explorer, a diagram element, a template
    variable)? If unknown, assume the Interpreter view with a model element
-   selected, and say so.
+   selected, and say so. **Selection in a diagram:** `self` is the graphical
+   element (`diagram::DNodeContainer`, …); use `self.target` for the model element.
 2. **Resolve every type and feature with the lookup tool. Never guess.**
    Paths are relative to this skill's directory; the scripts work from any
    working directory (`python3 <skill-dir>/scripts/lookup.py …`):
@@ -40,7 +41,9 @@ grounds every query in the real Capella 7.0 / 7.1 metamodel (identical in both).
    - actors are components with `actor = true`; there is no Actor class;
    - `FunctionalExchange.source` / `.target` are usually ports (function = `source.eContainer()`),
      but activities themselves in Operational Analysis;
-   - `owned…` means stored in, not connected to.
+   - `owned…` means stored in, not connected to;
+   - never use `allInstances()` (returns 0 in the Capella Interpreter): use `eAllContents(type)` from a root;
+   - a misspelled type returns an **empty result without error**, so check names before trusting an empty result.
 5. **Answer** with the query in a code block, the context to paste it in, a
    one-line explanation of each navigation step, and any assumption you made.
 
