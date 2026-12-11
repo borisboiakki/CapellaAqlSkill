@@ -36,6 +36,7 @@ Without `--pretty` it prints one JSON object per expression: `expression`, `synt
 |---|---|---|
 | Model | one `.capella` file, loaded with Capella's generated model code | the session (model, libraries, `.aird`) |
 | Derived features (`allocatedFunctions`, `subLogicalComponents`, …) | computed by Capella's Java helpers (`org.polarsys.capella.core.data.helpers`, `…common.data.helpers`), compiled from source: same values and order as in Capella. Exception: `re::CatalogElement.referencedElements` / `replicatedElements` (REC/RPL) return empty and are listed in `unsupportedDerivedFeatures` | Java helpers |
+| Models saved by an older Capella (namespace `…/capella/core/modeller/6.0.0` and earlier) | refused, with a message: open the model in Capella 7 to migrate it first | migrated when opened |
 | EOperations (`getLabel()`, `getFullLabel()`, …) | Capella's generated implementation | the same |
 | Capella Java services (`isActor()`, `getComponentType()`, …) | **not available**: validation error "Couldn't find the '…' service" | available in Sirius contexts (`references/contexts.md` §5) |
 | `allInstances()` | empty, like the Capella Interpreter | empty in the Interpreter |

@@ -8,7 +8,7 @@ ERROR and no "not found" message (an unknown feature on a collection is only rep
 ``aql-wrong`` blocks (documented mistakes) and other blocks are not checked.
 
 Usage: check_examples.py --model "In-Flight Entertainment System.capella" [FILE.md ...]
-Default files: references/*.md and verification/*.md. Exit code 1 if an example fails.
+Default files: references/*.md (but capella-recipes.md, see check_recipes.py) and verification/*.md. Exit code 1 if an example fails.
 """
 
 import argparse
@@ -41,8 +41,10 @@ def main():
     ap.add_argument("--model", required=True, help=".capella file (the IFE sample model)")
     ap.add_argument("files", nargs="*")
     args = ap.parse_args()
-    files = args.files or sorted(glob.glob(os.path.join(ROOT, "references", "*.md"))
-                                 + glob.glob(os.path.join(ROOT, "verification", "*.md")))
+    # capella-recipes.md has its own checker (check_recipes.py): its recipes need a chosen self
+    files = args.files or sorted(f for f in glob.glob(os.path.join(ROOT, "references", "*.md"))
+                                 + glob.glob(os.path.join(ROOT, "verification", "*.md"))
+                                 if os.path.basename(f) != "capella-recipes.md")
     examples = []
     for f in files:
         for n, expr in extract(f):

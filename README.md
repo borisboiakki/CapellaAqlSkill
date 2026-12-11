@@ -31,6 +31,7 @@ capella-aql/
     capella-metamodel.md           hand-written: prefixes, structure, key features, traps
     aql-syntax.md                  hand-written: AQL 7.0.0 syntax, services, traps (examples tested)
     contexts.md                    hand-written: Interpreter, title blocks, diagrams, semantic browser, M2Doc
+    capella-recipes.md             hand-written: 55 recipes for common questions (tested on IFE)
     aql-services-reference.md      generated: every standard AQL service (AQL 7.0.0)
     semantic-browser-queries.md    generated: capella: queries by element type
     m2doc-services.md              generated: M2Doc 4.0.2 services (Sirius, Capella)
@@ -41,6 +42,8 @@ capella-aql/
     mm.py                          shared index loader
     check_docs.py                  checks names quoted in the references
     check_examples.py              runs the aql examples of the references through the runner
+    check_recipes.py               runs the recipes and compares with their expected IFE results
+    check_derivation_overrides.py  checks the AQL equivalents of derived features against Capella
     build_metamodel_index.py       Ecore -> data/metamodel.json
     generate_metamodel_docs.py     metamodel.json -> references/metamodel/
     check_model_against_index.py   validates the index against a .capella model
@@ -79,6 +82,8 @@ python3 capella-aql/scripts/build_semantic_queries_index.py /path/to/capella --v
 python3 capella-aql/scripts/build_m2doc_services_index.py /path/to/M2Doc-gh-pages/ref-doc/4.0.2
 python3 capella-aql/scripts/check_docs.py
 python3 capella-aql/scripts/check_examples.py --model "/path/to/capella/samples/In-Flight Entertainment System/In-Flight Entertainment System.capella"
+python3 capella-aql/scripts/check_recipes.py --model "/path/to/capella/samples/In-Flight Entertainment System/In-Flight Entertainment System.capella"
+python3 capella-aql/scripts/check_derivation_overrides.py "/path/to/capella/samples/In-Flight Entertainment System/In-Flight Entertainment System.capella"
 ```
 
 The semantic browser queries are identical in Capella 7.0.1 and 7.1.1.
@@ -96,7 +101,9 @@ dependencies on first use. Details, coverage and differences from Capella:
 2. ✅ **AQL syntax, services and contexts** (Interpreter, title blocks, diagram definitions,
    semantic browser, M2Doc), offline runner; 29 checks passed in Capella 7.1.1 with M2Doc
    (`capella-aql/verification/phase2-checks.md`)
-3. Recipes: 40–60 queries for common questions, tested on the IFE sample
+3. ✅ **Recipes**: 55 queries for common questions, tested on the IFE sample
+   (`capella-aql/references/capella-recipes.md`, checks in `capella-aql/verification/phase3-checks.md`).
+   The runner now computes derived features with Capella's own Java helpers
 4. Validation without Java: static check of a query (syntax + metamodel names) in Python
 5. Evaluations: prompts with expected queries, with vs without the skill
 6. Packaging and release

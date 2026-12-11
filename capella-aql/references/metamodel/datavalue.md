@@ -211,7 +211,7 @@ Inherits features from: `datavalue::DataValue` (2), `modellingcore::AbstractName
 | feature | type | mult | notes | description |
 |---|---|---|---|---|
 | `unit` | `information::Unit` | 0..1 |  |  |
-| `numericType` | `datatype::NumericType` | 0..1 | derived: `abstractType` | the type of the data being valued |
+| `numericType` | `datatype::NumericType` | 0..1 | derived | the type of the data being valued |
 
 ## `datavalue::OpaqueExpression`
 An opaque expression contains language-specific text strings used to describe a value or values, and an optional specification of the languages. One predefined language for specifying expressions is OCL. Natural languag…

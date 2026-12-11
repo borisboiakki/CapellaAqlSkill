@@ -78,7 +78,7 @@ Inherits features from: `cs::Component` (20), `capellacommon::CapabilityRealizat
 | `ownedLogicalComponents` | `la::LogicalComponent` | * | contained | children logical components of this component |
 | `ownedLogicalArchitectures` | `la::LogicalArchitecture` | * | contained | the various logical architecture (alternatives) associated to this component |
 | `ownedLogicalComponentPkgs` | `la::LogicalComponentPkg` | * | contained | logical component packages contained in this logical component |
-| `subLogicalComponents` | `la::LogicalComponent` | * | derived: `ownedPartitions.type` | (automatically computed) the children components of this logical component |
+| `subLogicalComponents` | `la::LogicalComponent` | * | derived: `self.ownedFeatures->filter(cs::Part).type->filter(la::LogicalComponent)` | (automatically computed) the children components of this logical component |
 | `allocatedLogicalFunctions` | `la::LogicalFunction` | * | derived: `allocatedFunctions`; opposite `LogicalFunction.allocatingLogicalComponents` |  |
 | `realizedSystemComponents` | `ctx::SystemComponent` | * | derived: `self.realizedComponents->filter(ctx::SystemComponent)` | System Components that are realized by this Logical Component |
 | `realizingPhysicalComponents` | `pa::PhysicalComponent` | * | derived: `self.realizingComponents->filter(pa::PhysicalComponent)`; opposite `PhysicalComponent.realizedLogicalComponents` | Physical Components that realize this Logical Component |

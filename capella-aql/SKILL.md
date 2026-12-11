@@ -12,8 +12,7 @@ types or features), **wrong context** (what `self` is) and **AQL traps**
 in the real Capella 7.0 / 7.1 metamodel (identical in both) and AQL 7.0.0, the
 version both releases ship.
 
-> Status: phase 2 (metamodel, syntax, contexts, offline runner). Tested recipes
-> come in a later phase.
+> Status: phase 3 (metamodel, syntax, contexts, offline runner, 55 tested recipes).
 
 ## Workflow
 
@@ -42,7 +41,9 @@ version both releases ship.
    `derived` with their formula) over walking the intermediate link objects.
    `path` only checks types: `[exact]` and `[maybe]` routes can both be wrong
    in meaning, so read the description of each step before using one.
-3. **Write the query** following `references/aql-syntax.md` (checklist in §14):
+3. **Start from a recipe** when one is close (`references/capella-recipes.md`: 55 queries for
+   common questions, tested on the IFE sample, grouped by layer). Adapt it rather than writing from scratch.
+   **Write the query** following `references/aql-syntax.md` (checklist in §14):
    `package::Class` types, `->` for collection services, named lambda variables,
    single quotes, `and`/`or`/`not (…)`, enumeration literals, `if … then … else … endif`.
 4. **Check the traps** in `references/capella-metamodel.md` §3–4, notably:
@@ -82,7 +83,7 @@ version both releases ship.
 | `references/m2doc-services.md` | M2Doc-only services: diagrams as images, Capella helpers (generated; search it) |
 | `references/metamodel/index.md` | to browse all classes by package (large: search it, don't read it whole) |
 | `references/metamodel/<package>.md` | details of one package (large: search for `` ## `pkg::Class` ``) |
-| `references/capella-recipes.md` | *planned*: tested queries for common questions |
+| `references/capella-recipes.md` | before writing a query: tested queries for common questions (search the titles) |
 
 ## Scripts
 
@@ -95,6 +96,8 @@ access on its first run.
 | `scripts/aql_runner.py` | parse, validate and evaluate AQL on a `.capella` file (offline, AQL 7.0.0) |
 | `scripts/check_docs.py` | verify that names quoted in the references exist |
 | `scripts/check_examples.py` | run the `aql` examples of the references through the runner (maintainers) |
+| `scripts/check_recipes.py` | run every recipe and compare with its expected IFE result (maintainers) |
+| `scripts/check_derivation_overrides.py` | check the index's AQL equivalents of derived features against Capella's helpers (maintainers) |
 | `scripts/build_metamodel_index.py` | rebuild the index from a Capella source checkout (maintainers) |
 | `scripts/generate_metamodel_docs.py` | regenerate `references/metamodel/` (maintainers) |
 | `scripts/check_model_against_index.py` | check the index against a `.capella` file (maintainers) |

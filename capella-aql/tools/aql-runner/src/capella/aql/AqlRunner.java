@@ -120,6 +120,13 @@ public final class AqlRunner {
 			System.err.println("The model file holds no element: " + model);
 			System.exit(2);
 		}
+		EPackage rootPackage = modelResource.getContents().get(0).eClass().getEPackage();
+		if (!packages.contains(rootPackage)) {
+			System.err.println("The model uses the namespace " + rootPackage.getNsURI()
+					+ ", not Capella 7.0's: it was saved by an older Capella. Open it in Capella 7 and let it"
+					+ " migrate the model, then run the query on the migrated file.");
+			System.exit(2);
+		}
 		EObject self = defaultSelf(modelResource);
 		if (selfId != null) {
 			self = modelResource.getEObject(selfId);

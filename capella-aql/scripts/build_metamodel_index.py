@@ -277,10 +277,13 @@ def git_tag(root: Path) -> str | None:
 # written in AQL, and keeps the stored definition in "storedDerivation". The offline runner runs
 # the helpers themselves, so each override can be checked against it (equal on every element).
 DERIVATION_OVERRIDES = {
-    "cs::PhysicalLink.sourcePhysicalPort": "self.linkEnds->first()->filter(cs::PhysicalPort)->first()",
-    "cs::PhysicalLink.targetPhysicalPort": "self.linkEnds->at(2)->filter(cs::PhysicalPort)->first()",
+    "cs::PhysicalLink.sourcePhysicalPort":
+        "self.linkEnds->first()->collect(e | if e.oclIsKindOf(cs::PhysicalLinkEnd) then e.oclAsType(cs::PhysicalLinkEnd).port else e endif)->filter(cs::PhysicalPort)->first()",
+    "cs::PhysicalLink.targetPhysicalPort":
+        "self.linkEnds->at(2)->collect(e | if e.oclIsKindOf(cs::PhysicalLinkEnd) then e.oclAsType(cs::PhysicalLinkEnd).port else e endif)->filter(cs::PhysicalPort)->first()",
     "ctx::SystemComponent.capabilityInvolvements": "self.involvingInvolvements->filter(ctx::CapabilityInvolvement)",
-    "cs::AbstractPhysicalArtifact.allocatorConfigurationItems": "self.incomingTraces.sourceElement",
+    "cs::AbstractPhysicalArtifact.allocatorConfigurationItems":
+        "self.incomingTraces->filter(epbs::PhysicalArtifactRealization).sourceElement->filter(epbs::ConfigurationItem)",
     "fa::ComponentPort.delegatedComponentPorts":
         "self.outgoingInformationFlows->filter(fa::ComponentExchange)->select(e | e.kind = fa::ComponentExchangeKind::DELEGATION).target->filter(fa::ComponentPort)",
     "fa::ComponentPort.delegatingComponentPorts":
@@ -291,6 +294,25 @@ DERIVATION_OVERRIDES = {
     "ctx::SystemComponent.realizedEntities": "self.realizedComponents->filter(oa::Entity)",
     "ctx::SystemComponent.realizingLogicalComponents": "self.realizingComponents->filter(la::LogicalComponent)",
     "oa::Entity.realizingSystemComponents": "self.realizingComponents->filter(ctx::SystemComponent)",
+    # found by comparing the stored definitions with Capella's helpers on 314 test models
+    "capellacore::Classifier.containedProperties":
+        "self.ownedFeatures->select(f | f.oclIsTypeOf(information::Property))",
+    "capellacore::Involvement.involver": "self.eContainer()->filter(capellacore::InvolverElement)->first()",
+    "capellacore::InvolverElement.involvedInvolvements": "self.eContents()->filter(capellacore::Involvement)",
+    "ctx::CapabilityInvolvement.capability": "self.eContainer()->filter(ctx::Capability)->first()",
+    "ctx::MissionInvolvement.mission": "self.eContainer()->filter(ctx::Mission)->first()",
+    "ctx::SystemComponent.involvingCapabilities":
+        "self.involvingInvolvements->filter(ctx::CapabilityInvolvement).eContainer()->filter(ctx::Capability)",
+    "ctx::SystemComponent.involvingMissions":
+        "self.involvingInvolvements->filter(ctx::MissionInvolvement).eContainer()->filter(ctx::Mission)",
+    "capellacommon::CapabilityRealizationInvolvedElement.involvingCapabilityRealizations":
+        "self.involvingInvolvements->filter(capellacommon::CapabilityRealizationInvolvement).eContainer()->filter(la::CapabilityRealization)",
+    "datavalue::NumericValue.numericType":  # expressions have their own helpers, which give null
+        "if self.oclIsKindOf(datavalue::BinaryExpression) or self.oclIsKindOf(datavalue::UnaryExpression) then null else self.abstractType->filter(datatype::NumericType)->first() endif",
+    "la::LogicalComponent.subLogicalComponents": "self.ownedFeatures->filter(cs::Part).type->filter(la::LogicalComponent)",
+    "pa::PhysicalComponent.subPhysicalComponents":
+        "self.ownedFeatures->filter(cs::Part).type->select(t | t.oclIsTypeOf(pa::PhysicalComponent))",
+    "oa::Entity.subEntities": "self.ownedFeatures->filter(cs::Part).type->filter(oa::Entity)",
 }
 
 

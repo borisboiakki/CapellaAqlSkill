@@ -116,7 +116,7 @@ Inherits features from: `oa::AbstractConceptItem` (1), `modellingcore::Informati
 | `roleAllocations` | `oa::RoleAllocation` | * | derived: `outgoingTraces`; opposite `RoleAllocation.entity` | the allocation links between this operational entity and the operational roles |
 | `organisationalUnitMemberships` | `oa::OrganisationalUnitComposition` | * |  | list of organisational units to which this Entity belongs |
 | `actualLocation` | `oa::Location` | 0..1 |  | Location where this Entity operates. |
-| `subEntities` | `oa::Entity` | * | derived: `ownedPartitions.type` | sub-entities that have a derivation relationship from this entity |
+| `subEntities` | `oa::Entity` | * | derived: `self.ownedFeatures->filter(cs::Part).type->filter(oa::Entity)` | sub-entities that have a derivation relationship from this entity |
 | `ownedEntities` | `oa::Entity` | * | contained | Entities owned by this Entity |
 | `ownedCommunicationMeans` | `oa::CommunicationMean` | * | contained | communication means associated to this Entity |
 | `ownedRoleAllocations` | `oa::RoleAllocation` | * | contained | role allocation links owned by this Entity |

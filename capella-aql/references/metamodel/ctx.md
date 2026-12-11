@@ -43,7 +43,7 @@ Inherits features from: `capellacore::Involvement` (2), `modellingcore::Abstract
 | feature | type | mult | notes | description |
 |---|---|---|---|---|
 | `systemComponent` | `ctx::SystemComponent` | 1 | derived: `involved` | Link to a system component that is involved in the system capability. |
-| `capability` | `ctx::Capability` | 1 | derived: `involver` | Link to the system capability involving the actor |
+| `capability` | `ctx::Capability` | 1 | derived: `self.eContainer()->filter(ctx::Capability)->first()` | Link to the system capability involving the actor |
 
 ## `ctx::CapabilityPkg`
 Package that contains system capabilities
@@ -78,7 +78,7 @@ Inherits features from: `capellacore::Involvement` (2), `modellingcore::Abstract
 | feature | type | mult | notes | description |
 |---|---|---|---|---|
 | `systemComponent` | `ctx::SystemComponent` | 1 | derived: `involved` | Link to a system actor that is involved in the system mission |
-| `mission` | `ctx::Mission` | 1 | derived: `involver` | Link to the system mission related to the actor |
+| `mission` | `ctx::Mission` | 1 | derived: `self.eContainer()->filter(ctx::Mission)->first()` | Link to the system mission related to the actor |
 
 ## `ctx::MissionPkg`
 Package that contains system missions

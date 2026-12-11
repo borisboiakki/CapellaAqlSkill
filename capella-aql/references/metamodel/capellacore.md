@@ -110,7 +110,7 @@ Inherits features from: `capellacore::GeneralizableElement` (6), `capellacore::T
 | feature | type | mult | notes | description |
 |---|---|---|---|---|
 | `ownedFeatures` | `capellacore::Feature` | * | contained | the features contained in this classifier |
-| `containedProperties` | `information::Property` | * | derived: `ownedFeatures` |  |
+| `containedProperties` | `information::Property` | * | derived: `self.ownedFeatures->select(f \| f.oclIsTypeOf(information::Property))` |  |
 
 ## `capellacore::Constraint`
 A constraint is a condition or restriction expressed in natural language text or in a machine readable language for the purpose of declaring some of the semantics of an element
@@ -240,7 +240,7 @@ Inherits features from: `modellingcore::AbstractRelationship` (1), `capellacore:
 
 | feature | type | mult | notes | description |
 |---|---|---|---|---|
-| `involver` | `capellacore::InvolverElement` | 1 | derived: `involvedInvolvements` | Link to the element that involves [Capella study] |
+| `involver` | `capellacore::InvolverElement` | 1 | derived: `self.eContainer()->filter(capellacore::InvolverElement)->first()` | Link to the element that involves [Capella study] |
 | `involved` | `capellacore::InvolvedElement` | 1 |  | Link to the element that is involved [Capella study] |
 
 ## `capellacore::InvolverElement` (abstract)
@@ -252,7 +252,7 @@ Inherits features from: `capellacore::CapellaElement` (10), `modellingcore::Trac
 
 | feature | type | mult | notes | description |
 |---|---|---|---|---|
-| `involvedInvolvements` | `capellacore::Involvement` | * | derived | Link to the set of involvement relationships for which the element is involved with the role of the element w… |
+| `involvedInvolvements` | `capellacore::Involvement` | * | derived: `self.eContents()->filter(capellacore::Involvement)` | Link to the set of involvement relationships for which the element is involved with the role of the element w… |
 
 ## `capellacore::KeyValue`
 a generic key/value pair used to index data

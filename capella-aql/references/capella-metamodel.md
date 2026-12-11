@@ -159,6 +159,12 @@ Components are placed in diagrams through parts. `part.type` (or `part.abstractT
 - Exchanges *connected to* a function are `incoming` / `outgoing` (filter them with
   `->filter(fa::FunctionalExchange)`); `ownedFunctionalExchanges` only tells where exchanges are stored.
   `lookup.py path` lists both kinds of route: it checks types, not meaning.
+- A derived feature's formula shown by `lookup.py` is a description, not what Capella runs: Capella
+  computes derived features with Java helpers. The metamodel stores a VIATRA definition for each, and
+  some disagree with the helpers. Where they do, the index shows an AQL equivalent of the helper instead
+  (source "Capella Java helper", checked on every element of the 315 Capella 7 test and sample models). For example,
+  `subLogicalComponents` = the types of the component's parts, and a system actor's `involvingCapabilities`
+  = the capabilities that involve it. Trust the value the runner gives over a reading of the formula.
 - Relations between elements are often model objects of their own (`fa::ComponentFunctionalAllocation`,
   `fa::FunctionRealization`, `capellacommon::TransfoLink`…). Prefer the derived feature that jumps over them.
 

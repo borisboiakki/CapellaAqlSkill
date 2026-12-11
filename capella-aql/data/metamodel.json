@@ -1437,9 +1437,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "CapabilityRealizationInvolvedElement.capabilityRealizationInvolvements(self, involvements); CapabilityRealizationInvolvement.involver(involvements, target);",
+     "derivation": "self.involvingInvolvements->filter(capellacommon::CapabilityRealizationInvolvement).eContainer()->filter(la::CapabilityRealization)",
      "readOnly": true,
-     "description": "Capability realizations that involve this element"
+     "description": "Capability realizations that involve this element",
+     "storedDerivation": "CapabilityRealizationInvolvedElement.capabilityRealizationInvolvements(self, involvements); CapabilityRealizationInvolvement.involver(involvements, target);",
+     "derivationSource": "Capella Java helper"
     }
    ],
    "description": "a model element involved in the realization of a Capability",
@@ -2510,8 +2512,10 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "ownedFeatures",
-     "readOnly": true
+     "derivation": "self.ownedFeatures->select(f | f.oclIsTypeOf(information::Property))",
+     "readOnly": true,
+     "storedDerivation": "ownedFeatures",
+     "derivationSource": "Capella Java helper"
     }
    ],
    "description": "A classifier is a namespace whose members can include features. A classifier is an abstract metaclass. A classifier is a type. A classifier is a redefinable element, meaning that it is possible to redefine nested classifiers.",
@@ -2894,9 +2898,11 @@
      "lower": 1,
      "many": false,
      "derived": true,
-     "derivation": "involvedInvolvements",
+     "derivation": "self.eContainer()->filter(capellacore::InvolverElement)->first()",
      "readOnly": true,
-     "description": "Link to the element that involves [Capella study]"
+     "description": "Link to the element that involves [Capella study]",
+     "storedDerivation": "involvedInvolvements",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "involved",
@@ -2936,9 +2942,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "AbstractCapability.ownedAbstractFunctionAbstractCapabilityInvolvements(self, target); } or { AbstractCapability.ownedFunctionalChainAbstractCapabilityInvolvements(self, target); } or { Capability.ownedActorCapabilityInvolvements(self, target); } or { Capability.ownedSystemCapabilityInvolvement(self, target); } or { CapabilityRealization.ownedActorCapabilityRealizations(self, target); } or { CapabilityRealization.ownedSystemComponentCapabilityRealizations(self, target); } or { OperationalCapability.ownedEntityOperationalCapabilityInvolvements(self, target); } or { FunctionalChain.ownedFunctionalChainInvolvements(self, target); } or { Mission.ownedActorMissionInvolvements(self, target); } or { Mission.ownedSystemMissionInvolvement(self, target); } or { PhysicalPath.ownedPhysicalPathInvolvements(self, target);",
+     "derivation": "self.eContents()->filter(capellacore::Involvement)",
      "readOnly": true,
-     "description": "Link to the set of involvement relationships for which the element is involved with the role of the element which is involved"
+     "description": "Link to the set of involvement relationships for which the element is involved with the role of the element which is involved",
+     "storedDerivation": "AbstractCapability.ownedAbstractFunctionAbstractCapabilityInvolvements(self, target); } or { AbstractCapability.ownedFunctionalChainAbstractCapabilityInvolvements(self, target); } or { Capability.ownedActorCapabilityInvolvements(self, target); } or { Capability.ownedSystemCapabilityInvolvement(self, target); } or { CapabilityRealization.ownedActorCapabilityRealizations(self, target); } or { CapabilityRealization.ownedSystemComponentCapabilityRealizations(self, target); } or { OperationalCapability.ownedEntityOperationalCapabilityInvolvements(self, target); } or { FunctionalChain.ownedFunctionalChainInvolvements(self, target); } or { Mission.ownedActorMissionInvolvements(self, target); } or { Mission.ownedSystemMissionInvolvement(self, target); } or { PhysicalPath.ownedPhysicalPathInvolvements(self, target);",
+     "derivationSource": "Capella Java helper"
     }
    ],
    "description": "An involver element is a capella element that is, at least, involved in an involvement relationship with the role of the element that involves the other one",
@@ -4147,7 +4155,7 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "self.incomingTraces.sourceElement",
+     "derivation": "self.incomingTraces->filter(epbs::PhysicalArtifactRealization).sourceElement->filter(epbs::ConfigurationItem)",
      "readOnly": true,
      "opposite": "epbs::ConfigurationItem.allocatedPhysicalArtifacts",
      "storedDerivation": "PhysicalArtifactRealization.targetElement(par, self); PhysicalArtifactRealization.allocatingComponent(par, target);",
@@ -5453,7 +5461,7 @@
      "lower": 0,
      "many": false,
      "derived": true,
-     "derivation": "self.linkEnds->first()->filter(cs::PhysicalPort)->first()",
+     "derivation": "self.linkEnds->first()->collect(e | if e.oclIsKindOf(cs::PhysicalLinkEnd) then e.oclAsType(cs::PhysicalLinkEnd).port else e endif)->filter(cs::PhysicalPort)->first()",
      "readOnly": true,
      "storedDerivation": "Unable to match on a positional criteria linkEnds[0]",
      "derivationSource": "Capella Java helper"
@@ -5465,7 +5473,7 @@
      "lower": 0,
      "many": false,
      "derived": true,
-     "derivation": "self.linkEnds->at(2)->filter(cs::PhysicalPort)->first()",
+     "derivation": "self.linkEnds->at(2)->collect(e | if e.oclIsKindOf(cs::PhysicalLinkEnd) then e.oclAsType(cs::PhysicalLinkEnd).port else e endif)->filter(cs::PhysicalPort)->first()",
      "readOnly": true,
      "storedDerivation": "Unable to match on a positional criteria linkEnds[1]",
      "derivationSource": "Capella Java helper"
@@ -5975,9 +5983,11 @@
      "lower": 1,
      "many": false,
      "derived": true,
-     "derivation": "involver",
+     "derivation": "self.eContainer()->filter(ctx::Capability)->first()",
      "readOnly": true,
-     "description": "Link to the system capability involving the actor"
+     "description": "Link to the system capability involving the actor",
+     "storedDerivation": "involver",
+     "derivationSource": "Capella Java helper"
     }
    ],
    "description": "Link between a system component and a system capability that means the system component is involved in the capability",
@@ -6099,9 +6109,11 @@
      "lower": 1,
      "many": false,
      "derived": true,
-     "derivation": "involver",
+     "derivation": "self.eContainer()->filter(ctx::Mission)->first()",
      "readOnly": true,
-     "description": "Link to the system mission related to the actor"
+     "description": "Link to the system mission related to the actor",
+     "storedDerivation": "involver",
+     "derivationSource": "Capella Java helper"
     }
    ],
    "description": "Link between a system component and a system mission that means the system component is involved in the mission",
@@ -6353,9 +6365,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "SystemComponent.capabilityInvolvements(self, capabilityInvolvements); CapabilityInvolvement.involver(capabilityInvolvements, target);",
+     "derivation": "self.involvingInvolvements->filter(ctx::CapabilityInvolvement).eContainer()->filter(ctx::Capability)",
      "readOnly": true,
-     "description": "Capabilities that involve this System Component"
+     "description": "Capabilities that involve this System Component",
+     "storedDerivation": "SystemComponent.capabilityInvolvements(self, capabilityInvolvements); CapabilityInvolvement.involver(capabilityInvolvements, target);",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "capabilityInvolvements",
@@ -6376,9 +6390,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "SystemComponent.missionInvolvements(self, missionInvolvements); MissionInvolvement.involver(missionInvolvements, target);",
+     "derivation": "self.involvingInvolvements->filter(ctx::MissionInvolvement).eContainer()->filter(ctx::Mission)",
      "readOnly": true,
-     "description": "Missions that involve this System Component"
+     "description": "Missions that involve this System Component",
+     "storedDerivation": "SystemComponent.missionInvolvements(self, missionInvolvements); MissionInvolvement.involver(missionInvolvements, target);",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "missionInvolvements",
@@ -7482,9 +7498,11 @@
      "lower": 0,
      "many": false,
      "derived": true,
-     "derivation": "abstractType",
+     "derivation": "if self.oclIsKindOf(datavalue::BinaryExpression) or self.oclIsKindOf(datavalue::UnaryExpression) then null else self.abstractType->filter(datatype::NumericType)->first() endif",
      "readOnly": true,
-     "description": "the type of the data being valued"
+     "description": "the type of the data being valued",
+     "storedDerivation": "abstractType",
+     "derivationSource": "Capella Java helper"
     }
    ],
    "description": "A value expressed as a number",
@@ -13668,9 +13686,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "ownedPartitions.type",
+     "derivation": "self.ownedFeatures->filter(cs::Part).type->filter(la::LogicalComponent)",
      "readOnly": true,
-     "description": "(automatically computed) the children components of this logical component"
+     "description": "(automatically computed) the children components of this logical component",
+     "storedDerivation": "ownedPartitions.type",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "allocatedLogicalFunctions",
@@ -15012,9 +15032,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "ownedPartitions.type",
+     "derivation": "self.ownedFeatures->filter(cs::Part).type->filter(oa::Entity)",
      "readOnly": true,
-     "description": "sub-entities that have a derivation relationship from this entity"
+     "description": "sub-entities that have a derivation relationship from this entity",
+     "storedDerivation": "ownedPartitions.type",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "ownedEntities",
@@ -16095,9 +16117,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "ownedPartitions.type",
+     "derivation": "self.ownedFeatures->filter(cs::Part).type->select(t | t.oclIsTypeOf(pa::PhysicalComponent))",
      "readOnly": true,
-     "description": "the children components of this physical component"
+     "description": "the children components of this physical component",
+     "storedDerivation": "ownedPartitions.type",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "realizedLogicalComponents",
