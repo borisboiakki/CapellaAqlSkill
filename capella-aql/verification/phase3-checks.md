@@ -14,7 +14,7 @@ Write ✅, or ❌ with the value or error message you got, in the **Result** col
 In the markdown source, a `|` inside a query is written `\|`: if you copy from the raw file,
 remove the backslash (`select(c | c.actor)`).
 
-**Results (Capella 7.1.1, 2026-12-11): sections A and B (P3-1 to P3-20) passed, all as expected.**
+**Results (Capella 7.1.1, 2026-12-11): sections A, B and C (P3-1 to P3-22) passed, all as expected.**
 
 ## A. Interpreter, model root selected
 
@@ -59,7 +59,7 @@ Open the diagram **[LAB] IFE System - All Components, CEs** (Logical Architectur
 | # | Recipe | Selection | Query | Expected | Result |
 |---|---|---|---|---|---|
 | P3-20 | R25 Functions allocated to a component selected in a diagram | in the diagram, the box **Seat TV Core Interactions Manager** | `aql:self.target.type.allocatedFunctions` | 4: Retrieve VOD Movie Data, Start/Resume Service, Process VOD Movie Controls, Handle VOD Service Activation and Interruption | ✅ |
-| P3-21 | R53 Diagram title block: diagram name, element and its type | the diagram itself, in the Project Explorer (under IFE System); *observe* also in a title block cell if you have one | `aql:self.name + ' (' + self.target.name + ', ' + self.target.eClass().name + ')'` | `[LAB] IFE System - All Components, CEs (IFE System, LogicalComponent)` | |
+| P3-21 | R53 Diagram title block: diagram name, element and its type | the diagram itself, in the Project Explorer (under IFE System); *observe* also in a title block cell if you have one | `aql:self.name + ' (' + self.target.name + ', ' + self.target.eClass().name + ')'` | `[LAB] IFE System - All Components, CEs (IFE System, LogicalComponent)` | ✅ |
 
 ## D. M2Doc
 
@@ -68,5 +68,5 @@ element below the project, as in phase 2), with the `SiriusSession` option set:
 
 | # | Recipe | Template text | Expected | Result |
 |---|---|---|---|---|
-| P3-22 | R54 M2Doc table of the components and their functions | `{m:for c \| self.eAllContents(la::LogicalComponent)->reject(x \| x.actor)->sortedBy(x \| x.name)}{m:c.name}: {m:c.allocatedFunctions->collect(f \| f.name)->sep(', ')}{m:endfor}` (one line per component, or a table row as in the recipe) | 19 components, from Aircraft Front Servers to Streaming Server, each with its functions | |
+| P3-22 | R54 M2Doc table of the components and their functions | `{m:for c \| self.eAllContents(la::LogicalComponent)->reject(x \| x.actor)->sortedBy(x \| x.name)}{m:c.name}: {m:c.allocatedFunctions->collect(f \| f.name)->sep(', ')}{m:endfor}` (one line per component, or a table row as in the recipe) | 19 components, from Aircraft Front Servers to Streaming Server, each with its functions | ✅ |
 | P3-23 | R55 Diagrams of an element (M2Doc) | `{m:for d \| self.eAllContents(la::LogicalComponent)->select(c \| c.name = 'IFE System').representationByDescriptionName('Logical Architecture Blank')}{m:d.name} {m:endfor}` | the names of the 6 LAB diagrams of IFE System ([LAB] IFE System - All Components, CEs, [LAB] [BUILD] Template, …). *Observe*: replace `{m:d.name}` with `{m:d.asImage()}` to get the images | |
