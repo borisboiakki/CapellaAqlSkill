@@ -1,0 +1,3630 @@
+{
+ "aqlVersion": "7.0.0",
+ "source": "eclipse-acceleo/acceleo 3.7.15",
+ "operators": {
+  "not": "not x",
+  "unaryMin": "-x",
+  "add": "x + y",
+  "sub": "x - y",
+  "mult": "x * y",
+  "divOp": "x / y",
+  "lessThanEqual": "x <= y",
+  "greaterThanEqual": "x >= y",
+  "lessThan": "x < y",
+  "greaterThan": "x > y",
+  "differs": "x <> y  or  x != y",
+  "equals": "x = y",
+  "and": "x and y",
+  "or": "x or y",
+  "xor": "x xor y",
+  "implies": "x implies y"
+ },
+ "classes": {
+  "AnyServices": [
+   {
+    "name": "equals",
+    "receiver": "Object",
+    "params": [
+     {
+      "name": "o2",
+      "type": "Object",
+      "description": "The reference object with which to compare"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Indicates whether the object \"o1\" is the same as the object \"o2\". For more information refer to the Object#equals(Object) method.",
+    "result": "true\" if the object \"o1\" is the same as the object \"o2\", \"false\" otherwise",
+    "examples": [
+     {
+      "expression": "'Hello' = 'World'",
+      "result": "false"
+     },
+     {
+      "expression": "'Hello' = 'Hello'",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "differs",
+    "receiver": "Object",
+    "params": [
+     {
+      "name": "o2",
+      "type": "Object",
+      "description": "The reference object with which to compare"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Indicates whether the object \"o1\" is a different object from the object \"o2\".",
+    "result": "\"true\" if the object \"o1\" is not the same as the object \"o2\", \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'Hello' <> 'World'",
+      "result": "true"
+     },
+     {
+      "expression": "'Hello' <> 'Hello'",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "add",
+    "receiver": "Object",
+    "params": [
+     {
+      "name": "s",
+      "type": "String",
+      "description": "The string we want to append at the end of the current object's string representation."
+     }
+    ],
+    "returns": "String",
+    "description": "Returns the concatenation of self (as a String) and the given string \"s\".",
+    "result": "The string representation of self for which we added the string \"s\".",
+    "examples": [
+     {
+      "expression": "42 + ' times'",
+      "result": "'42 times'"
+     }
+    ]
+   },
+   {
+    "name": "add",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "any",
+      "type": "Object",
+      "description": "The object we want to append, as a string, at the end of the current string."
+     }
+    ],
+    "returns": "String",
+    "description": "Returns the concatenation of the current string and the given object \"any\" (as a String).",
+    "result": "The current string with the object \"any\" appended (as a String).",
+    "examples": [
+     {
+      "expression": "'times ' + 42",
+      "result": "'times 42'"
+     }
+    ]
+   },
+   {
+    "name": "oclAsType",
+    "receiver": "Object",
+    "params": [
+     {
+      "name": "type",
+      "type": "Object",
+      "description": "The type to cast the object to"
+     }
+    ],
+    "returns": "Object",
+    "description": "Casts the current object to the given type.",
+    "result": "The current object cast to a \"type\"",
+    "comment": "Contrary to Acceleo 3, the type is ignored, the given object will be returned directly.",
+    "examples": [
+     {
+      "expression": "anEPackage.oclAsType(ecore::EPackage)",
+      "result": "anEPackage"
+     },
+     {
+      "expression": "anEPackage.oclAsType(ecore::EClass)",
+      "result": "anEPackage"
+     }
+    ]
+   },
+   {
+    "name": "oclIsKindOf",
+    "receiver": "Object",
+    "params": [
+     {
+      "name": "type",
+      "type": "Object",
+      "description": "The expected supertype classifier."
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Evaluates to \"true\" if the type of the object o1 conforms to the type \"classifier\". That is, o1 is of type \"classifier\" or a subtype of \"classifier\".",
+    "result": "\"true\" if the object o1 is a kind of the classifier, \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "anEPackage.oclIsKindOf(ecore::EPackage)",
+      "result": "true"
+     },
+     {
+      "expression": "anEPackage.oclIsKindOf(ecore::ENamedElement)",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "oclIsTypeOf",
+    "receiver": "Object",
+    "params": [
+     {
+      "name": "type",
+      "type": "Object",
+      "description": "The expected type classifier."
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Evaluates to \"true\" if the object o1 if of the type \"classifier\" but not a subtype of the \"classifier\".",
+    "result": "\"true\" if the object o1 is a type of the classifier, \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "anEPackage.oclIsTypeOf(ecore::EPackage)",
+      "result": "true"
+     },
+     {
+      "expression": "anEPackage.oclIsTypeOf(ecore::ENamedElement)",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "toString",
+    "receiver": "Object",
+    "params": [],
+    "returns": "String",
+    "description": "Returns a string representation of the current object.",
+    "result": "a String representation of the given Object. For Collections, this will be the concatenation of all contained Objects' toString.",
+    "examples": [
+     {
+      "expression": "42.toString()",
+      "result": "'42'"
+     }
+    ]
+   },
+   {
+    "name": "trace",
+    "receiver": "Object",
+    "params": [],
+    "returns": "String",
+    "description": "Returns a string representation of the current environment.",
+    "result": "a string representation of the current environment.",
+    "examples": [
+     {
+      "expression": "42.trace()",
+      "result": "'Metamodels:\n\thttp://www.eclipse.org/emf/2002/Ecore\nServices:\n\torg.eclipse.acceleo.query.services.AnyServices\n\t\tpublic java.lang.String org.eclipse.acceleo.query.services.AnyServices.add(java.lang.Object,java.lang.String)\n\t\t...\nreceiver: 42\n'"
+     }
+    ]
+   }
+  ],
+  "BooleanServices": [
+   {
+    "name": "or",
+    "receiver": "Boolean",
+    "params": [
+     {
+      "name": "op2",
+      "type": "Boolean",
+      "description": "The second operand"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Logical or.",
+    "result": "The logical or of the two operands",
+    "examples": [
+     {
+      "expression": "true or false",
+      "result": "true"
+     },
+     {
+      "expression": "false or true",
+      "result": "true"
+     },
+     {
+      "expression": "true or true",
+      "result": "true"
+     },
+     {
+      "expression": "false or false",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "and",
+    "receiver": "Boolean",
+    "params": [
+     {
+      "name": "op2",
+      "type": "Boolean",
+      "description": "The second operand"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Logical and.",
+    "result": "The logical and of the two operands",
+    "examples": [
+     {
+      "expression": "true and false",
+      "result": "false"
+     },
+     {
+      "expression": "false and true",
+      "result": "false"
+     },
+     {
+      "expression": "true and true",
+      "result": "true"
+     },
+     {
+      "expression": "false and false",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "not",
+    "receiver": "Boolean",
+    "params": [],
+    "returns": "Boolean",
+    "description": "Logical negation.",
+    "result": "The logical negation of the operand",
+    "examples": [
+     {
+      "expression": "not true",
+      "result": "false"
+     },
+     {
+      "expression": "not false",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "implies",
+    "receiver": "Boolean",
+    "params": [
+     {
+      "name": "op2",
+      "type": "Boolean",
+      "description": "The second operand"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Logical implies.",
+    "result": "The logical implies of the operands",
+    "examples": [
+     {
+      "expression": "true implies true",
+      "result": "true"
+     },
+     {
+      "expression": "true implies false",
+      "result": "false"
+     },
+     {
+      "expression": "false implies true",
+      "result": "true"
+     },
+     {
+      "expression": "false implies false",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "xor",
+    "receiver": "Boolean",
+    "params": [
+     {
+      "name": "op2",
+      "type": "Boolean",
+      "description": "The second operand"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Logical xor.",
+    "result": "The logical xor of the operands",
+    "examples": [
+     {
+      "expression": "true xor true",
+      "result": "false"
+     },
+     {
+      "expression": "true xor false",
+      "result": "true"
+     },
+     {
+      "expression": "false xor true",
+      "result": "true"
+     },
+     {
+      "expression": "false xor false",
+      "result": "false"
+     }
+    ]
+   }
+  ],
+  "CollectionServices": [
+   {
+    "name": "concat",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "collection",
+      "type": "Collection(T)",
+      "description": "The second operand"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Returns the concatenation of the current sequence with the given collection.",
+    "result": "The concatenation of the two specified collections.",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}.concat(Sequence{'d', 'e'})",
+      "result": "Sequence{'a', 'b', 'c', 'd', 'e'}"
+     }
+    ]
+   },
+   {
+    "name": "concat",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "collection",
+      "type": "Collection(T)",
+      "description": "The second operand"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Returns the concatenation of the current set with the given collection.",
+    "result": "The concatenation of the two specified collections.",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}.concat(Sequence{'d', 'e'})",
+      "result": "OrderedSet{'a', 'b', 'c', 'd', 'e'}"
+     }
+    ]
+   },
+   {
+    "name": "add",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "collection",
+      "type": "Collection(T)",
+      "description": "The second operand"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Returns the concatenation of the given collection into the given sequence.",
+    "result": "The current sequence including the elements of the given collection.",
+    "comment": "The service addAll has been replaced by \"add\" in order to have access to the operator \"+\" between to sequences",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}.add(Sequence{'d', 'e'})",
+      "result": "Sequence{'a', 'b', 'c', 'd', 'e'}"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c'} + OrderedSet{'c', 'e'}",
+      "result": "Sequence{'a', 'b', 'c', 'c', 'e'}"
+     }
+    ]
+   },
+   {
+    "name": "add",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "collection",
+      "type": "Collection(T)",
+      "description": "The second operand"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Returns the concatenation of the given collection into the current set.",
+    "result": "The current set including the elements of the given collection.",
+    "comment": "The service addAll has been replaced by \"add\" in order to have access to the operator \"+\" between to sets",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'} + OrderedSet{'c', 'b', 'f'}",
+      "result": "OrderedSet{'a', 'b', 'c', 'f'}"
+     }
+    ]
+   },
+   {
+    "name": "sub",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "collection",
+      "type": "Collection(T)",
+      "description": "The second operand"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Returns the difference of the current sequence and the given collection.",
+    "result": "The sequence that contains elements from sequence1 that are not in collection2.",
+    "comment": "The service removeAll has been replaced by \"sub\" in order to have access to the operator \"-\" between to sequences",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'} - Sequence{'c', 'b', 'f'}",
+      "result": "Sequence{'a'}"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c'} - OrderedSet{'c', 'b', 'f'}",
+      "result": "Sequence{'a'}"
+     }
+    ]
+   },
+   {
+    "name": "sub",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "collection",
+      "type": "Collection(T)",
+      "description": "The second operand"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Returns the difference of the current set and the given collection.",
+    "result": "The set that contains elements from set1 that are not in collection2.",
+    "comment": "The service removeAll has been replaced by \"sub\" in order to have access to the operator \"-\" between to sets",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'} - OrderedSet{'c', 'b', 'f'}",
+      "result": "OrderedSet{'a'}"
+     }
+    ]
+   },
+   {
+    "name": "select",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The filtering expression"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Select returns a filtered version of the specified sequence. Only elements for which the given \"lambda\" evaluates to true will be present in the returned sequence.",
+    "result": "A filtered version of the specified sequence",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->select(str | str.equals('a'))",
+      "result": "Sequence{'a'}"
+     }
+    ]
+   },
+   {
+    "name": "select",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The filtering expression"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Select returns a filtered version of the specified set. Only elements for which the given \"lambda\" evaluates to true will be present in the returned set.",
+    "result": "A filtered version of the specified set",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->select(str | str.equals('a'))",
+      "result": "OrderedSet{'a'}"
+     }
+    ]
+   },
+   {
+    "name": "reject",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The filtering expression"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Reject returns a filtered version of the specified set. Only elements for which the given \"lambda\" evaluates to false will be present in the returned set",
+    "result": "A filtered version of the specified set",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->reject(str | str.equals('a'))",
+      "result": "OrderedSet{'b', 'c'}"
+     }
+    ]
+   },
+   {
+    "name": "reject",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The filtering expression"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Reject returns a filtered version of the specified sequence. Only elements for which the given \"lambda\" evaluates to false will be present in the returned sequence",
+    "result": "A filtered version of the specified sequence",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->reject(str | str.equals('a'))",
+      "result": "Sequence{'b', 'c'}"
+     }
+    ]
+   },
+   {
+    "name": "collect",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The lambda expression"
+     }
+    ],
+    "returns": "OrderedSet(Object)",
+    "description": "Returns a set containing the result of applying \"lambda\" on all elements contained in the current set, maintaining order.",
+    "result": "A transformed version of the specified set using the given lamba",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->collect(str | str.toUpper())",
+      "result": "OrderedSet{'A', 'B', 'C'}"
+     }
+    ]
+   },
+   {
+    "name": "collect",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The lambda expression"
+     }
+    ],
+    "returns": "Sequence(Object)",
+    "description": "Returns a sequence containing the result of applying \"lambda\" on all elements contained in the current sequence, maintaining order.",
+    "result": "A transformed version of the specified sequence using the given lamba",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->collect(str | str.toUpper())",
+      "result": "Sequence{'A', 'B', 'C'}"
+     }
+    ]
+   },
+   {
+    "name": "closure",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The lambda expression"
+     }
+    ],
+    "returns": "OrderedSet(Object)",
+    "description": "Returns a set containing the result of applying \"lambda\" recursivly.",
+    "result": "a set containing the result of applying \"lambda\" recursivly",
+    "examples": [
+     {
+      "expression": "Sequence{eCls}->closure(e | e.eContainer())",
+      "result": "Sequence{subEPkg, ePkg, rootEPkg}"
+     }
+    ]
+   },
+   {
+    "name": "sortedBy",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The lambda expression"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Returns a sequence containing the elements of the original sequence ordered by the result of the given lamba",
+    "result": "An ordered version of the given sequence",
+    "examples": [
+     {
+      "expression": "Sequence{'aa', 'bbb', 'c'}->sortedBy(str | str.size())",
+      "result": "Sequence{'c', 'aa', 'bbb'}"
+     }
+    ]
+   },
+   {
+    "name": "sortedBy",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The lambda expression"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Returns a set containing the elements of the original set ordered by the result of the given lamba",
+    "result": "An ordered version of the given set",
+    "examples": [
+     {
+      "expression": "OrderedSet{'aa', 'bbb', 'c'}->sortedBy(str | str.size())",
+      "result": "OrderedSet{'c', 'aa', 'bbb'}"
+     }
+    ]
+   },
+   {
+    "name": "size",
+    "receiver": "Collection(T)",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns the size of the specified collection",
+    "result": "The size of the specified collection",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->size()",
+      "result": "3"
+     },
+     {
+      "expression": "OrderedSet{'a', 'b', 'c', 'd'}->size()",
+      "result": "4"
+     }
+    ]
+   },
+   {
+    "name": "including",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "T",
+      "description": "The object to add"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Adds the given object to the current set.",
+    "result": "A set containing all elements of source set plus the given object",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->including('d')",
+      "result": "OrderedSet{'a', 'b', 'c', 'd'}"
+     }
+    ]
+   },
+   {
+    "name": "excluding",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "Object",
+      "description": "The object to remove"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Removes the given object from the current set.",
+    "result": "A set containing all elements of source set minus the given object",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->excluding('c')",
+      "result": "OrderedSet{'a', 'b'}"
+     }
+    ]
+   },
+   {
+    "name": "including",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "T",
+      "description": "The object to add"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Adds the given object to the current sequence.",
+    "result": "A sequence containing all elements of the source sequence plus the given object",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->including('d')",
+      "result": "Sequence{'a', 'b', 'c', 'd'}"
+     }
+    ]
+   },
+   {
+    "name": "excluding",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "Object",
+      "description": "The object to remove"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Removes the given object from the current sequence.",
+    "result": "A sequence containing all elements of source sequence minus the given object",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->excluding('c')",
+      "result": "Sequence{'a', 'b'}"
+     }
+    ]
+   },
+   {
+    "name": "asSequence",
+    "receiver": "Collection(T)",
+    "params": [],
+    "returns": "Sequence(T)",
+    "description": "Returns a sequence representation of the specified collection. Returns the same object if it is already a sequence.",
+    "result": "A sequence with all the elements of the input collection",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->asSequence()",
+      "result": "Sequence{'a', 'b', 'c'}"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->asSequence()",
+      "result": "Sequence{'a', 'b', 'c'}"
+     }
+    ]
+   },
+   {
+    "name": "asSet",
+    "receiver": "Collection(T)",
+    "params": [],
+    "returns": "OrderedSet(T)",
+    "description": "Returns a set representation of the specified collection. Returns the same object if it is already a set.",
+    "result": "A set with all the elements of the input collection",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->asSet()",
+      "result": "OrderedSet{'a', 'b', 'c'}"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c', 'c', 'a'}->asSet()",
+      "result": "OrderedSet{'a', 'b', 'c'}"
+     }
+    ]
+   },
+   {
+    "name": "asOrderedSet",
+    "receiver": "Collection(T)",
+    "params": [],
+    "returns": "OrderedSet(T)",
+    "description": "Returns a set representation of the specified collection. Returns the same object if it is a set already. This operation has the same behavior as \"asSet()\"",
+    "result": "A set with all the elements of the input collection",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->asOrderedSet()",
+      "result": "OrderedSet{'a', 'b', 'c'}"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->asOrderedSet()",
+      "result": "OrderedSet{'a', 'b', 'c'}"
+     }
+    ]
+   },
+   {
+    "name": "first",
+    "receiver": "Collection(T)",
+    "params": [],
+    "returns": "T",
+    "description": "Returns the first element of the specified Collection.",
+    "result": "The first element of the collection",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->first()",
+      "result": "'a'"
+     }
+    ]
+   },
+   {
+    "name": "reverse",
+    "receiver": "Sequence(T)",
+    "params": [],
+    "returns": "Sequence(T)",
+    "description": "Returns the given sequence in reversed order.",
+    "result": "The sequence in reserved order",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->reverse()",
+      "result": "Sequence{'c', 'b', 'a'}"
+     }
+    ]
+   },
+   {
+    "name": "reverse",
+    "receiver": "OrderedSet(T)",
+    "params": [],
+    "returns": "OrderedSet(T)",
+    "description": "Returns the given set in reversed order.",
+    "result": "The set in reserved order",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->reverse()",
+      "result": "OrderedSet{'c', 'b', 'a'}"
+     }
+    ]
+   },
+   {
+    "name": "isEmpty",
+    "receiver": "Collection(T)",
+    "params": [],
+    "returns": "Boolean",
+    "description": "Returns \"true\" when the input collection is empty.",
+    "result": "\"true\" when the input collection is empty.",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->isEmpty()",
+      "result": "false"
+     },
+     {
+      "expression": "Sequence{}->isEmpty()",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "notEmpty",
+    "receiver": "Collection(T)",
+    "params": [],
+    "returns": "Boolean",
+    "description": "Returns \"true\" when the input collection is not empty.",
+    "result": "\"true\" when the input collection is not empty.",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->notEmpty()",
+      "result": "true"
+     },
+     {
+      "expression": "Sequence{}->notEmpty()",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "at",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "position",
+      "type": "Integer",
+      "description": "The position of the element to return ([1..size])"
+     }
+    ],
+    "returns": "T",
+    "description": "Returns the element at the specified position in the sequence.",
+    "result": "The element at the specified position in the list",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->at(1)",
+      "result": "'a'"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->at(2)",
+      "result": "'b'"
+     }
+    ]
+   },
+   {
+    "name": "filter",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "eClassifier",
+      "type": "type",
+      "description": "The type used to filters element in the set"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Keeps only instances of the given EClassifier from the given set.",
+    "result": "A new set containing instances of the given EClassifier or null if the given set is null",
+    "examples": [
+     {
+      "expression": "OrderedSet{anEClass, anEAttribute, anEReference}->filter(ecore::EClass)",
+      "result": "OrederedSet{anEClass}"
+     },
+     {
+      "expression": "OrderedSet{anEClass, anEAttribute}->filter(ecore::EStructuralFeature)",
+      "result": "OrederedSet{anEAttribute}"
+     }
+    ]
+   },
+   {
+    "name": "filter",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "eClassifiers",
+      "type": "types",
+      "description": "The set of type used to filters element in the set"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Keeps only instances of the given set of EClassifier from the given set.",
+    "result": "A new set containing instances of the given set of EClassifiers or null if the given set is null",
+    "examples": [
+     {
+      "expression": "OrderedSet{anEClass, anEAttribute, anEReference}->filter({ecore::EClass | ecore::EReference})",
+      "result": "OrderedSet{anEClass, anEReference}"
+     },
+     {
+      "expression": "OrderedSet{anEClass, anEAttribute, anEPackage}->filter({ecore::EStructuralFeature | ecore::EPacakge})",
+      "result": "OrderedSet{anEAttribute, anEPackage}"
+     }
+    ]
+   },
+   {
+    "name": "filter",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "eClassifier",
+      "type": "type",
+      "description": "The type used to filters element in the sequence"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Keeps only instances of the given EClassifier in the given sequence.",
+    "result": "A new sequence containing instances of the given EClassifier or null if the given sequence is null",
+    "examples": [
+     {
+      "expression": "Sequence{anEClass, anEAttribute, anEReference}->filter(ecore::EClass)",
+      "result": "Sequence{anEClass}"
+     },
+     {
+      "expression": "Sequence{anEClass, anEAttribute}->filter(ecore::EStructuralFeature)",
+      "result": "Sequence{anEAttribute}"
+     }
+    ]
+   },
+   {
+    "name": "filter",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "eClassifiers",
+      "type": "types",
+      "description": "The set of types used to filters element in the sequence"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Keeps only instances of the given EClassifier in the given sequence.",
+    "result": "A new sequence containing instances of the given EClassifiers or null if the given sequence is null",
+    "examples": [
+     {
+      "expression": "Sequence{anEClass, anEAttribute, anEReference}->filter({ecore::EClass | ecore::EReference})",
+      "result": "Sequence{anEClass, anEReference}"
+     },
+     {
+      "expression": "Sequence{anEClass, anEAttribute, anEPackage}->filter({ecore::EStructuralFeature | ecore::EPacakge})",
+      "result": "Sequence{anEAttribute, anEPackage}"
+     }
+    ]
+   },
+   {
+    "name": "sep",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "separator",
+      "type": "Object",
+      "description": "The separator to insert"
+     }
+    ],
+    "returns": "Sequence(Object)",
+    "description": "Inserts the given separator between each elements of the given collection.",
+    "result": "A new sequence, or null if the given collection is null",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->sep('-')",
+      "result": "Sequence{'a', '-', 'b', '-', 'c'}"
+     },
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->sep('-')",
+      "result": "Sequence{'a', '-', 'b', '-', 'c'}"
+     }
+    ]
+   },
+   {
+    "name": "sep",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "prefix",
+      "type": "Object",
+      "description": "The prefix"
+     },
+     {
+      "name": "separator",
+      "type": "Object",
+      "description": "The separator to insert"
+     },
+     {
+      "name": "suffix",
+      "type": "Object",
+      "description": "The suffix"
+     }
+    ],
+    "returns": "Sequence(Object)",
+    "description": "Inserts the given separator between each elements of the given collection, the given prefix before the first element, and the given suffix after the last element.",
+    "result": "A new sequence, or null if the given collection is null",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->sep('[', '-', ']')",
+      "result": "Sequence{'[', 'a', '-', 'b', '-', 'c', ']'}"
+     }
+    ]
+   },
+   {
+    "name": "last",
+    "receiver": "Sequence(T)",
+    "params": [],
+    "returns": "T",
+    "description": "Returns the last element of the given sequence.",
+    "result": "The last element of the given sequence.",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->last()",
+      "result": "'c'"
+     }
+    ]
+   },
+   {
+    "name": "last",
+    "receiver": "OrderedSet(T)",
+    "params": [],
+    "returns": "T",
+    "description": "Returns the last element of the given set.",
+    "result": "The last element of the given set.",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->last()",
+      "result": "'c'"
+     }
+    ]
+   },
+   {
+    "name": "excludes",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "Object",
+      "description": "The object"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Indicates if the given collection doesn't contain the given object.",
+    "result": "\"true\" if the given collection doesn't contain the given object, \"false\" otherwise",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->excludes('a')",
+      "result": "false"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->excludes('d')",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "includes",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "Object",
+      "description": "The object"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Indicates if the given collection contains the given object.",
+    "result": "\"true\" if the given collection contains the given object, \"false\" otherwise",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->includes('a')",
+      "result": "true"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->includes('d')",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "union",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "set2",
+      "type": "OrderedSet(T)",
+      "description": "The second set"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Returns a set containing all the elements of the first and second sets",
+    "result": "A set containing all the elements of the first and second sets",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->union(OrderedSet{'d', 'c'})",
+      "result": "OrderedSet{'a', 'b', 'c', 'd'}"
+     }
+    ]
+   },
+   {
+    "name": "union",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "sequence2",
+      "type": "Sequence(T)",
+      "description": "The second sequence"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Returns a sequence containing all the elements of the first and second sequences",
+    "result": "A sequence containing all the elements of the first and second sequences",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->union(Sequence{'d', 'c'})",
+      "result": "Sequence{'a', 'b', 'c', 'd'}"
+     }
+    ]
+   },
+   {
+    "name": "any",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The lamba"
+     }
+    ],
+    "returns": "T",
+    "description": "Gets the first element in the current collection for which the value returned by the lambda evaluates to \"true\".",
+    "result": "The first element in the given collection for which the value returned by the lambda is \"true\"",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->any(str | str.size() = 1)",
+      "result": "'a'"
+     }
+    ]
+   },
+   {
+    "name": "count",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "Object",
+      "description": "The object"
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns \"1\" if the current set contains the given object, \"0\" otherwise.",
+    "result": "\"1\" if the current set contains the given object, \"0\" otherwise.",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->count('d')",
+      "result": "0"
+     },
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->count('a')",
+      "result": "1"
+     }
+    ]
+   },
+   {
+    "name": "count",
+    "receiver": "Sequence(Object)",
+    "params": [
+     {
+      "name": "object",
+      "type": "Object",
+      "description": "The object"
+     }
+    ],
+    "returns": "Integer",
+    "description": "Counts the number of occurrences of the given object in the given sequence",
+    "result": "The number of times the given object is present in the given sequence",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->count('d')",
+      "result": "0"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->count('a')",
+      "result": "1"
+     }
+    ]
+   },
+   {
+    "name": "exists",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The lambda"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Indicates if it exists an object from the given collection for which the given lambda evaluates to \"true\"",
+    "result": "\"true\" if it exists an object from the given collection that validate the given lamba \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->exists(str | str.size() > 5)",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "forAll",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The lambda"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Indicates if all the objects from the given collection validate the given lamba",
+    "result": "\"true\" if all the objects from the given collection validate the given lamba \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'ccc'}->forAll(str | str.size() = 1)",
+      "result": "false"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->forAll(str | str.size() = 1)",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "excludesAll",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "collection2",
+      "type": "Collection(T)",
+      "description": "The second collection"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Indicates if no elements from the second collection are contained in the first collection",
+    "result": "\"true\" if no elements of the second collection are contained in the first one \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b'}->excludesAll(OrderedSet{'f'})",
+      "result": "true"
+     },
+     {
+      "expression": "Sequence{'a', 'b'}->excludesAll(OrderedSet{'a', 'f'})",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "includesAll",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "collection2",
+      "type": "Collection(T)",
+      "description": "The second collection"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Indicates if all elements from the second collection are contained in the first collection",
+    "result": "\"true\" if all elements of the second collection are contained in the first one \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->includesAll(OrderedSet{'a'})",
+      "result": "true"
+     },
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->includesAll(OrderedSet{'a', 'f'})",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "isUnique",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The lambda"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Indicates if the evaluation of the given lambda gives a different value for all elements of the given collection.",
+    "result": "\"true\" if the evaluation of the lamba gives a different value for all elements of the given collection, \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->isUnique(str | str.size())",
+      "result": "false"
+     },
+     {
+      "expression": "Sequence{'a', 'bb', 'ccc'}->isUnique(str | str.size())",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "one",
+    "receiver": "Collection(T)",
+    "params": [
+     {
+      "name": "lambda",
+      "type": "lambda",
+      "description": "The lambda"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Indicates if one and only one element of the given collection validates the given lambda.",
+    "result": "\"true\" if one and only one element of the given collection validates the given lambda, \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->one(str | str.equals('a'))",
+      "result": "true"
+     },
+     {
+      "expression": "Sequence{'a', 'a', 'c'}->one(str | str.equals('a'))",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "sum",
+    "receiver": "Collection(T)",
+    "params": [],
+    "returns": "Real",
+    "description": "Sums elements of the given collection if possible.",
+    "result": "The sum of elements of the given collection if possible",
+    "examples": [
+     {
+      "expression": "Sequence{1, 2, 3, 4}->sum()",
+      "result": "10"
+     }
+    ]
+   },
+   {
+    "name": "indexOf",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "Object",
+      "description": "The object"
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the index of the given object in the given sequence ([1..size]).",
+    "result": "The index of the given object",
+    "examples": [
+     {
+      "expression": "Sequence{1, 2, 3, 4}->indexOf(3)",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "indexOf",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "Object",
+      "description": "The object"
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the index of the given object in the given set ([1..size]).",
+    "result": "The index of the given object",
+    "examples": [
+     {
+      "expression": "OrderedSet{1, 2, 3, 4}->indexOf(3)",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "insertAt",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "position",
+      "type": "Integer",
+      "description": "The position"
+     },
+     {
+      "name": "object",
+      "type": "T",
+      "description": "The object"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Inserts the given object in a copy of the given sequence at the given position ([1..size]).",
+    "result": "A copy of the given sequence including the object at the given position",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->insertAt(2, 'f')",
+      "result": "Sequence{'a', 'f', 'b', 'c'}"
+     }
+    ]
+   },
+   {
+    "name": "insertAt",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "position",
+      "type": "Integer",
+      "description": "The position"
+     },
+     {
+      "name": "object",
+      "type": "T",
+      "description": "The object"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Inserts the given object in a copy of the given set at the given position ([1..size]). If the given set already contains this object, it will be moved to the accurate position.",
+    "result": "A copy of the given set including the object at the given position if it didn't already contain that object.",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->insertAt(2, 'f')",
+      "result": "Sequence{'a', 'f', 'b', 'c'}"
+     }
+    ]
+   },
+   {
+    "name": "prepend",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "T",
+      "description": "The object"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Inserts the given object in a copy of the given sequence at the first position.",
+    "result": "A copy of the given sequence including the object at the first position",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->prepend('f')",
+      "result": "Sequence{'f', 'a', 'b', 'c'}"
+     }
+    ]
+   },
+   {
+    "name": "prepend",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "object",
+      "type": "T",
+      "description": "The object"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Inserts the given object in a copy of the given set at the first position. If the set already contained the given object, it is moved to the first position.",
+    "result": "A copy of the given set including the object at the first position",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->prepend('f')",
+      "result": "OrderedSet{'f', 'a', 'b', 'c'}"
+     }
+    ]
+   },
+   {
+    "name": "intersection",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "collection",
+      "type": "Collection(T)",
+      "description": "The collection"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Creates a set with the elements from the given set that are also present in the given collection.",
+    "result": "The created set with elements from the given set that are also present in the given collection",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->intersection(OrderedSet{'a', 'f'})",
+      "result": "OrderedSet{'a'}"
+     }
+    ]
+   },
+   {
+    "name": "intersection",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "collection",
+      "type": "Collection(T)",
+      "description": "The collection"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Creates a sequence with elements from the given sequence that are present in both the current sequence and the given other {@code Collection}. Iteration order will match that of the current sequence. Duplicates from the first list will all be kept in the result if they also are in the second one, but duplicates from the second list will be dumped even if they are present in the first.",
+    "result": "The intersection of both collections",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->intersection(OrderedSet{'a', 'f'})",
+      "result": "Sequence{'a'}"
+     }
+    ]
+   },
+   {
+    "name": "subOrderedSet",
+    "receiver": "OrderedSet(T)",
+    "params": [
+     {
+      "name": "startIndex",
+      "type": "Integer",
+      "description": "The high end point (inclusive) of the subset. Must not be greater than the current set's size."
+     },
+     {
+      "name": "endIndex",
+      "type": "Integer"
+     }
+    ],
+    "returns": "OrderedSet(T)",
+    "description": "Returns a subset of the given set",
+    "result": "A subset of the given set",
+    "examples": [
+     {
+      "expression": "OrderedSet{'a', 'b', 'c'}->subOrderedSet(1, 2)",
+      "result": "OrderedSet{'a', 'b'}"
+     }
+    ]
+   },
+   {
+    "name": "subSequence",
+    "receiver": "Sequence(T)",
+    "params": [
+     {
+      "name": "startIndex",
+      "type": "Integer",
+      "description": "The high end point (inclusive) of the subsequence"
+     },
+     {
+      "name": "endIndex",
+      "type": "Integer"
+     }
+    ],
+    "returns": "Sequence(T)",
+    "description": "Returns a subset of the given sequence",
+    "result": "A subset of the given sequence",
+    "examples": [
+     {
+      "expression": "Sequence{'a', 'b', 'c'}->subSequence(1, 2)",
+      "result": "Sequence{'a', 'b'}"
+     }
+    ]
+   }
+  ],
+  "ComparableServices": [
+   {
+    "name": "lessThan",
+    "receiver": "T",
+    "params": [
+     {
+      "name": "b",
+      "type": "T",
+      "description": "The second comparable (can be null)"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Compares \"a\" to \"b\" and return \"true\" if \"a\" is less than \"b\".",
+    "result": "\"true\" \"a\" is less than \"b\", \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'Hello' < 'Hello'",
+      "result": "false"
+     },
+     {
+      "expression": "'Hello' < 'World'",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "lessThanEqual",
+    "receiver": "T",
+    "params": [
+     {
+      "name": "b",
+      "type": "T",
+      "description": "The second comparable (can be null)"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Compares \"a\" to \"b\" and return \"true\" if \"a\" is less than or equal to \"b\".",
+    "result": "\"true\" \"a\" is less than or equal to \"b\", \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'Hello' <='Hello'",
+      "result": "true"
+     },
+     {
+      "expression": "'Hello' <='World'",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "greaterThan",
+    "receiver": "T",
+    "params": [
+     {
+      "name": "b",
+      "type": "T",
+      "description": "The second comparable (can be null)"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Compares \"a\" to \"b\" and return \"true\" if \"a\" is greater than \"b\".",
+    "result": "\"true\" \"a\" is greater than \"b\", \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'Hello' > 'Abc'",
+      "result": "true"
+     },
+     {
+      "expression": "'Hello' > 'Hello'",
+      "result": "false"
+     }
+    ]
+   },
+   {
+    "name": "greaterThanEqual",
+    "receiver": "T",
+    "params": [
+     {
+      "name": "b",
+      "type": "T",
+      "description": "The second comparable (can be null)"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Compares \"a\" to \"b\" and return \"true\" if \"a\" is greater than or equal to \"b\".",
+    "result": "\"true\" \"a\" is greater than or equal to \"b\", \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'Hello' >= 'Abc'",
+      "result": "true"
+     },
+     {
+      "expression": "'Hello' >= 'Hello'",
+      "result": "true"
+     }
+    ]
+   }
+  ],
+  "EObjectServices": [
+   {
+    "name": "eAllContents",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a sequence of the EObjects recursively contained in the specified root eObject.",
+    "result": "The recursive content of the specified eObject.",
+    "examples": [
+     {
+      "expression": "anEPackage.eAllContents()",
+      "result": "Sequence{firstEClass, firstEAttribute, secondEClass, firstDataType}"
+     }
+    ]
+   },
+   {
+    "name": "eAllContents",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "type",
+      "type": "type",
+      "description": "The type used to select elements"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a sequence of the EObjects recursively contained in the specified root eObject and that are instances of the specified EClass",
+    "result": "The recursive content of the specified eObject.",
+    "examples": [
+     {
+      "expression": "anEPackage.eAllContents(ecore::EClass)",
+      "result": "Sequence{firstEClass, secondEClass}"
+     }
+    ]
+   },
+   {
+    "name": "eAllContents",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "types",
+      "type": "types",
+      "description": "The set of types used to select elements"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a sequence of the EObjects recursively contained in the specified root eObject and that are instances of the specified EClass",
+    "result": "The recursive content of the specified eObject.",
+    "examples": [
+     {
+      "expression": "anEPackage.eAllContents({ecore::EPackage | ecore::EClass})",
+      "result": "Sequence{ePackage, eClass, ...}"
+     }
+    ]
+   },
+   {
+    "name": "eContents",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "Sequence(EObject)",
+    "description": "Returns the contents of the specified EObject instance.",
+    "result": "The content of the specified eObject.",
+    "examples": [
+     {
+      "expression": "anEPackage.eContents()",
+      "result": "Sequence{firstEClass, secondEClass, firstDataType}"
+     }
+    ]
+   },
+   {
+    "name": "eContents",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "type",
+      "type": "type",
+      "description": "The type filter."
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a sequence made of the instances of the specified type in the contents of the specified eObject.",
+    "result": "The filtered content of the specified eObject.",
+    "examples": [
+     {
+      "expression": "anEPackage.eContents(ecore::EDataType)",
+      "result": "Sequence{firstDataType}"
+     }
+    ]
+   },
+   {
+    "name": "eContents",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "types",
+      "type": "types",
+      "description": "The Set of types filter."
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a sequence made of the instances of the specified types in the contents of the specified eObject.",
+    "result": "The filtered content of the specified eObject.",
+    "examples": [
+     {
+      "expression": "anEPackage.eContents({ecore::EPackage | ecore::EClass})",
+      "result": "Sequence{SubEPackage, eClass, ... }"
+     }
+    ]
+   },
+   {
+    "name": "eContainer",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "EObject",
+    "description": "Returns the container of the specified EObject",
+    "result": "The container of the specified eObject.",
+    "examples": [
+     {
+      "expression": "firstEAttribute.eContainer()",
+      "result": "firstEClass"
+     }
+    ]
+   },
+   {
+    "name": "eContainer",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "type",
+      "type": "type",
+      "description": "The type filter."
+     }
+    ],
+    "returns": "EObject",
+    "description": "Returns the first container of the specified EObject that matches the given type",
+    "result": "The first container of the specified eObject that matches the given type.",
+    "examples": [
+     {
+      "expression": "firstEAttribute.eContainer(ecore::EPackage)",
+      "result": "anEPackage"
+     }
+    ]
+   },
+   {
+    "name": "eContainerOrSelf",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "type",
+      "type": "type",
+      "description": "The type filter."
+     }
+    ],
+    "returns": "EObject",
+    "description": "Returns self or the first container of the specified EObject that matches the given type",
+    "result": "Self or the first container of the specified eObject that matches the given type.",
+    "examples": [
+     {
+      "expression": "firstEAttribute.eContainerOrSelf(ecore::EAttribute)",
+      "result": "firstEAttribute"
+     }
+    ]
+   },
+   {
+    "name": "eClass",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "type",
+    "description": "Returns the EClass of the specified EObject",
+    "result": "The EClass of the specified EObject"
+   },
+   {
+    "name": "eContainingFeature",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "EStructuralFeature",
+    "description": "Returns the containing feature of the specified EObject",
+    "result": "The containing feature of the specified EObject"
+   },
+   {
+    "name": "eContainmentFeature",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "EReference",
+    "description": "Returns the containment feature of the specified EObject",
+    "result": "The containment feature of the specified EObject"
+   },
+   {
+    "name": "eInverse",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "OrderedSet(EObject)",
+    "description": "Returns the set containing the inverse references.",
+    "result": "The set of the inverse references"
+   },
+   {
+    "name": "eInverse",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "type",
+      "type": "type",
+      "description": "The type filter."
+     }
+    ],
+    "returns": "OrderedSet(EObject)",
+    "description": "Returns the elements of the given type from the set of the inverse references of the receiver.",
+    "result": "The set of the inverse references"
+   },
+   {
+    "name": "eInverse",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "featureName",
+      "type": "String",
+      "description": "The feature name."
+     }
+    ],
+    "returns": "OrderedSet(EObject)",
+    "description": "Returns the elements from the set of the inverse references of the receiver that are referencing the receiver using a feature with the given name.",
+    "result": "The set of the inverse references"
+   },
+   {
+    "name": "eGet",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "featureName",
+      "type": "String",
+      "description": "The name of the feature which value we need to retrieve."
+     }
+    ],
+    "returns": "Object",
+    "description": "Handles calls to the operation \"eGet\". This will fetch the value of the feature named \"featureName\" on \"source\"",
+    "result": "The value of the given feature on the given EObject"
+   },
+   {
+    "name": "allInstances",
+    "receiver": "type",
+    "params": [],
+    "returns": "Sequence(EObject)",
+    "description": "Returns all instances of the EClass",
+    "result": "all instances of the EClass"
+   },
+   {
+    "name": "allInstances",
+    "receiver": "types",
+    "params": [],
+    "returns": "Sequence(EObject)",
+    "description": "Returns all instances of any EClass from the OrderedSet",
+    "result": "all instances of any EClass from the OrderedSet"
+   },
+   {
+    "name": "eCrossReferences",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "Object",
+    "description": "Returns the list of all EObjects cross-referenced from the receiver.",
+    "result": "The list of all EObjects cross-referenced from the receiver."
+   }
+  ],
+  "NumberServices": [
+   {
+    "name": "unaryMin",
+    "receiver": "Integer",
+    "params": [],
+    "returns": "Integer",
+    "description": "Performs the negation of the specified argument.",
+    "result": "The negation of the argument.",
+    "comment": "You can use \"-expression\" for the same result.",
+    "examples": [
+     {
+      "expression": "1.unaryMin()",
+      "result": "-1"
+     },
+     {
+      "expression": "-1.unaryMin()",
+      "result": "1"
+     }
+    ]
+   },
+   {
+    "name": "unaryMin",
+    "receiver": "Real",
+    "params": [],
+    "returns": "Real",
+    "description": "Performs the negation of the specified argument.",
+    "result": "The negation of the argument.",
+    "comment": "You can use \"-expression\" for the same result.",
+    "examples": [
+     {
+      "expression": "3.14.unaryMin()",
+      "result": "-3.14"
+     },
+     {
+      "expression": "-3.14.unaryMin()",
+      "result": "3.14"
+     }
+    ]
+   },
+   {
+    "name": "abs",
+    "receiver": "Real",
+    "params": [],
+    "returns": "Real",
+    "description": "Returns the absolute value of self, self if it is already a positive number.",
+    "result": "The absolute value of self, self if it is already a positive number",
+    "examples": [
+     {
+      "expression": "-3.14.abs()",
+      "result": "3.14"
+     },
+     {
+      "expression": "3.14.abs()",
+      "result": "3.14"
+     }
+    ]
+   },
+   {
+    "name": "abs",
+    "receiver": "Integer",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns the absolute value of self, self if it is already a positive number.",
+    "result": "The absolute value of self, self if it is already a positive number",
+    "examples": [
+     {
+      "expression": "-3.abs()",
+      "result": "3"
+     },
+     {
+      "expression": "3.abs()",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "floor",
+    "receiver": "Real",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns the integer part of self.",
+    "result": "The integer part of self.",
+    "examples": [
+     {
+      "expression": "3.14.floor()",
+      "result": "3"
+     },
+     {
+      "expression": "3.66.floor()",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "floor",
+    "receiver": "Integer",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns self.",
+    "result": "Self.",
+    "examples": [
+     {
+      "expression": "3.floor()",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "max",
+    "receiver": "Integer",
+    "params": [
+     {
+      "name": "r",
+      "type": "Integer",
+      "description": "The other value."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the greatest number between self and r.",
+    "result": "The greatest number between self and r.",
+    "examples": [
+     {
+      "expression": "3.max(6)",
+      "result": "6"
+     },
+     {
+      "expression": "6.max(3)",
+      "result": "6"
+     }
+    ]
+   },
+   {
+    "name": "max",
+    "receiver": "Real",
+    "params": [
+     {
+      "name": "r",
+      "type": "Real",
+      "description": "The other value."
+     }
+    ],
+    "returns": "Real",
+    "description": "Returns the greatest number between self and r.",
+    "result": "The greatest number between self and r.",
+    "examples": [
+     {
+      "expression": "3.14.max(6.7)",
+      "result": "6.7"
+     },
+     {
+      "expression": "6.7.max(3.14)",
+      "result": "6.7"
+     }
+    ]
+   },
+   {
+    "name": "min",
+    "receiver": "Integer",
+    "params": [
+     {
+      "name": "r",
+      "type": "Integer",
+      "description": "The other value."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the lowest number between self and r.",
+    "result": "The lowest number between self and r.",
+    "examples": [
+     {
+      "expression": "3.min(6)",
+      "result": "3"
+     },
+     {
+      "expression": "6.min(3)",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "min",
+    "receiver": "Real",
+    "params": [
+     {
+      "name": "r",
+      "type": "Real",
+      "description": "The other value."
+     }
+    ],
+    "returns": "Real",
+    "description": "Returns the lowest number between self and r.",
+    "result": "The lowest number between self and r.",
+    "examples": [
+     {
+      "expression": "3.14.min(6.7)",
+      "result": "3.14"
+     },
+     {
+      "expression": "6.7.min(3.14)",
+      "result": "3.14"
+     }
+    ]
+   },
+   {
+    "name": "round",
+    "receiver": "Real",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns the nearest integer to self.",
+    "result": "The nearest integer to self.",
+    "examples": [
+     {
+      "expression": "3.14.round()",
+      "result": "3"
+     },
+     {
+      "expression": "3.66.round()",
+      "result": "4"
+     }
+    ]
+   },
+   {
+    "name": "round",
+    "receiver": "Integer",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns self.",
+    "result": "Self.",
+    "examples": [
+     {
+      "expression": "3.round()",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "receiver": "Real",
+    "params": [
+     {
+      "name": "i",
+      "type": "Real",
+      "description": "The divider."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the integer quotient of the division of self by i.",
+    "result": "The integer quotient of the division of self by i.",
+    "examples": [
+     {
+      "expression": "6.9.div(3.1)",
+      "result": "2"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "receiver": "Integer",
+    "params": [
+     {
+      "name": "i",
+      "type": "Integer",
+      "description": "The divider."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the integer quotient of the division of self by i.",
+    "result": "The integer quotient of the division of self by i.",
+    "examples": [
+     {
+      "expression": "7.div(3)",
+      "result": "2"
+     }
+    ]
+   },
+   {
+    "name": "mod",
+    "receiver": "Real",
+    "params": [
+     {
+      "name": "i",
+      "type": "Real",
+      "description": "The divider."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the integer remainder of the division of self by i.",
+    "result": "The integer remainder of the division of self by i.",
+    "examples": [
+     {
+      "expression": "7.5.div(3.1)",
+      "result": "1"
+     }
+    ]
+   },
+   {
+    "name": "mod",
+    "receiver": "Integer",
+    "params": [
+     {
+      "name": "i",
+      "type": "Integer",
+      "description": "The divider."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the integer remainder of the division of self by i.",
+    "result": "The integer remainder of the division of self by i.",
+    "examples": [
+     {
+      "expression": "7.div(3)",
+      "result": "1"
+     }
+    ]
+   },
+   {
+    "name": "unaryMin",
+    "receiver": "Integer",
+    "params": [],
+    "returns": "Integer",
+    "description": "Performs the negation of the specified argument.",
+    "result": "The negation of the argument.",
+    "comment": "You can use \"-expression\" for the same result.",
+    "examples": [
+     {
+      "expression": "1.unaryMin()",
+      "result": "-1"
+     },
+     {
+      "expression": "-1.unaryMin()",
+      "result": "1"
+     }
+    ]
+   },
+   {
+    "name": "unaryMin",
+    "receiver": "Real",
+    "params": [],
+    "returns": "Real",
+    "description": "Performs the negation of the specified argument.",
+    "result": "The negation of the argument.",
+    "comment": "You can use \"-expression\" for the same result.",
+    "examples": [
+     {
+      "expression": "3.14.unaryMin()",
+      "result": "-3.14"
+     },
+     {
+      "expression": "-3.14.unaryMin()",
+      "result": "3.14"
+     }
+    ]
+   },
+   {
+    "name": "abs",
+    "receiver": "Real",
+    "params": [],
+    "returns": "Real",
+    "description": "Returns the absolute value of self, self if it is already a positive number.",
+    "result": "The absolute value of self, self if it is already a positive number",
+    "examples": [
+     {
+      "expression": "-3.14.abs()",
+      "result": "3.14"
+     },
+     {
+      "expression": "3.14.abs()",
+      "result": "3.14"
+     }
+    ]
+   },
+   {
+    "name": "abs",
+    "receiver": "Integer",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns the absolute value of self, self if it is already a positive number.",
+    "result": "The absolute value of self, self if it is already a positive number",
+    "examples": [
+     {
+      "expression": "-3.abs()",
+      "result": "3"
+     },
+     {
+      "expression": "3.abs()",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "floor",
+    "receiver": "Real",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns the integer part of self.",
+    "result": "The integer part of self.",
+    "examples": [
+     {
+      "expression": "3.14.floor()",
+      "result": "3"
+     },
+     {
+      "expression": "3.66.floor()",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "floor",
+    "receiver": "Integer",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns self.",
+    "result": "Self.",
+    "examples": [
+     {
+      "expression": "3.floor()",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "max",
+    "receiver": "Integer",
+    "params": [
+     {
+      "name": "r",
+      "type": "Integer",
+      "description": "The other value."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the greatest number between self and r.",
+    "result": "The greatest number between self and r.",
+    "examples": [
+     {
+      "expression": "3.max(6)",
+      "result": "6"
+     },
+     {
+      "expression": "6.max(3)",
+      "result": "6"
+     }
+    ]
+   },
+   {
+    "name": "max",
+    "receiver": "Real",
+    "params": [
+     {
+      "name": "r",
+      "type": "Real",
+      "description": "The other value."
+     }
+    ],
+    "returns": "Real",
+    "description": "Returns the greatest number between self and r.",
+    "result": "The greatest number between self and r.",
+    "examples": [
+     {
+      "expression": "3.14.max(6.7)",
+      "result": "6.7"
+     },
+     {
+      "expression": "6.7.max(3.14)",
+      "result": "6.7"
+     }
+    ]
+   },
+   {
+    "name": "min",
+    "receiver": "Integer",
+    "params": [
+     {
+      "name": "r",
+      "type": "Integer",
+      "description": "The other value."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the lowest number between self and r.",
+    "result": "The lowest number between self and r.",
+    "examples": [
+     {
+      "expression": "3.min(6)",
+      "result": "3"
+     },
+     {
+      "expression": "6.min(3)",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "min",
+    "receiver": "Real",
+    "params": [
+     {
+      "name": "r",
+      "type": "Real",
+      "description": "The other value."
+     }
+    ],
+    "returns": "Real",
+    "description": "Returns the lowest number between self and r.",
+    "result": "The lowest number between self and r.",
+    "examples": [
+     {
+      "expression": "3.14.min(6.7)",
+      "result": "3.14"
+     },
+     {
+      "expression": "6.7.min(3.14)",
+      "result": "3.14"
+     }
+    ]
+   },
+   {
+    "name": "round",
+    "receiver": "Real",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns the nearest integer to self.",
+    "result": "The nearest integer to self.",
+    "examples": [
+     {
+      "expression": "3.14.round()",
+      "result": "3"
+     },
+     {
+      "expression": "3.66.round()",
+      "result": "4"
+     }
+    ]
+   },
+   {
+    "name": "round",
+    "receiver": "Integer",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns self.",
+    "result": "Self.",
+    "examples": [
+     {
+      "expression": "3.round()",
+      "result": "3"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "receiver": "Real",
+    "params": [
+     {
+      "name": "i",
+      "type": "Real",
+      "description": "The divider."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the long quotient of the division of self by i.",
+    "result": "The integer quotient of the division of self by i.",
+    "examples": [
+     {
+      "expression": "6.9.div(3.1)",
+      "result": "2"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "receiver": "Integer",
+    "params": [
+     {
+      "name": "i",
+      "type": "Integer",
+      "description": "The divider."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the long quotient of the division of self by i.",
+    "result": "The long quotient of the division of self by i.",
+    "examples": [
+     {
+      "expression": "7.div(3)",
+      "result": "2"
+     }
+    ]
+   },
+   {
+    "name": "mod",
+    "receiver": "Real",
+    "params": [
+     {
+      "name": "i",
+      "type": "Real",
+      "description": "The divider."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the integer remainder of the division of self by i.",
+    "result": "The integer remainder of the division of self by i.",
+    "examples": [
+     {
+      "expression": "7.5.div(3.1)",
+      "result": "1"
+     }
+    ]
+   },
+   {
+    "name": "mod",
+    "receiver": "Integer",
+    "params": [
+     {
+      "name": "i",
+      "type": "Integer",
+      "description": "The divider."
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the long remainder of the division of self by i.",
+    "result": "The long remainder of the division of self by i.",
+    "examples": [
+     {
+      "expression": "7.div(3)",
+      "result": "1"
+     }
+    ]
+   },
+   {
+    "name": "toDouble",
+    "receiver": "Integer",
+    "params": [],
+    "returns": "Real",
+    "description": "Returns the double value of the given integer.",
+    "result": "The double value.",
+    "examples": [
+     {
+      "expression": "1.toDouble()",
+      "result": "1.0"
+     }
+    ]
+   },
+   {
+    "name": "toDouble",
+    "receiver": "Real",
+    "params": [],
+    "returns": "Real",
+    "description": "Returns the double value of the given float.",
+    "result": "The double value.",
+    "examples": [
+     {
+      "expression": "1.0.toDouble()",
+      "result": "1.0"
+     }
+    ]
+   },
+   {
+    "name": "toLong",
+    "receiver": "Integer",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns the long value of the given integer.",
+    "result": "The long value.",
+    "examples": [
+     {
+      "expression": "1.toDouble()",
+      "result": "1"
+     }
+    ]
+   }
+  ],
+  "ResourceServices": [
+   {
+    "name": "eResource",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "Resource",
+    "description": "Returns the Resource containing the given EObject. This service is equivalent to a direct call to EObject#eResource().",
+    "result": "The Resource containing the given EObject."
+   },
+   {
+    "name": "getURI",
+    "receiver": "Resource",
+    "params": [],
+    "returns": "URI",
+    "description": "Returns the URI of the given Resource. This service is equivalent to a direct call to Resource#getURI()",
+    "result": "The URI of the given Resource."
+   },
+   {
+    "name": "getContents",
+    "receiver": "Resource",
+    "params": [],
+    "returns": "Sequence(EObject)",
+    "description": "Returns the direct content of the given Resource. This service is equivalent to a direct call to Resource#getContents()",
+    "result": "The direct content of the given Resource."
+   },
+   {
+    "name": "getContents",
+    "receiver": "Resource",
+    "params": [
+     {
+      "name": "type",
+      "type": "type",
+      "description": "The type that the returned EObjects must match"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns the EObjects of the given type from the direct content of the given Resource.",
+    "result": "The EObjects from the direct content of the given Resource that match the given type."
+   },
+   {
+    "name": "lastSegment",
+    "receiver": "URI",
+    "params": [],
+    "returns": "String",
+    "description": "Returns the last segment of the given URI. This service is equivalent to a direct call to URI#lastSegment()",
+    "result": "The last segment of the given URI."
+   },
+   {
+    "name": "fileExtension",
+    "receiver": "URI",
+    "params": [],
+    "returns": "String",
+    "description": "Returns the extension of the file referred to by the given URI. This service is equivalent to a direct call to URI#fileExtension()",
+    "result": "The extension of the file referred to by the given URI."
+   },
+   {
+    "name": "isPlatformResource",
+    "receiver": "URI",
+    "params": [],
+    "returns": "Boolean",
+    "description": "Returns \"true\" if the given URI is a platform resource URI. This service is equivalent to a direct call to URI#isPlatformResource()",
+    "result": "\"true\" if the given URI is a platform resource URI, \"false\" otherwise."
+   },
+   {
+    "name": "isPlatformPlugin",
+    "receiver": "URI",
+    "params": [],
+    "returns": "Boolean",
+    "description": "Returns \"true\" if the given URI is a platform plugin URI. This service is equivalent to a direct call to URI#isPlatformPlugin()",
+    "result": "\"true\" if the given URI is a platform plugin URI, \"false\" otherwise."
+   }
+  ],
+  "StringServices": [
+   {
+    "name": "concat",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "b",
+      "type": "String",
+      "description": "The String that will be appended at the end of the current String."
+     }
+    ],
+    "returns": "String",
+    "description": "Returns a string that is the result of the concatenation of the current string and the string \"b\".",
+    "result": "The concatenated String.",
+    "comment": "This operation behaves like '+' between two strings.",
+    "examples": [
+     {
+      "expression": "'Hello'.concat('World')",
+      "result": "HelloWorld"
+     }
+    ]
+   },
+   {
+    "name": "add",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "b",
+      "type": "String",
+      "description": "The String that will be appended at the end of the current String."
+     }
+    ],
+    "returns": "String",
+    "description": "Returns a string that is the result of the concatenation of the current string and the string \"b\".",
+    "result": "The concatenated String.",
+    "comment": "This operation behaves like '+' between two strings.",
+    "examples": [
+     {
+      "expression": "'Hello' + 'World'",
+      "result": "HelloWorld"
+     }
+    ]
+   },
+   {
+    "name": "replace",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "regex",
+      "type": "String",
+      "description": "The regular expression used to find the substring to replace in the current String."
+     },
+     {
+      "name": "replacement",
+      "type": "String",
+      "description": "The replacement String."
+     }
+    ],
+    "returns": "String",
+    "description": "Replaces the first substring of the current String that matches the regular expression \"regex\" with the String \"replacement\".",
+    "result": "Returns the resulting String of a substitution of the first substring matching the given regex by the given replacement",
+    "examples": [
+     {
+      "expression": "'Hello'.replace('(.*)ll', 'Wh')",
+      "result": "'Who'"
+     }
+    ]
+   },
+   {
+    "name": "replaceAll",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "regex",
+      "type": "String",
+      "description": "The regular expression used to find all the substrings to replace in the current String."
+     },
+     {
+      "name": "replacement",
+      "type": "String",
+      "description": "The replacement String."
+     }
+    ],
+    "returns": "String",
+    "description": "Replaces each substring of the current String that matches the given regular expression \"regex\" with the String \"replacement\".",
+    "result": "Returns the resulting String of a substitution of all the substrings matching the given regex by the given replacement",
+    "examples": [
+     {
+      "expression": "'TestTest'.replace('.st', 'erminated')",
+      "result": "'TerminatedTerminated'"
+     }
+    ]
+   },
+   {
+    "name": "prefix",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "prefix",
+      "type": "String",
+      "description": "The String that will be prepended before the current String"
+     }
+    ],
+    "returns": "String",
+    "description": "Returns the current String prefixed with the given \"prefix\".",
+    "result": "The current String prefixed with the given \"prefix\"",
+    "examples": [
+     {
+      "expression": "'World'.prefix('Hello')",
+      "result": "'HelloWorld'"
+     }
+    ]
+   },
+   {
+    "name": "contains",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "b",
+      "type": "String",
+      "description": "The String that we will look for in the current String"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Returns \"true\" if the current String contains the String \"b\"",
+    "result": "\"true\" if the current String contains the String \"b\", \"false\" otherwise",
+    "examples": [
+     {
+      "expression": "'Hello'.contains('llo')",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "matches",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "regex",
+      "type": "String",
+      "description": "The regex used for the match"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Returns \"true\" if the current String matches the given \"regex\".",
+    "result": "\"true\" if \"self\" matches the given regex, \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'Hello'.matches('*llo')",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "endsWith",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "b",
+      "type": "String",
+      "description": "The String that may be at the end of the current String"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Returns true if the current String ends with the string \"b\".",
+    "result": "\"true\" if the current String ends with the string \"b\", \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'Hello'.endsWidth('llo')",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "startsWith",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "b",
+      "type": "String",
+      "description": "The String that may be at the beginning of the current String"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Returns true if the current String starts with the string \"b\".",
+    "result": "\"true\" if the current String starts with the string \"b\", \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'Hello'.startsWith('Hell')",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "equalsIgnoreCase",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "b",
+      "type": "String",
+      "description": "The String to compare with the current String"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Returns true if the current String is equals to the String \"b\" without considering case in the comparison.",
+    "result": "\"true\" if the current String is equal to the string \"b\", without considering case, \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'Hello'.equalsIgnoreCase('hello')",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "first",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "n",
+      "type": "Integer",
+      "description": "The number of characters that must be retrieved from the beginning of the current String."
+     }
+    ],
+    "returns": "String",
+    "description": "Returns the \"n\" first characters of the current String, or the current String itself if its size is less than \"n\".",
+    "result": "The \"n\" first characters of the current String",
+    "examples": [
+     {
+      "expression": "'HelloWorld'.first(5)",
+      "result": "'Hello'"
+     }
+    ]
+   },
+   {
+    "name": "last",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "n",
+      "type": "Integer",
+      "description": "The number of characters that must be retrieved from the end of the current String"
+     }
+    ],
+    "returns": "String",
+    "description": "Returns the \"n\" last characters of the current String, or the current String if its size is less than \"n\".",
+    "result": "The \"n\" last characters of the current String",
+    "examples": [
+     {
+      "expression": "'HelloWorld'.last(5)",
+      "result": "'World'"
+     }
+    ]
+   },
+   {
+    "name": "lastIndex",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "subString",
+      "type": "String",
+      "description": "The substring that we want to find in the current String"
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the index of the last occurrence of \"subString\" in the current String, \"-1\" if the current String doesn't contain this particular substring. The index referential is 1 as in OCL and not 0.",
+    "result": "The index of the last occurrence of subString in the current String or -1 if not found",
+    "examples": [
+     {
+      "expression": "'HelloHello'.lastIndex('World')",
+      "result": "6"
+     }
+    ]
+   },
+   {
+    "name": "index",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "b",
+      "type": "String"
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the index of the first occurrence \"subString\" in the current String, or -1 if \"subString\" is not in the current String. The index referential is 1 as in OCL and not 0.",
+    "result": "The index of the first occurrence of subString in the current String or -1 if not found",
+    "examples": [
+     {
+      "expression": "'HelloHello'.index('Hello')",
+      "result": "1"
+     }
+    ]
+   },
+   {
+    "name": "index",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "subString",
+      "type": "String",
+      "description": "The substring that we want to find in the current String"
+     },
+     {
+      "name": "index",
+      "type": "Integer"
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the index of the first occurrence \"subString\" in the current String from the given index, or -1 if \"subString\" is not in the current String. The index referential is 1 as in OCL and not 0.",
+    "result": "The index of the first occurrence of subString in the current String or -1 if not found",
+    "examples": [
+     {
+      "expression": "'HelloHello'.index('Hello', 2)",
+      "result": "6"
+     }
+    ]
+   },
+   {
+    "name": "lastIndex",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "subString",
+      "type": "String",
+      "description": "The substring that we want to find in the current String"
+     },
+     {
+      "name": "index",
+      "type": "Integer"
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns the index of the last occurrence \"subString\" in the current String searching backward from the given index, or -1 if \"subString\" is not in the current String. The index referential is 1 as in OCL and not 0.",
+    "result": "The index of the last occurrence of subString in the current String or -1 if not found",
+    "examples": [
+     {
+      "expression": "'HelloHello'.lastIndex('Hello', 7)",
+      "result": "1"
+     }
+    ]
+   },
+   {
+    "name": "toLower",
+    "receiver": "String",
+    "params": [],
+    "returns": "String",
+    "description": "Returns the current String with all characters transformed to lower case.",
+    "result": "The current String with all upper case characters converted to lower case.",
+    "examples": [
+     {
+      "expression": "'HelloWorld'.toLower()",
+      "result": "'helloworld'"
+     }
+    ]
+   },
+   {
+    "name": "toLowerFirst",
+    "receiver": "String",
+    "params": [],
+    "returns": "String",
+    "description": "Returns the self string with the first characters transformed to lower case.",
+    "result": "The current String with the first character transformed to lower case.",
+    "examples": [
+     {
+      "expression": "'HelloWorld'.toLowerFirst()",
+      "result": "'helloWorld'"
+     }
+    ]
+   },
+   {
+    "name": "toUpper",
+    "receiver": "String",
+    "params": [],
+    "returns": "String",
+    "description": "Returns the current String with all characters transformed to upper case.",
+    "result": "The current String with all lower case characters converted to upper case.",
+    "examples": [
+     {
+      "expression": "'HelloWorld'.toUpper()",
+      "result": "'HELLOWORLD'"
+     }
+    ]
+   },
+   {
+    "name": "toUpperFirst",
+    "receiver": "String",
+    "params": [],
+    "returns": "String",
+    "description": "Returns the current String with the first characters transformed to upper case.",
+    "result": "The current String with the first character transformed to upper case.",
+    "examples": [
+     {
+      "expression": "'helloworld'.toUpperFirst()",
+      "result": "'Helloworld'"
+     }
+    ]
+   },
+   {
+    "name": "isAlpha",
+    "receiver": "String",
+    "params": [],
+    "returns": "Boolean",
+    "description": "Returns \"true\" if self consists only of alphabetical characters, \"false\" otherwise.",
+    "result": "\"true\" if self consists only of alphabetical characters, \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'abc123'.isAlpha()",
+      "result": "false"
+     },
+     {
+      "expression": "'abcdef'.isAlpha()",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "isAlphaNum",
+    "receiver": "String",
+    "params": [],
+    "returns": "Boolean",
+    "description": "Returns \"true\" if self consists only of alphanumeric characters, \"false\" otherwise.",
+    "result": "\"true\" if self consists only of alphanumeric characters, \"false\" otherwise.",
+    "examples": [
+     {
+      "expression": "'abc123'.isAlphaNum()",
+      "result": "true"
+     },
+     {
+      "expression": "'abcdef'.isAlphaNum()",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "size",
+    "receiver": "String",
+    "params": [],
+    "returns": "Integer",
+    "description": "Return the length of the current String.",
+    "result": "The length of the specified string",
+    "examples": [
+     {
+      "expression": "'HelloWorld'.size()",
+      "result": "10"
+     }
+    ]
+   },
+   {
+    "name": "substring",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "lower",
+      "type": "Integer",
+      "description": "The lower bound"
+     }
+    ],
+    "returns": "String",
+    "description": "Returns a string containing all characters from self starting from index lower up to the end of the string included. The lower parameter should be contained between 1 and self.size() included. Lower cannot be greater than the size of the String.",
+    "result": "A string containing all characters from self starting from index lower included.",
+    "examples": [
+     {
+      "expression": "'HelloWorld'.substring(5)",
+      "result": "'oWorld'",
+      "correction": "corrected: upstream documentation says 'World', but the code is 1-based (self.substring(lower - 1)), so index 5 is the letter o"
+     },
+     {
+      "expression": "'HelloWorld'.substring(1)",
+      "result": "'HelloWorld'"
+     }
+    ]
+   },
+   {
+    "name": "substring",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "lower",
+      "type": "Integer",
+      "description": "The lower bound"
+     },
+     {
+      "name": "upper",
+      "type": "Integer",
+      "description": "The upper bound"
+     }
+    ],
+    "returns": "String",
+    "description": "Returns a string containing all characters from self starting from index lower up to index upper included. Both lower and upper parameters should be contained between 1 and self.size() included. Lower cannot be greater than upper.",
+    "result": "a string containing all characters from self starting from index lower up to index upper included. Both lower and upper parameters should be contained between 1 and self.size() included. lower cannot be greater than upper",
+    "examples": [
+     {
+      "expression": "'HelloWorld'.substring(1, 5)",
+      "result": "'Hello'"
+     }
+    ]
+   },
+   {
+    "name": "toInteger",
+    "receiver": "String",
+    "params": [],
+    "returns": "Integer",
+    "description": "Returns an integer of value equal to self",
+    "result": "An integer of value equal to self",
+    "examples": [
+     {
+      "expression": "'42'.toInteger()",
+      "result": "42"
+     }
+    ]
+   },
+   {
+    "name": "toReal",
+    "receiver": "String",
+    "params": [],
+    "returns": "Real",
+    "description": "Returns a real of value equal to self",
+    "result": "A real of value equal to self",
+    "examples": [
+     {
+      "expression": "'41.9'.toReal()",
+      "result": "41.9"
+     }
+    ]
+   },
+   {
+    "name": "strcmp",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "s1",
+      "type": "String",
+      "description": "The other String"
+     }
+    ],
+    "returns": "Integer",
+    "description": "Returns an integer that is either negative, zero or positive depending on whether s1 is alphabetically less than, equal to or greater than self. Note that upper case letters come before lower case ones, so that 'AA' is closer to 'AC' than it is to 'Ab'.",
+    "result": "An integer that is either negative, zero or positive depending on whether s1 is alphabetically less than, equal to or greater than self. Note that upper case letters come before lower case ones, so that 'AA' is closer to 'AC' than it is to 'Ab'",
+    "examples": [
+     {
+      "expression": "'strcmp operation'.strcmp('strcmp')",
+      "result": "10"
+     },
+     {
+      "expression": "'strcmp operation'.strcmp('strcmp operation')",
+      "result": "0"
+     },
+     {
+      "expression": "'strcmp operation'.strcmp('strtok')",
+      "result": "-17"
+     }
+    ]
+   },
+   {
+    "name": "strstr",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "r",
+      "type": "String",
+      "description": "The String to search"
+     }
+    ],
+    "returns": "Boolean",
+    "description": "Searches r in self.",
+    "result": "\"true\" if r is found, \"false\" otherwise",
+    "examples": [
+     {
+      "expression": "'HelloWorld'.strstr('World')",
+      "result": "true"
+     }
+    ]
+   },
+   {
+    "name": "substitute",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "r",
+      "type": "String",
+      "description": "The String to replace"
+     },
+     {
+      "name": "t",
+      "type": "String",
+      "description": "The replacement String"
+     }
+    ],
+    "returns": "String",
+    "description": "Substitutes the first occurrence of the substring \"r\" in self by \"t\" and returns the resulting string. Will return self if it contains no occurrence of the substring r.",
+    "result": "A new String",
+    "examples": [
+     {
+      "expression": "'WorldWorld'.substitute('World', 'Hello')",
+      "result": "'HelloWorld'"
+     }
+    ]
+   },
+   {
+    "name": "substituteAll",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "r",
+      "type": "String",
+      "description": "The String to replace"
+     },
+     {
+      "name": "t",
+      "type": "String",
+      "description": "The replacement String"
+     }
+    ],
+    "returns": "String",
+    "description": "Substitutes all occurences of the substring \"r\" in self by \"t\" and returns the resulting string. Will return self if it contains no occurrence of the substring r.",
+    "result": "A new String",
+    "examples": [
+     {
+      "expression": "'WorldWorld'.substituteAll('World', 'Hello')",
+      "result": "'HelloHello'"
+     }
+    ]
+   },
+   {
+    "name": "trim",
+    "receiver": "String",
+    "params": [],
+    "returns": "String",
+    "description": "Trims the given String.",
+    "result": "The trimmed String",
+    "examples": [
+     {
+      "expression": "'  Hello World   '.trim()",
+      "result": "'Hello World'"
+     }
+    ]
+   },
+   {
+    "name": "tokenize",
+    "receiver": "String",
+    "params": [],
+    "returns": "Sequence(String)",
+    "description": "Splits the current String by whitespace delimiter into a collection of String",
+    "result": "The collection of substrings of the current String delimited by whitespaces",
+    "examples": [
+     {
+      "expression": "'a, b, c, d'.tokenize()",
+      "result": "['a,', 'b,', 'c,', 'd']"
+     }
+    ]
+   },
+   {
+    "name": "tokenize",
+    "receiver": "String",
+    "params": [
+     {
+      "name": "delimiter",
+      "type": "String",
+      "description": "The current String"
+     }
+    ],
+    "returns": "Sequence(String)",
+    "description": "Splits the current String by using the given \"delimiter\" into a collection of String",
+    "result": "The collection of substrings of the current String delimited by the given \"delimiter\"",
+    "examples": [
+     {
+      "expression": "'a, b, c, d'.tokenize(', ')",
+      "result": "['a', 'b', 'c', 'd']"
+     }
+    ]
+   }
+  ],
+  "XPathServices": [
+   {
+    "name": "ancestors",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the full set of object's ancestors.",
+    "result": "Sequence containing the full set of the receiver's ancestors",
+    "examples": [
+     {
+      "expression": "eClass.ancestors()",
+      "result": "Sequence{parentEPackage, grandParentEPackage}"
+     }
+    ]
+   },
+   {
+    "name": "ancestors",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "filter",
+      "type": "type",
+      "description": "The filtering EClass"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the set of object's ancestors of the given type.",
+    "result": "Sequence containing the set of the receiver's ancestors of the given type",
+    "examples": [
+     {
+      "expression": "eClass.ancestors(ecore::EPackage)",
+      "result": "Sequence{parentEPackage, grandParentEPackage}"
+     }
+    ]
+   },
+   {
+    "name": "ancestors",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "filters",
+      "type": "types",
+      "description": "The set of filtering EClasses"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the set of object's ancestors of any given types.",
+    "result": "Sequence containing the set of the receiver's ancestors of any given types",
+    "examples": [
+     {
+      "expression": "eClass.ancestors({ecore::EPackage | ecore::EClass})",
+      "result": "Sequence{parentEPackage, grandParentEPackage}"
+     }
+    ]
+   },
+   {
+    "name": "followingSiblings",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the full set of object's following siblings.",
+    "result": "Sequence containing the full set of the receiver's following siblings",
+    "examples": [
+     {
+      "expression": "eClass3.followingSiblings()",
+      "result": "Sequence{eClass4, eClass5}"
+     }
+    ]
+   },
+   {
+    "name": "followingSiblings",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "filter",
+      "type": "type",
+      "description": "The filtering EClass"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the set of object's following siblings of the given type.",
+    "result": "Sequence containing the set of the receiver's following siblings of the given type",
+    "examples": [
+     {
+      "expression": "eClass3.followingSiblings(ecore::EClass)",
+      "result": "Sequence{eClass4, eClass5}"
+     }
+    ]
+   },
+   {
+    "name": "followingSiblings",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "filters",
+      "type": "types",
+      "description": "The set of filtering EClasses"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the set of object's following siblings of any given types.",
+    "result": "Sequence containing the set of the receiver's following siblings of any given types",
+    "examples": [
+     {
+      "expression": "eClass3.followingSiblings({ecore::EPackage | ecore::EClass})",
+      "result": "Sequence{eClass4, eClass5}"
+     }
+    ]
+   },
+   {
+    "name": "precedingSiblings",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the full set of object's preceding siblings.",
+    "result": "Sequence containing the full set of the receiver's preceding siblings",
+    "examples": [
+     {
+      "expression": "eClass3.precedingSiblings()",
+      "result": "Sequence{eClass1, eClass2}"
+     }
+    ]
+   },
+   {
+    "name": "precedingSiblings",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "filter",
+      "type": "type",
+      "description": "The filtering EClass"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the set of object's preceding siblings of the given type.",
+    "result": "Sequence containing the set of the receiver's preceding siblings of the given type",
+    "examples": [
+     {
+      "expression": "eClass3.precedingSiblings(ecore::EClass)",
+      "result": "Sequence{eClass1, eClass2}"
+     }
+    ]
+   },
+   {
+    "name": "precedingSiblings",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "filters",
+      "type": "types",
+      "description": "The set of filtering EClasses"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the set of object's preceding siblings of any given types.",
+    "result": "Sequence containing the set of the receiver's preceding siblings of any given types",
+    "examples": [
+     {
+      "expression": "eClass3.precedingSiblings({ecore::EPackage | ecore::EClass})",
+      "result": "Sequence{eClass1, eClass2}"
+     }
+    ]
+   },
+   {
+    "name": "siblings",
+    "receiver": "EObject",
+    "params": [],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the full set of object's siblings.",
+    "result": "Sequence containing the full set of the receiver's siblings",
+    "examples": [
+     {
+      "expression": "eClass3.siblings()",
+      "result": "Sequence{eClass1, eClass2, eClass4, eClass5}"
+     }
+    ]
+   },
+   {
+    "name": "siblings",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "filter",
+      "type": "type",
+      "description": "The filtering EClass"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the set of object's siblings of the given type.",
+    "result": "Sequence containing the set of the receiver's siblings of the given type",
+    "examples": [
+     {
+      "expression": "eClass3.siblings(ecore::EClass)",
+      "result": "Sequence{eClass1, eClass2, eClass4, eClass5}"
+     }
+    ]
+   },
+   {
+    "name": "siblings",
+    "receiver": "EObject",
+    "params": [
+     {
+      "name": "filters",
+      "type": "types",
+      "description": "The set of filtering EClasses"
+     }
+    ],
+    "returns": "Sequence(EObject)",
+    "description": "Returns a Sequence containing the set of object's siblings of any given types.",
+    "result": "Sequence containing the set of the receiver's siblings of any given types",
+    "examples": [
+     {
+      "expression": "eClass3.siblings({ecore::EPackage | ecore::EClass})",
+      "result": "Sequence{eClass1, eClass2, eClass1, eClass2}"
+     }
+    ]
+   }
+  ]
+ }
+}

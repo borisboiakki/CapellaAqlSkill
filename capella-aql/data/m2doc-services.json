@@ -1,0 +1,2597 @@
+{
+ "m2docVersion": "4.0.2",
+ "groups": [
+  {
+   "key": "m2docsiriusservices",
+   "title": "Sirius (diagrams and tables as images/tables)",
+   "usage": "built in; needs the SiriusSession generation option (the .aird file)",
+   "intro": "Services available for Sirius. You will have to set the \"SiriusSession\" option in the generation configuration. It must contains the .aird file URI. See [document examples](https://github.com/ObeoNetwork/M2Doc/tree/4.0.1/tests/org.obeonetwork.m2doc.sirius.tests/resources/m2DocSiriusServices). In addition, you can force the refresh of all representation with option \"SiriusForceRefresh\" set to \"true\". Note this option might have an impact on memory usage, calls to services with the refresh parameter should be prefered. You can also use the two following options to define the size of the exported images from Sirius diagrams: \"SiriusScalingPolicy\" that can be one of: WORKSPACE_DEFAULT, AUTO_SCALING, NO_SCALING, AUTO_SCALING_IF_LARGER and \"SiriusScaleLevel\" and integer.",
+   "services": [
+    {
+     "signature": "EObject.asImageByRepresentationDescriptionName(String) : Sequence{MImage}",
+     "description": "Gets the Sequence of images for the diagrams associated to the given EObject with the given description name.",
+     "example": "ePackage.asImageByRepresentationDescriptionName('class diagram')"
+    },
+    {
+     "signature": "EObject.asImageByRepresentationDescriptionName(String, boolean) : Sequence{MImage}",
+     "description": "Gets the Sequence of images for the diagrams associated to the given EObject with the given description name.",
+     "example": "ePackage.asImageByRepresentationDescriptionName('class diagram', true)"
+    },
+    {
+     "signature": "EObject.asImageByRepresentationDescriptionName(String, boolean, OrderedSet{String}) : Sequence{MImage}",
+     "description": "Gets the Sequence of images for the diagrams associated to the given EObject with the given description name.",
+     "example": "ePackage.asImageByRepresentationDescriptionName('class diagram', true, OrderedSet{'Layer 1', 'Layer 2'})"
+    },
+    {
+     "signature": "EObject.asImageByRepresentationDescriptionName(String, String, boolean) : Sequence{MImage}",
+     "description": "Gets the Sequence of images for the diagrams associated to the given EObject with the given description name.",
+     "example": "ePackage.asImageByRepresentationDescriptionName('class diagram', 'JPG', true)"
+    },
+    {
+     "signature": "EObject.asImageByRepresentationDescriptionName(String, String, boolean, OrderedSet{String}) : Sequence{MImage}",
+     "description": "Gets the Sequence of images for the diagrams associated to the given EObject with the given description name.",
+     "example": "ePackage.asImageByRepresentationDescriptionName('class diagram', 'JPG', true, OrderedSet{'Layer 1', 'Layer 2'})"
+    },
+    {
+     "signature": "String.asImageByRepresentationName() : MImage",
+     "description": "Insert the image of the given representation name.",
+     "example": "'MyEPackage class diagram'.asImageByRepresentationName()"
+    },
+    {
+     "signature": "String.asImageByRepresentationName(boolean) : MImage",
+     "description": "Insert the image of the given representation name.",
+     "example": "'MyEPackage class diagram'.asImageByRepresentationName(true)"
+    },
+    {
+     "signature": "String.asImageByRepresentationName(boolean, OrderedSet{String}) : MImage",
+     "description": "Insert the image of the given representation name.",
+     "example": "'MyEPackage class diagram'.asImageByRepresentationName(true, OrderedSet{'Layer 1', 'Layer 2'})"
+    },
+    {
+     "signature": "String.asImageByRepresentationName(String) : MImage",
+     "description": "Insert the image of the given representation name.",
+     "example": "'MyEPackage class diagram'.asImageByRepresentationName('JPG')"
+    },
+    {
+     "signature": "String.asImageByRepresentationName(String, boolean) : MImage",
+     "description": "Insert the image of the given representation name.",
+     "example": "'MyEPackage class diagram'.asImageByRepresentationName('JPG', true)"
+    },
+    {
+     "signature": "String.asImageByRepresentationName(String, boolean, OrderedSet{String}) : MImage",
+     "description": "Insert the image of the given representation name.",
+     "example": "'MyEPackage class diagram'.asImageByRepresentationName('JPG, 'true, OrderedSet{'Layer 1', 'Layer 2'})"
+    },
+    {
+     "signature": "viewpoint::DRepresentation.asImage() : MImage",
+     "description": "Insert the image of the given representation if it's a diagram.",
+     "example": "dRepresentation.asImage()"
+    },
+    {
+     "signature": "viewpoint::DRepresentation.asImage(boolean) : MImage",
+     "description": "Insert the image of the given representation if it's a diagram.",
+     "example": "dRepresentation.asImage(true)"
+    },
+    {
+     "signature": "viewpoint::DRepresentation.asImage(boolean, OrderedSet{String}) : MImage",
+     "description": "Insert the image of the given representation if it's a diagram.",
+     "example": "dRepresentation.asImage(true, OrderedSet{'Layer 1', 'Layer 2'})"
+    },
+    {
+     "signature": "viewpoint::DRepresentation.asImage(String) : MImage",
+     "description": "Insert the image of the given representation if it's a diagram.",
+     "example": "dRepresentation.asImage()"
+    },
+    {
+     "signature": "viewpoint::DRepresentation.asImage(String, boolean) : MImage",
+     "description": "Insert the image of the given representation if it's a diagram.",
+     "example": "dRepresentation.asImage('JPG', true)"
+    },
+    {
+     "signature": "viewpoint::DRepresentation.asImage(String, boolean, OrderedSet{String}) : MImage",
+     "description": "Insert the image of the given representation if it's a diagram.",
+     "example": "dRepresentation.asImage('JPG', true, OrderedSet{'Layer 1', 'Layer 2'})"
+    },
+    {
+     "signature": "EObject.asTableByRepresentationDescriptionName(String) : Sequence{MTable}",
+     "description": "Gets the Sequence of tables for the tables associated to the given EObject with the given description name (with header styles).",
+     "example": "ePackage.asTableByRepresentationDescriptionName('dependency table')"
+    },
+    {
+     "signature": "EObject.asTableByRepresentationDescriptionName(String, boolean) : Sequence{MTable}",
+     "description": "Gets the Sequence of tables for the tables associated to the given EObject with the given description name.",
+     "example": "ePackage.asTableByRepresentationDescriptionName('dependency table', false)"
+    },
+    {
+     "signature": "String.asTableByRepresentationName() : MTable",
+     "description": "Insert the table of the given representation name (with header styles).",
+     "example": "'MyEPackage class diagram'.asTableByRepresentationName()"
+    },
+    {
+     "signature": "String.asTableByRepresentationName(boolean) : MTable",
+     "description": "Insert the table of the given representation name.",
+     "example": "'MyEPackage class diagram'.asTableByRepresentationName(false)"
+    },
+    {
+     "signature": "table::DTable.asTable() : MTable",
+     "description": "Insert the table of the given representation table (with header styles).",
+     "example": "dTable.asTable()"
+    },
+    {
+     "signature": "table::DTable.asTable(boolean) : MTable",
+     "description": "Insert the table of the given representation table.",
+     "example": "dTable.asTable(false)"
+    },
+    {
+     "signature": "Object.availableRepresentations() : MTable",
+     "description": "List all available DRepresentation in a table.",
+     "example": "''.availableRepresentations()"
+    },
+    {
+     "signature": "String.computeAndConvertPathsToHtmlFromOriginal(EObject) : String",
+     "description": "Transforms the serialized text to a text that will be used for html page. This method only changes the image paths. It also ensures that the image is available at the modified location",
+     "example": ""
+    },
+    {
+     "signature": "viewpoint::DRepresentation.getDescriptor() : viewpoint::DRepresentationDescriptor",
+     "description": "Gets the DRepresentationDescriptor of the given DRepresentation.",
+     "example": "myDiagram.getDescriptor().name"
+    },
+    {
+     "signature": "EObject.isRepresentationDescriptionName(String) : boolean",
+     "description": "Returns true if the arguments are not null, the eObject is in a session and there's a representation description with the specified name in it that is associated to the specified eObject. Returns false otherwise.",
+     "example": "ePackage.isRepresentationDescriptionName('class diagram')"
+    },
+    {
+     "signature": "String.isRepresentationName() : boolean",
+     "description": "Returns true if the arguments are not null, there's a representation with the specified name in the Sirius session. Returns false otherwise.",
+     "example": "'MyEPackage class diagram'.isRepresentationName()"
+    },
+    {
+     "signature": "EObject.representationByDescriptionName(String) : Sequence{viewpoint::DRepresentation}",
+     "description": "Gets the Sequence DRepresentation associated to the given EObject with the given description name.",
+     "example": "ePackage.asImageByRepresentationDescriptionName('class diagram')"
+    },
+    {
+     "signature": "String.representationByName() : viewpoint::DRepresentation",
+     "description": "Gets the DRepresentation of the given representation name.",
+     "example": "'MyEPackage class diagram'.asImageByRepresentationName()"
+    }
+   ]
+  },
+  {
+   "key": "m2docgenservices",
+   "title": "Capella extensions",
+   "usage": "import org.obeonetwork.capella.m2doc.aql.queries.M2DocGenServices (or select the Capella package)",
+   "intro": "Services available for Capella extensions.",
+   "services": [
+    {
+     "signature": "information::DataPkg.getAllDataPkgs() : Sequence{information::DataPkg}",
+     "description": "Return recursively all the data subpackages of the given data package.",
+     "example": "myDataPkg.getAllDataPkgs()"
+    },
+    {
+     "signature": "cs::InterfacePkg.getAllSubInterfacesCount() : int",
+     "description": "Compute the amount of contained interface subpackages.",
+     "example": "myInterfacePkg.getAllSubInterfacesCount()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getCeDirection(cs::Component) : String",
+     "description": "Return the component exchange direction (UNSET/IN/OUT/INOUT) for the given component.",
+     "example": "myDataPkg.getDataPkgQualifiedName(myComponent)"
+    },
+    {
+     "signature": "information::DataPkg.getDataPkgQualifiedName() : String",
+     "description": "Compute a \"qualified name\" of the given data package. The root of the qualified name is the upper level data package.",
+     "example": "myDataPkg.getDataPkgQualifiedName()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getDestinationComponent(cs::Component) : String",
+     "description": "Return the component at the other end of the given component exchange and component.",
+     "example": "myDataPkg.getDataPkgQualifiedName(myComponent)"
+    },
+    {
+     "signature": "org.polarsys.kitalpha.emde.model.ExtensibleElement.getExtensions(OrderedSet{EClass}) : Sequence{EObject}",
+     "description": "Return the list of extension of the given types for the given extensible element.",
+     "example": "myExtensibleElement.getExtensions({some::Extension1 | some::Extension2})"
+    },
+    {
+     "signature": "org.polarsys.kitalpha.emde.model.ExtensibleElement.getExtensions(EClass) : Sequence{EObject}",
+     "description": "Return the list of extension of the given type for the given extensible element.",
+     "example": "myExtensibleElement.getExtensions(some::Extension)"
+    },
+    {
+     "signature": "cs::InterfacePkg.getInterfaceSubPkg() : Sequence{cs::InterfacePkg}",
+     "description": "Return recursively all the interface subpackages of the given interface packages.",
+     "example": "myInterfacePkg.getInterfaceSubPkg()"
+    },
+    {
+     "signature": "viewpoint::DRepresentation.isVisibleInDoc() : boolean",
+     "description": "Tell if the given DRepresentation is visible in documentation.",
+     "example": "myDRepresentation.isVisibleInDoc({some::Extension1 | some::Extension2})"
+    },
+    {
+     "signature": "viewpoint::DRepresentation.isVisibleInLM() : boolean",
+     "description": "Tell if the given DRepresentation is visible in LM.",
+     "example": "myDRepresentation.isVisibleInDoc({some::Extension1 | some::Extension2})"
+    },
+    {
+     "signature": "MElement.reduceAllImages(Integer, Integer) : MElement",
+     "description": "Reduces all MImages from the given MElement to a maximum of the given size. Smaller images will not be changed.",
+     "example": "myMElement.reduceAllImages(200, 300)"
+    },
+    {
+     "signature": "MElement.replaceLink(EObject) : MElement",
+     "description": "Replace the MLink uri from the given MElement to reference document bookmarks.",
+     "example": "myMElement.replaceLink(eObj)"
+    }
+   ]
+  },
+  {
+   "key": "semanticbrowserservices",
+   "title": "Capella semantic browser",
+   "usage": "import org.obeonetwork.capella.m2doc.aql.queries.SemanticBrowserServices (or select the Capella package)",
+   "intro": "Services available for the Capella semantic browser.",
+   "services": [
+    {
+     "signature": "capellacommon::State.getActiveElementsComputed() : Sequence{EObject}",
+     "description": "Returns the Sequence of computed active elements for the given State.",
+     "example": "myState.getActiveElementsComputed()"
+    },
+    {
+     "signature": "capellacommon::State.getActiveElements() : Sequence{EObject}",
+     "description": "Returns the Sequence of active elements for the given State.",
+     "example": "myState.getActiveElements()"
+    },
+    {
+     "signature": "fa::AbstractFunction.getActiveInModes() : Sequence{capellacommon::Mode}",
+     "description": "Returns the Sequence of active modes for the given AbstractFunction.",
+     "example": "myAbstractFunction.getActiveInModes()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getActiveInModes() : Sequence{capellacommon::Mode}",
+     "description": "Returns the Sequence of active modes for the given FunctionalChain.",
+     "example": "myFunctionalChain.getActiveInModes()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getActiveInModes() : Sequence{capellacommon::Mode}",
+     "description": "Returns the Sequence of active modes for the given AbstractCapability.",
+     "example": "myAbstractCapability.getActiveInModes()"
+    },
+    {
+     "signature": "fa::AbstractFunction.getActiveInStates() : Sequence{capellacommon::Mode}",
+     "description": "Returns the Sequence of active states for the given AbstractFunction.",
+     "example": "myAbstractFunction.getActiveInStates()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getActiveInStates() : Sequence{capellacommon::Mode}",
+     "description": "Returns the Sequence of active states for the given FunctionalChain.",
+     "example": "myFunctionalChain.getActiveInStates()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getActiveInStates() : Sequence{capellacommon::Mode}",
+     "description": "Returns the Sequence of active states for the given AbstractCapability.",
+     "example": "myAbstractCapability.getActiveInStates()"
+    },
+    {
+     "signature": "modellingcore::ModelElement.getAllRelatedDiagrams() : Sequence{viewpoint::DRepresentationDescriptor}",
+     "description": "Returns the Sequence of all related diagrams for the given ModelElement.",
+     "example": "myModelElement.getAllRelatedDiagrams()"
+    },
+    {
+     "signature": "modellingcore::ModelElement.getAllRelatedTables() : Sequence{viewpoint::DRepresentationDescriptor}",
+     "description": "Returns the Sequence of all related tables for the given ModelElement.",
+     "example": "myModelElement.getAllRelatedTables()"
+    },
+    {
+     "signature": "cs::PhysicalLink.getAllocatedComponentExchanges() : Sequence{modellingcore::TraceableElement}",
+     "description": "Returns the Sequence of allocated component exchanges for the given PhysicalLink.",
+     "example": "myPhysicalLink.getAllocatedComponentExchanges()"
+    },
+    {
+     "signature": "cs::PhysicalPath.getAllocatedComponentExchanges() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of allocated component exchanges for the given PhysicalPath.",
+     "example": "myPhysicalPath.getAllocatedComponentExchanges()"
+    },
+    {
+     "signature": "cs::PhysicalPort.getAllocatedComponentPorts() : Sequence{fa::ComponentPort}",
+     "description": "Returns the Sequence of allocated component ports links for the given PhysicalPort.",
+     "example": "myPhysicalPort.getAllocatedComponentPorts()"
+    },
+    {
+     "signature": "cs::PhysicalPort.getAllocatedFunctionPorts() : Sequence{fa::FunctionPort}",
+     "description": "Returns the Sequence of allocated function ports links for the given PhysicalPort.",
+     "example": "myPhysicalPort.getAllocatedFunctionPorts()"
+    },
+    {
+     "signature": "fa::ComponentPort.getAllocatedFunctionPorts() : Sequence{information::Port}",
+     "description": "Returns the Sequence of realized component ports for the given ComponentPort.",
+     "example": "myComponentPort.getRealizedComponentPorts()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getAllocatedFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of allocated functional exchances for the given ComponentExchange.",
+     "example": "myComponentExchange.getAllocatedFunctionalExchanges()"
+    },
+    {
+     "signature": "oa::CommunicationMean.getAllocatedInteractions() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of allocated interactions for the given CommunicationMean.",
+     "example": "myCommunicationMean.getAllocatedInteractions()"
+    },
+    {
+     "signature": "la::LogicalComponent.getAllocatedLogicalFunctions() : Sequence{la::LogicalFunction}",
+     "description": "Returns the Sequence of allocated logical functions for the given LogicalFunction.",
+     "example": "myLogicalFunction.getAllocatedLogicalFunctions()"
+    },
+    {
+     "signature": "oa::Entity.getAllocatedOperationalActivities() : Sequence{oa::OperationalActivity}",
+     "description": "Returns the Sequence of allocated operational activities for the given Entity.",
+     "example": "myEntity.getAllocatedOperationalActivities()"
+    },
+    {
+     "signature": "oa::Role.getAllocatedOperationalActivities() : Sequence{oa::OperationalActivity}",
+     "description": "Returns the Sequence of allocating operational activities for the given Role.",
+     "example": "myAllocation.getAllocatedOperationalActivities()"
+    },
+    {
+     "signature": "pa::PhysicalComponent.getAllocatedPhysicalFunctions() : Sequence{pa::PhysicalFunction}",
+     "description": "Returns the Sequence of allocated physical functions for the given PhysicalComponent.",
+     "example": "myPhysicalComponent.getAllocatedPhysicalFunctions()"
+    },
+    {
+     "signature": "oa::Entity.getAllocatedRoles() : Sequence{oa::Role}",
+     "description": "Returns the Sequence of allocated roles for the given Entity.",
+     "example": "myEntity.getAllocatedRoles()"
+    },
+    {
+     "signature": "ctx::SystemComponent.getAllocatedSystemFunctions() : Sequence{ctx::SystemFunction}",
+     "description": "Returns the Sequence of allocated system functions for the given SystemComponent.",
+     "example": "mySystemComponent.getAllocatedSystemFunctions()"
+    },
+    {
+     "signature": "fa::AbstractFunction.getAllocatingActorComponentComputed() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of computed actor components for the given AbstractFunction.",
+     "example": "myAbstractFunction.getAllocatingActorComponentComputed()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getAllocatingActorEntityRoleComputed() : Sequence{EObject}",
+     "description": "Returns the Sequence of computed allocating actor entitie roles for the given OperationalActivity.",
+     "example": "myOperationalActivity.getAllocatingActorEntityRoleComputed()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getAllocatingActor() : Sequence{EObject}",
+     "description": "Returns the Sequence of allocating actors for the given SystemFunction.",
+     "example": "mySystemFunction.getAllocatingActor()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getAllocatingCommunicationMean() : Sequence{oa::CommunicationMean}",
+     "description": "Returns the Sequence of allocating communication means for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getAllocatingCommunicationMean()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getAllocatingComponentExchange() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of allocating component exchanges for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getAllocatingComponentExchange()"
+    },
+    {
+     "signature": "fa::FunctionPort.getAllocatingComponentPorts() : Sequence{fa::ComponentPort}",
+     "description": "Returns the Sequence of allocating component ports for the given FunctionPort.",
+     "example": "myFunctionPort.getAllocatingComponentPorts()"
+    },
+    {
+     "signature": "oa::Role.getAllocatingEntities() : Sequence{oa::Entity}",
+     "description": "Returns the Sequence of allocating entities for the given Role.",
+     "example": "myAllocation.getAllocatingEntities()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getAllocatingEntity() : Sequence{EObject}",
+     "description": "Returns the Sequence of allocating entities for the given OperationalActivity.",
+     "example": "myOperationalActivity.getAllocatingEntity()"
+    },
+    {
+     "signature": "information::ExchangeItem.getAllocatingExchanges() : Sequence{Object}",
+     "description": "Returns the Sequence of allocating exchanges for the given ExchangeItem.",
+     "example": "myExchangeItem.getAllocatingExchanges()"
+    },
+    {
+     "signature": "information::ExchangeItem.getAllocatingFunctionInputPorts() : Sequence{fa::FunctionInputPort}",
+     "description": "Returns the Sequence of allocating function input ports for the given ExchangeItem.",
+     "example": "myExchangeItem.getAllocatingFunctionInputPorts()"
+    },
+    {
+     "signature": "information::ExchangeItem.getAllocatingFunctionOutputPorts() : Sequence{fa::FunctionOutputPort}",
+     "description": "Returns the Sequence of allocating function output ports for the given ExchangeItem.",
+     "example": "myExchangeItem.getAllocatingFunctionOutputPorts()"
+    },
+    {
+     "signature": "la::LogicalFunction.getAllocatingLogicalActor() : Sequence{EObject}",
+     "description": "Returns the Sequence of allocating logical actors for the given LogicalFunction.",
+     "example": "myLogicalFunction.getAllocatingLogicalActor()"
+    },
+    {
+     "signature": "la::LogicalFunction.getAllocatingLogicalComponent() : Sequence{EObject}",
+     "description": "Returns the Sequence of allocating logical components for the given LogicalFunction.",
+     "example": "myLogicalFunction.getAllocatingLogicalComponent()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getAllocatingOperationalActor() : Sequence{EObject}",
+     "description": "Returns the Sequence of allocating operational actors for the given OperationalActivity.",
+     "example": "myOperationalActivity.getAllocatingOperationalActor()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getAllocatingPhysicalActor() : Sequence{EObject}",
+     "description": "Returns the Sequence of allocating physical actors for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getAllocatingPhysicalActor()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getAllocatingPhysicalComponent() : Sequence{EObject}",
+     "description": "Returns the Sequence of allocating physical components for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getAllocatingPhysicalComponent()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getAllocatingPhysicalLink() : Sequence{cs::PhysicalLink}",
+     "description": "Returns the Sequence of allocating physical link for the given ComponentExchange.",
+     "example": "myComponentExchange.getAllocatingPhysicalLink()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getAllocatingPhysicalPath() : Sequence{cs::PhysicalPath}",
+     "description": "Returns the Sequence of allocating physical path for the given ComponentExchange.",
+     "example": "myComponentExchange.getAllocatingPhysicalPath()"
+    },
+    {
+     "signature": "fa::ComponentPort.getAllocatingPhysicalPorts() : Sequence{cs::PhysicalPort}",
+     "description": "Returns the Sequence of allocating physical ports for the given ComponentPort.",
+     "example": "myComponentPort.getAllocatingPhysicalPorts()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getAllocatingRole() : Sequence{oa::Role}",
+     "description": "Returns the Sequence of allocating roles for the given OperationalActivity.",
+     "example": "myOperationalActivity.getAllocatingRole()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getAllocatingSystem() : Sequence{EObject}",
+     "description": "Returns the Sequence of allocating system for the given SystemFunction.",
+     "example": "mySystemFunction.getAllocatingSystem()"
+    },
+    {
+     "signature": "capellacore::CapellaElement.getAppliedPropertyValueGroups() : Sequence{capellacore::PropertyValueGroup}",
+     "description": "Returns the Sequence of applied property value groups for the given CapellaElement.",
+     "example": "myCapellaElement.getAppliedPropertyValueGroups()"
+    },
+    {
+     "signature": "capellacore::CapellaElement.getAppliedPropertyValues() : Sequence{capellacore::AbstractPropertyValue}",
+     "description": "Returns the Sequence of applied property values for the given CapellaElement.",
+     "example": "myCapellaElement.getAppliedPropertyValues()"
+    },
+    {
+     "signature": "viewpoint::description.DAnnotation.getAssociatedDiagram() : Sequence{viewpoint::DRepresentationDescriptor}",
+     "description": "Returns the Sequence of associated diagram for the given DAnnotation.",
+     "example": "myDAnnotation.getAssociatedDiagram()"
+    },
+    {
+     "signature": "viewpoint::description.DAnnotation.getAssociatedElement() : Sequence{EObject}",
+     "description": "Returns the Sequence of associated element for the given DAnnotation.",
+     "example": "myDAnnotation.getAssociatedElement()"
+    },
+    {
+     "signature": "information::Property.getAssociation() : Sequence{information::Association}",
+     "description": "Returns the Sequence of associations for the given Property.",
+     "example": "myProperty.getAssociation()"
+    },
+    {
+     "signature": "fa::AbstractFunction.getBreakdown() : Sequence{fa::AbstractFunction}",
+     "description": "Returns the Sequence of breakdown for the given AbstractFunction.",
+     "example": "myAbstractFunction.getBreakdown()"
+    },
+    {
+     "signature": "oa::Entity.getBreakdown() : Sequence{oa::Entity}",
+     "description": "Returns the Sequence of breakdown for the given Entity.",
+     "example": "myEntity.getBreakdown()"
+    },
+    {
+     "signature": "cs::PhysicalLink.getCategories() : Sequence{cs::PhysicalLinkCategory}",
+     "description": "Returns the Sequence of categories for the given PhysicalLink.",
+     "example": "myPhysicalLink.getCategories()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getCategories() : Sequence{fa::ComponentExchangeCategory}",
+     "description": "Returns the Sequence of categories for the given ComponentExchange.",
+     "example": "myComponentExchange.getCategories()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getCategories() : Sequence{fa::ExchangeCategory}",
+     "description": "Returns the Sequence of categories for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getCategories()"
+    },
+    {
+     "signature": "cs::Component.getCommunicationLink() : Sequence{information::communication.CommunicationLink}",
+     "description": "Returns the Sequence of communication links for the given Component.",
+     "example": "myComponent.getCommunicationLink()"
+    },
+    {
+     "signature": "information::ExchangeItem.getCommunicationLinks() : Sequence{EObject}",
+     "description": "Returns the Sequence of communication links for the given ExchangeItem.",
+     "example": "myExchangeItem.getCommunicationLinks()"
+    },
+    {
+     "signature": "cs::Component.getComponentBreakdown() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of component breakdown for the given Component.",
+     "example": "myComponent.getComponentBreakdown()"
+    },
+    {
+     "signature": "fa::ComponentExchangeCategory.getComponentExchanges() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of component exchanges for the given ComponentExchangeCategory.",
+     "example": "myComponentExchangeCategory.getComponentExchanges()"
+    },
+    {
+     "signature": "cs::Component.getComponentPorts() : Sequence{fa::ComponentPort}",
+     "description": "Returns the Sequence of component ports for the given Component.",
+     "example": "myComponent.getComponentPorts()"
+    },
+    {
+     "signature": "fa::SequenceLink.getCondition() : Sequence{capellacore::Constraint}",
+     "description": "Returns the Sequence of condition for the given SequenceLink.",
+     "example": "mySequenceLink.getCondition()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getConnectedComponents() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of connected components for the given ComponentExchange.",
+     "example": "myComponentExchange.getConnectedComponents()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getConnectedParts() : Sequence{cs::Part}",
+     "description": "Returns the Sequence of connected parts for the given ComponentExchange.",
+     "example": "myComponentExchange.getConnectedParts()"
+    },
+    {
+     "signature": "capellacore::Constraint.getConstrainedElements() : Sequence{modellingcore::ModelElement}",
+     "description": "Returns the Sequence of constrained elements for the given Constraint.",
+     "example": "myConstraint.getConstrainedElements()"
+    },
+    {
+     "signature": "modellingcore::ModelElement.getConstrainingElements() : Sequence{modellingcore::AbstractConstraint}",
+     "description": "Returns the Sequence of constraining elements for the given ModelElement.",
+     "example": "myModelElement.getConstrainingElements()"
+    },
+    {
+     "signature": "viewpoint::DRepresentationDescriptor.getContextualElements() : Sequence{EObject}",
+     "description": "Returns the Sequence of contextual elements for the given DRepresentationDescriptor.",
+     "example": "myDRepresentationDescriptor.getContextualElements()"
+    },
+    {
+     "signature": "capellacore::AbstractDependenciesPkg.getDependencies() : Sequence{capellacore::AbstractDependenciesPkg}",
+     "description": "Returns the Sequence of dependencies for the given AbstractDependenciesPkg.",
+     "example": "myAbstractDependenciesPkg.getDependencies()"
+    },
+    {
+     "signature": "pa::PhysicalComponent.getDeployedPhysicalComponents() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of deployed physical components for the given PhysicalComponent.",
+     "example": "myPhysicalComponent.getDeployedPhysicalComponents()"
+    },
+    {
+     "signature": "pa::PhysicalComponent.getDeployingPhysicalComponents() : Sequence{pa::PhysicalComponent}",
+     "description": "Returns the Sequence of deploying physical components for the given PhysicalComponent.",
+     "example": "myPhysicalComponent.getDeployingPhysicalComponents()"
+    },
+    {
+     "signature": "capellacommon::State.getDoActivity() : Sequence{behavior::AbstractEvent}",
+     "description": "Returns the Sequence of do activity for the given State.",
+     "example": "myState.getDoActivity()"
+    },
+    {
+     "signature": "capellacommon::StateTransition.getEffect() : Sequence{behavior::AbstractEvent}",
+     "description": "Returns the Sequence of effect for the given StateTransition.",
+     "example": "myStateTransition.getEffect()"
+    },
+    {
+     "signature": "org.polarsys.kitalpha.emde.model.Element.getElementOfInterestForDiagram() : Sequence{EObject}",
+     "description": "Returns the Sequence of element of interest for diagram for the given Element.",
+     "example": "myModelElement.getElementOfInterestForDiagram()"
+    },
+    {
+     "signature": "viewpoint::DRepresentationDescriptor.getElementsOfInterest() : Sequence{EObject}",
+     "description": "Returns the Sequence of element of interest for the given DRepresentationDescriptor.",
+     "example": "myDRepresentationDescriptor.getElementsOfInterest()"
+    },
+    {
+     "signature": "modellingcore::ModelElement.getExchangeContext() : Sequence{modellingcore::AbstractConstraint}",
+     "description": "Returns the Sequence of exchange context for the given ModelElement.",
+     "example": "myModelElement.getExchangeContext()"
+    },
+    {
+     "signature": "fa::FunctionalChainInvolvementLink.getExchangeContext() : Sequence{capellacore::Constraint}",
+     "description": "Returns the Sequence of exchange context for the given FunctionalChainInvolvementLink.",
+     "example": "myFunctionalChainInvolvementLink.getExchangeContext()"
+    },
+    {
+     "signature": "capellacore::Type.getExchangeItemElements() : Sequence{information::ExchangeItemElement}",
+     "description": "Returns the Sequence of exchange item elements for the given Type.",
+     "example": "myAllocation.getExchangeItemElements()"
+    },
+    {
+     "signature": "information::ExchangeItem.getExchangeItemElements() : Sequence{information::ExchangeItemElement}",
+     "description": "Returns the Sequence of echange item elements for the given ExchangeItem.",
+     "example": "myExchangeItem.getExchangeItemElements()"
+    },
+    {
+     "signature": "cs::ExchangeItemAllocation.getExchangeItem() : Sequence{modellingcore::AbstractExchangeItem}",
+     "description": "Returns the Sequence of exchange items for the given ExchangeItemAllocation.",
+     "example": "myExchangeItemAllocation.getExchangeItem()"
+    },
+    {
+     "signature": "cs::Interface.getExchangeItems() : Sequence{information::ExchangeItem}",
+     "description": "Returns the Sequence of exchange items for the given Interface.",
+     "example": "myInterface.getExchangeItems()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getExchangeItems() : Sequence{information::ExchangeItem}",
+     "description": "Returns the Sequence of exchange items for the given ComponentExchange.",
+     "example": "myComponentExchange.getExchangeItems()"
+    },
+    {
+     "signature": "fa::FunctionPort.getExchangeItems() : Sequence{information::ExchangeItem}",
+     "description": "Returns the Sequence of exchange items for the given FunctionPort.",
+     "example": "myFunctionPort.getExchangeItems()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getExchangeItems() : Sequence{information::ExchangeItem}",
+     "description": "Returns the Sequence of exchange items for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getExchangeItems()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getExchangeItems() : Sequence{information::ExchangeItem}",
+     "description": "Returns the Sequence of exchange items for the given SequenceMessage.",
+     "example": "mySequenceMessage.getExchangeItems()"
+    },
+    {
+     "signature": "ctx::Mission.getExploitedCapabilities() : Sequence{ctx::Capability}",
+     "description": "Returns the Sequence of exploited capabilities for the given Mission.",
+     "example": "myMission.getExploitedCapabilities()"
+    },
+    {
+     "signature": "ctx::Capability.getExploitingMissions() : Sequence{ctx::Mission}",
+     "description": "Returns the Sequence of exploiting missions for the given Capability.",
+     "example": "myCapability.getExploitingMissions()"
+    },
+    {
+     "signature": "modellingcore::ModelElement.getExpression() : Sequence{modellingcore::ValueSpecification}",
+     "description": "Returns the Sequence of expressions for the given ModelElement.",
+     "example": "myModelElement.getExpression()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getExtendedCapabilities() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of extended capabilities for the given AbstractCapability.",
+     "example": "myAbstractCapability.getExtendedCapabilities()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getExtendingCapabilities() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of extending capabilities for the given AbstractCapability.",
+     "example": "myAbstractCapability.getExtendingCapabilities()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getFunctionSource() : Sequence{fa::AbstractFunction}",
+     "description": "Returns the Sequence of function source for the given SequenceMessage.",
+     "example": "mySequenceMessage.getFunctionSource()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getFunctionTarget() : Sequence{fa::AbstractFunction}",
+     "description": "Returns the Sequence of function target for the given SequenceMessage.",
+     "example": "mySequenceMessage.getFunctionTarget()"
+    },
+    {
+     "signature": "fa::AbstractFunction.getFunctionalChains() : Sequence{fa::FunctionalChain}",
+     "description": "Returns the Sequence of functional chains for the given AbstractFunction.",
+     "example": "myAbstractFunction.getFunctionalChains()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getFunctionalChains() : Sequence{fa::FunctionalChain}",
+     "description": "Returns the Sequence of functional chains for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getFunctionalChains()"
+    },
+    {
+     "signature": "fa::ExchangeCategory.getFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of functional echanges for the given ExchangeCategory.",
+     "example": "myExchangeCategory.getFunctionalExchanges()"
+    },
+    {
+     "signature": "cs::Component.getGeneralizedComponents() : Sequence{capellacore::GeneralizableElement}",
+     "description": "Returns the Sequence of generalized components for the given Component.",
+     "example": "myComponent.getGeneralizedComponents()"
+    },
+    {
+     "signature": "capellacore::GeneralizableElement.getGeneralizedElements() : Sequence{capellacore::GeneralizableElement}",
+     "description": "Returns the Sequence of generalized elements for the given GeneralizableElement.",
+     "example": "myAllocation.getGeneralizedElements()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getGeneralizedElements() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of generalized elements for the given AbstractCapability.",
+     "example": "myAbstractCapability.getGeneralizedElements()"
+    },
+    {
+     "signature": "cs::Component.getGeneralizingComponents() : Sequence{capellacore::GeneralizableElement}",
+     "description": "Returns the Sequence of generalizing components for the given Component.",
+     "example": "myComponent.getGeneralizingComponents()"
+    },
+    {
+     "signature": "capellacore::GeneralizableElement.getGeneralizingElements() : Sequence{capellacore::GeneralizableElement}",
+     "description": "Returns the Sequence of generalizing elements for the given GeneralizableElement.",
+     "example": "myAllocation.getGeneralizingElements()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getGeneralizingElements() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of generalizing elements for the given AbstractCapability.",
+     "example": "myAbstractCapability.getGeneralizingElements()"
+    },
+    {
+     "signature": "modellingcore::ModelElement.getGuard() : Sequence{modellingcore::AbstractConstraint}",
+     "description": "Returns the Sequence of guards for the given ModelElement.",
+     "example": "myModelElement.getGuard()"
+    },
+    {
+     "signature": "cs::Component.getImplementedInterfaces() : Sequence{cs::Interface}",
+     "description": "Returns the Sequence of implemented interfaces for the given Component.",
+     "example": "myComponent.getImplementedInterfaces()"
+    },
+    {
+     "signature": "cs::Interface.getImplementors() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of implementors for the given Interface.",
+     "example": "myInterface.getImplementors()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getInFlowPorts() : Sequence{fa::FunctionInputPort}",
+     "description": "Returns the Sequence of in flow ports for the given SystemFunction.",
+     "example": "mySystemFunction.getInFlowPorts()"
+    },
+    {
+     "signature": "la::LogicalFunction.getInFlowPorts() : Sequence{fa::FunctionInputPort}",
+     "description": "Returns the Sequence of in flow ports for the given LogicalFunction.",
+     "example": "myLogicalFunction.getInFlowPorts()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getInFlowPorts() : Sequence{fa::FunctionInputPort}",
+     "description": "Returns the Sequence of in flow ports for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getInFlowPorts()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getIncludedCapabilities() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of included capabilities for the given AbstractCapability.",
+     "example": "myAbstractCapability.getIncludedCapabilities()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getIncludingCapabilities() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of including capabilities for the given AbstractCapability.",
+     "example": "myAbstractCapability.getIncludingCapabilities()"
+    },
+    {
+     "signature": "oa::Entity.getIncomingCommunicationMean() : Sequence{oa::CommunicationMean}",
+     "description": "Returns the Sequence of incoming communication means for the given Entity.",
+     "example": "myEntity.getIncomingCommunicationMean()"
+    },
+    {
+     "signature": "cs::Component.getIncomingComponentExchanges() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of incoming component exchanges for the given Component.",
+     "example": "myComponent.getIncomingComponentExchanges()"
+    },
+    {
+     "signature": "fa::ComponentPort.getIncomingComponentExchanges() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of incoming component exchanges for the given ComponentPort.",
+     "example": "myComponentPort.getIncomingComponentExchanges()"
+    },
+    {
+     "signature": "cs::Component.getIncomingDelegations() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of incoming delegations for the given Component.",
+     "example": "myComponent.getIncomingDelegations()"
+    },
+    {
+     "signature": "fa::ComponentPort.getIncomingDelegations() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of incoming delegations for the given ComponentPort.",
+     "example": "myComponentPort.getIncomingDelegations()"
+    },
+    {
+     "signature": "activity::Pin.getIncomingFunctionalExchanges() : Sequence{Object}",
+     "description": "Returns the Sequence of incoming functional exchanges for the given Pin.",
+     "example": "myPin.getIncomingFunctionalExchanges()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getIncomingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of incoming functional exchanges for the given SystemFunction.",
+     "example": "mySystemFunction.getIncomingFunctionalExchanges()"
+    },
+    {
+     "signature": "la::LogicalFunction.getIncomingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of incoming functional exchanges for the given LogicalFunction.",
+     "example": "myLogicalFunction.getIncomingFunctionalExchanges()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getIncomingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of incoming functional exchanges for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getIncomingFunctionalExchanges()"
+    },
+    {
+     "signature": "modellingcore::TraceableElement.getIncomingGenericTraces() : Sequence{modellingcore::TraceableElement}",
+     "description": "Returns the Sequence of incoming generic traces for the given TraceableElement.",
+     "example": "myTraceableElement.getIncomingGenericTraces()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getIncomingInteractions() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of incoming interactions for the given OperationalActivity.",
+     "example": "myOperationalActivity.getIncomingInteractions()"
+    },
+    {
+     "signature": "fa::FunctionalChainInvolvementFunction.getIncomingInvolvementLinks() : Sequence{fa::FunctionalChainInvolvement}",
+     "description": "Returns the Sequence of incoming involvement links for the given FunctionalChainInvolvementFunction.",
+     "example": "myFunctionalChainInvolvementFunction.getIncomingInvolvementLinks()"
+    },
+    {
+     "signature": "modellingcore::IState.getIncomingTransition() : Sequence{capellacommon::StateTransition}",
+     "description": "Returns the Sequence of incoming transitions for the given IState.",
+     "example": "myIState.getIncomingTransition()"
+    },
+    {
+     "signature": "cs::PhysicalLink.getInheritedCategories() : Sequence{cs::PhysicalLinkCategory}",
+     "description": "Returns the Sequence of inherited categories for the given PhysicalLink.",
+     "example": "myPhysicalLink.getScenarios()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getInheritedCategories() : Sequence{fa::ComponentExchangeCategory}",
+     "description": "Returns the Sequence of inherited categories for the given ComponentExchange.",
+     "example": "myComponentExchange.getInheritedCategories()"
+    },
+    {
+     "signature": "cs::Interface.getInheritedExchangeItems() : Sequence{information::ExchangeItem}",
+     "description": "Returns the Sequence of inherited exchange items for the given Interface.",
+     "example": "myInterface.getInheritedExchangeItems()"
+    },
+    {
+     "signature": "modellingcore::AbstractType.getInheritedOfTypingElements() : Sequence{modellingcore::AbstractTypedElement}",
+     "description": "Returns the Sequence of inherited of typing elements for the given AbstractType.",
+     "example": "myAbstractType.getInheritedOfTypingElements()"
+    },
+    {
+     "signature": "information::ExchangeItem.getInterfaces() : Sequence{EObject}",
+     "description": "Returns the Sequence of interfaces for the given ExchangeItem.",
+     "example": "myExchangeItem.getInterfaces()"
+    },
+    {
+     "signature": "cs::Component.getInternalIncomingComponentExchangesComputed() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of computed incoming component echanges for the given Component.",
+     "example": "myComponent.getInternalIncomingComponentExchangesComputed()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getInternalIncomingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of internal incoming functional exchanges for the given SystemFunction.",
+     "example": "mySystemFunction.getInternalIncomingFunctionalExchanges()"
+    },
+    {
+     "signature": "la::LogicalFunction.getInternalIncomingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of incoming functional exchanges for the given LogicalFunction.",
+     "example": "myLogicalFunction.getInternalIncomingFunctionalExchanges()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getInternalIncomingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of internal incoming functional exchanges for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getInternalIncomingFunctionalExchanges()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getInternalIncomingInteractions() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of internal incoming interaction for the given OperationalActivity.",
+     "example": "myOperationalActivity.getInternalIncomingInteractions()"
+    },
+    {
+     "signature": "cs::Component.getInternalOutgoingComponentExchangesComputed() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of outgoing component exchanges for the given Component.",
+     "example": "myComponent.getInternalOutgoingComponentExchangesComputed()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getInternalOutgoingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of internal outgoing functional exchanges for the given SystemFunction.",
+     "example": "mySystemFunction.getInternalOutgoingFunctionalExchanges()"
+    },
+    {
+     "signature": "la::LogicalFunction.getInternalOutgoingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of outgoing functional exchanges for the given LogicalFunction.",
+     "example": "myLogicalFunction.getInternalOutgoingFunctionalExchanges()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getInternalOutgoingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of internal outgoing functional exchanges for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getInternalOutgoingFunctionalExchanges()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getInternalOutgoingInteractions() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of internal outgoing interactions for the given OperationalActivity.",
+     "example": "myOperationalActivity.getInternalOutgoingInteractions()"
+    },
+    {
+     "signature": "pa::PhysicalComponent.getInternalPhysicalLinksComputed() : Sequence{cs::PhysicalLink}",
+     "description": "Returns the Sequence of computed internal physical links for the given PhysicalComponent.",
+     "example": "myPhysicalComponent.getInternalPhysicalLinksComputed()"
+    },
+    {
+     "signature": "capellacore::AbstractDependenciesPkg.getInverseDependencies() : Sequence{capellacore::AbstractDependenciesPkg}",
+     "description": "Returns the Sequence of inverse dependencies for the given AbstractDependenciesPkg.",
+     "example": "myAbstractDependenciesPkg.getInverseDependencies()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getInvokedCommunicationMean() : Sequence{information::AbstractEventOperation}",
+     "description": "Returns the Sequence of invoked communication mean for the given SequenceMessage.",
+     "example": "mySequenceMessage.getInvokedCommunicationMean()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getInvokedComponentExchange() : Sequence{information::AbstractEventOperation}",
+     "description": "Returns the Sequence of invoked component exchange for the given SequenceMessage.",
+     "example": "mySequenceMessage.getInvokedComponentExchange()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getInvokedExchangeItemAllocation() : Sequence{information::AbstractEventOperation}",
+     "description": "Returns the Sequence of invoked exchange item for the given SequenceMessage.",
+     "example": "mySequenceMessage.getInvokedExchangeItemAllocation()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getInvokedFunctionalExchange() : Sequence{information::AbstractEventOperation}",
+     "description": "Returns the Sequence of invoked functional exchange for the given SequenceMessage.",
+     "example": "mySequenceMessage.getInvokedFunctionalExchange()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getInvokedInteraction() : Sequence{information::AbstractEventOperation}",
+     "description": "Returns the Sequence of invoked interaction for the given SequenceMessage.",
+     "example": "mySequenceMessage.getInvokedInteraction()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getInvokedOperation() : Sequence{information::AbstractEventOperation}",
+     "description": "Returns the Sequence of invoked operation for the given SequenceMessage.",
+     "example": "mySequenceMessage.getInvokedOperation()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getInvolvedComponents() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of involved components for the given FunctionalChain.",
+     "example": "myFunctionalChain.getInvolvedComponents()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getInvolvedComponents() : Sequence{capellacommon::CapabilityRealizationInvolvedElement}",
+     "description": "Returns the Sequence of involved components for the given AbstractCapability.",
+     "example": "myAbstractCapability.getInvolvedComponents()"
+    },
+    {
+     "signature": "capellacore::Involvement.getInvolvedElement() : Sequence{capellacore::InvolvedElement}",
+     "description": "Returns the Sequence of involved elements for the given Involvement.",
+     "example": "myInvolvement.getInvolvedElement()"
+    },
+    {
+     "signature": "ctx::CapabilityExploitation.getInvolvedElement() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of involved elements for the given CapabilityExploitation.",
+     "example": "myCapabilityExploitation.getInvolvedElement()"
+    },
+    {
+     "signature": "oa::OperationalCapability.getInvolvedEntities() : Sequence{oa::Entity}",
+     "description": "Returns the Sequence of involved entities for the given OperationalCapability.",
+     "example": "myOperationalCapability.getInvolvedEntities()"
+    },
+    {
+     "signature": "ctx::Capability.getInvolvedFunctionalChains() : Sequence{fa::FunctionalChain}",
+     "description": "Returns the Sequence of involved functional chains for the given Capability.",
+     "example": "myCapability.getInvolvedFunctionalChains()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getInvolvedFunctionalChains() : Sequence{fa::FunctionalChainReference}",
+     "description": "Returns the Sequence of involved functional chains for the given FunctionalChain.",
+     "example": "myFunctionalChain.getInvolvedFunctionalChains()"
+    },
+    {
+     "signature": "fa::FunctionalChainReference.getInvolvedFunctionalChains() : Sequence{fa::FunctionalChainReference}",
+     "description": "Returns the Sequence of involved functional chains for the given FunctionalChainReference.",
+     "example": "myFunctionalChainReference.getInvolvedFunctionalChains()"
+    },
+    {
+     "signature": "la::CapabilityRealization.getInvolvedFunctionalChains() : Sequence{fa::FunctionalChain}",
+     "description": "Returns the Sequence of involved functional chains for the given CapabilityRealization.",
+     "example": "myCapabilityRealization.getInvolvedFunctionalChains()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getInvolvedFunctions() : Sequence{fa::FunctionalChainInvolvementFunction}",
+     "description": "Returns the Sequence of involved functions for the given FunctionalChain.",
+     "example": "myFunctionalChain.getInvolvedFunctions()"
+    },
+    {
+     "signature": "fa::FunctionalChainReference.getInvolvedFunctions() : Sequence{fa::FunctionalChainInvolvementFunction}",
+     "description": "Returns the Sequence of involved functions for the given FunctionalChainReference.",
+     "example": "myFunctionalChainReference.getInvolvedFunctions()"
+    },
+    {
+     "signature": "la::CapabilityRealization.getInvolvedLogicalFunctions() : Sequence{la::LogicalFunction}",
+     "description": "Returns the Sequence of involved logical functions for the given CapabilityRealization.",
+     "example": "myCapabilityRealization.getInvolvedLogicalFunctions()"
+    },
+    {
+     "signature": "oa::OperationalProcess.getInvolvedOperationalActivities() : Sequence{oa::OperationalActivity}",
+     "description": "Returns the Sequence of involved operational activities for the given OperationalProcess.",
+     "example": "myOperationalProcess.getInvolvedOperationalActivities()"
+    },
+    {
+     "signature": "oa::OperationalCapability.getInvolvedOperationalProcesses() : Sequence{oa::OperationalProcess}",
+     "description": "Returns the Sequence of involved operational process for the given OperationalCapability.",
+     "example": "myOperationalCapability.getInvolvedOperationalProcesses()"
+    },
+    {
+     "signature": "oa::OperationalProcess.getInvolvedOperationalProcesses() : Sequence{oa::OperationalProcess}",
+     "description": "Returns the Sequence of involved operational processes for the given OperationalProcess.",
+     "example": "myOperationalProcess.getInvolvedOperationalProcesses()"
+    },
+    {
+     "signature": "cs::PhysicalPathInvolvement.getInvolvedPhysicalComponent() : Sequence{cs::AbstractPathInvolvedElement}",
+     "description": "Returns the Sequence of involved physical components for the given PhysicalPathInvolvement.",
+     "example": "myPhysicalPathInvolvement.getInvolvedPhysicalComponent()"
+    },
+    {
+     "signature": "la::CapabilityRealization.getInvolvedPhysicalFunctions() : Sequence{pa::PhysicalFunction}",
+     "description": "Returns the Sequence of involved physical functions for the given CapabilityRealization.",
+     "example": "myCapabilityRealization.getInvolvedPhysicalFunctions()"
+    },
+    {
+     "signature": "cs::PhysicalPathInvolvement.getInvolvedPhysicalLink() : Sequence{cs::PhysicalLink}",
+     "description": "Returns the Sequence of involved physical links for the given PhysicalPathInvolvement.",
+     "example": "myPhysicalPathInvolvement.getInvolvedPhysicalLink()"
+    },
+    {
+     "signature": "cs::PhysicalPath.getInvolvedPhysicalLinks() : Sequence{cs::PhysicalLink}",
+     "description": "Returns the Sequence of involved physical links for the given PhysicalPath.",
+     "example": "myPhysicalPath.getInvolvedPhysicalLinks()"
+    },
+    {
+     "signature": "cs::PhysicalPathInvolvement.getInvolvedPhysicalPath() : Sequence{cs::PhysicalPath}",
+     "description": "Returns the Sequence of involved physical paths for the given PhysicalPathInvolvement.",
+     "example": "myPhysicalPathInvolvement.getInvolvedPhysicalPath()"
+    },
+    {
+     "signature": "cs::PhysicalPath.getInvolvedPhysicalPaths() : Sequence{cs::PhysicalPath}",
+     "description": "Returns the Sequence of involved physical paths for the given PhysicalPath.",
+     "example": "myPhysicalPath.getInvolvedPhysicalPaths()"
+    },
+    {
+     "signature": "modellingcore::IState.getInvolvedStatesAndModes() : Sequence{modellingcore::IState}",
+     "description": "Returns the Sequence of involved state and mode for the given IState.",
+     "example": "myIState.getInvolvedStatesAndModes()"
+    },
+    {
+     "signature": "ctx::Mission.getInvolvedSystemComponents() : Sequence{ctx::SystemComponent}",
+     "description": "Returns the Sequence of involved system components for the given Mission.",
+     "example": "myMission.getInvolvedSystemComponents()"
+    },
+    {
+     "signature": "ctx::Capability.getInvolvedSystemFunctions() : Sequence{ctx::SystemFunction}",
+     "description": "Returns the Sequence of involved system functions for the given Capability.",
+     "example": "myCapability.getInvolvedSystemFunctions()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getInvolvementLinks() : Sequence{fa::FunctionalChainInvolvementLink}",
+     "description": "Returns the Sequence of involvement links for the given FunctionalChain.",
+     "example": "myFunctionalChain.getInvolvementLinks()"
+    },
+    {
+     "signature": "fa::FunctionalChainReference.getInvolvementLinks() : Sequence{fa::FunctionalChainInvolvementLink}",
+     "description": "Returns the Sequence of involved links for the given FunctionalChainReference.",
+     "example": "myFunctionalChainReference.getInvolvementLinks()"
+    },
+    {
+     "signature": "ctx::SystemComponent.getInvolvingCapabilities() : Sequence{ctx::Capability}",
+     "description": "Returns the Sequence of involving capabilities for the given SystemComponent.",
+     "example": "mySystemComponent.getInvolvingCapabilities()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getInvolvingCapabilities() : Sequence{ctx::Capability}",
+     "description": "Returns the Sequence of involving capabilities for the given SystemFunction.",
+     "example": "mySystemFunction.getInvolvingCapabilities()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getInvolvingCapabilities() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of involving capabilities for the given FunctionalChain.",
+     "example": "myFunctionalChain.getInvolvingCapabilities()"
+    },
+    {
+     "signature": "capellacommon::CapabilityRealizationInvolvedElement.getInvolvingCapabilityRealizations() : Sequence{la::CapabilityRealization}",
+     "description": "Returns the Sequence of involving capability realizations for the given CapabilityRealizationInvolvedElement.",
+     "example": "myCapabilityRealizationInvolvedElement.getInvolvingCapabilityRealizations()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getInvolvingCapabilityRealizations() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of involving capability realizations for the given FunctionalChain.",
+     "example": "myFunctionalChain.getInvolvingCapabilityRealizations()"
+    },
+    {
+     "signature": "la::LogicalFunction.getInvolvingCapabilityRealizations() : Sequence{la::CapabilityRealization}",
+     "description": "Returns the Sequence of involving capability realizations for the given LogicalFunction.",
+     "example": "myLogicalFunction.getInvolvingCapabilityRealizations()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getInvolvingCapabilityRealizations() : Sequence{la::CapabilityRealization}",
+     "description": "Returns the Sequence of involving capability realizations for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getInvolvingCapabilityRealizations()"
+    },
+    {
+     "signature": "capellacore::Involvement.getInvolvingElement() : Sequence{capellacore::InvolverElement}",
+     "description": "Returns the Sequence of involving elements for the given Involvement.",
+     "example": "myInvolvement.getInvolvingElement()"
+    },
+    {
+     "signature": "ctx::SystemComponent.getInvolvingMissions() : Sequence{ctx::Mission}",
+     "description": "Returns the Sequence of involving missions for the given SystemComponent.",
+     "example": "mySystemComponent.getInvolvingMissions()"
+    },
+    {
+     "signature": "oa::Entity.getInvolvingOperationalCapabilities() : Sequence{oa::OperationalCapability}",
+     "description": "Returns the Sequence of involving operation capabilities for the given Entity.",
+     "example": "myEntity.getInvolvingOperationalCapabilities()"
+    },
+    {
+     "signature": "oa::OperationalProcess.getInvolvingOperationalCapabilities() : Sequence{oa::OperationalActivity}",
+     "description": "Returns the Sequence of involved operational capabilities for the given OperationalProcess.",
+     "example": "myOperationalProcess.getInvolvingOperationalCapabilities()"
+    },
+    {
+     "signature": "cs::Interface.getInvolvingScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of involving scenarii for the given Interface.",
+     "example": "myInterface.getInvolvingScenarios()"
+    },
+    {
+     "signature": "modellingcore::IState.getInvolvingStatesAndModes() : Sequence{modellingcore::IState}",
+     "description": "Returns the Sequence of involving states and modes for the given IState.",
+     "example": "myIState.getInvolvingStatesAndModes()"
+    },
+    {
+     "signature": "fa::SequenceLink.getLinks() : Sequence{fa::FunctionalChainInvolvementLink}",
+     "description": "Returns the Sequence of links for the given SequenceLink.",
+     "example": "mySequenceLink.getLinks()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getOperationalProcesses() : Sequence{oa::OperationalProcess}",
+     "description": "Returns the Sequence of operational processes for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getOperationalProcesses()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getOperationalProcesses() : Sequence{oa::OperationalProcess}",
+     "description": "Returns the Sequence of operational processes for the given OperationalActivity.",
+     "example": "myOperationalActivity.getOperationalProcesses()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getOutFlowPorts() : Sequence{fa::FunctionOutputPort}",
+     "description": "Returns the Sequence of out function ports for the given SystemFunction.",
+     "example": "mySystemFunction.getOutFlowPorts()"
+    },
+    {
+     "signature": "la::LogicalFunction.getOutFlowPorts() : Sequence{fa::FunctionOutputPort}",
+     "description": "Returns the Sequence of out flow ports for the given LogicalFunction.",
+     "example": "myLogicalFunction.getOutFlowPorts()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getOutFlowPorts() : Sequence{fa::FunctionOutputPort}",
+     "description": "Returns the Sequence of outgoing functional exchanges for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getOutFlowPorts()"
+    },
+    {
+     "signature": "oa::Entity.getOutgoingCommunicationMean() : Sequence{oa::CommunicationMean}",
+     "description": "Returns the Sequence of outgoing communication means for the given Entity.",
+     "example": "myEntity.getOutgoingCommunicationMean()"
+    },
+    {
+     "signature": "cs::Component.getOutgoingComponentExchanges() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of outgoing component echanges for the given Component.",
+     "example": "myComponent.getOutgoingComponentExchanges()"
+    },
+    {
+     "signature": "fa::ComponentPort.getOutgoingComponentExchanges() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of outgoing component exchanges for the given ComponentPort.",
+     "example": "myComponentPort.getOutgoingComponentExchanges()"
+    },
+    {
+     "signature": "cs::Component.getOutgoingDelegations() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of outgoing delegations for the given Component.",
+     "example": "myComponent.getOutgoingDelegations()"
+    },
+    {
+     "signature": "cs::PhysicalPort.getOutgoingDelegations() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of outgoing delegations links for the given PhysicalPort.",
+     "example": "myPhysicalPort.getOutgoingDelegations()"
+    },
+    {
+     "signature": "fa::ComponentPort.getOutgoingDelegations() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of outgoing delegations for the given ComponentPort.",
+     "example": "myComponentPort.getOutgoingDelegations()"
+    },
+    {
+     "signature": "activity::Pin.getOutgoingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of outgoing functional exchanges for the given Pin.",
+     "example": "myPin.getOutgoingFunctionalExchanges()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getOutgoingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of outgoing functional exchanges for the given SystemFunction.",
+     "example": "mySystemFunction.getOutgoingFunctionalExchanges()"
+    },
+    {
+     "signature": "la::LogicalFunction.getOutgoingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of outgoing functional exchanges for the given LogicalFunction.",
+     "example": "myLogicalFunction.getOutgoingFunctionalExchanges()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getOutgoingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of outgoing functional exchanges for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getOutgoingFunctionalExchanges()"
+    },
+    {
+     "signature": "modellingcore::TraceableElement.getOutgoingGenericTraces() : Sequence{modellingcore::TraceableElement}",
+     "description": "Returns the Sequence of outgoing generic traces for the given TraceableElement.",
+     "example": "myTraceableElement.getOutgoingGenericTraces()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getOutgoingInteractions() : Sequence{fa::AbstractFunction}",
+     "description": "Returns the Sequence of outgoing interactions for the given OperationalActivity.",
+     "example": "myOperationalActivity.getOutgoingInteractions()"
+    },
+    {
+     "signature": "fa::FunctionalChainInvolvementFunction.getOutgoingInvolvementLinks() : Sequence{fa::FunctionalChainInvolvement}",
+     "description": "Returns the Sequence of outgoing involvement links for the given FunctionalChainInvolvementFunction.",
+     "example": "myFunctionalChainInvolvementFunction.getOutgoingInvolvementLinks()"
+    },
+    {
+     "signature": "modellingcore::IState.getOutgoingTransition() : Sequence{capellacommon::StateTransition}",
+     "description": "Returns the Sequence of outgoing transitions for the given IState.",
+     "example": "myIState.getOutgoingTransition()"
+    },
+    {
+     "signature": "cs::Component.getOwnedComponents() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of owned components for the given Component.",
+     "example": "myComponent.getOwnedComponents()"
+    },
+    {
+     "signature": "capellacommon::Region.getOwnedEntryExitPoints() : Sequence{capellacommon::Pseudostate}",
+     "description": "Returns the Sequence of owned entry exit points for the given Region.",
+     "example": "myRegion.getOwnedEntryExitPoints()"
+    },
+    {
+     "signature": "ctx::Capability.getOwnedFunctionalChains() : Sequence{fa::FunctionalChain}",
+     "description": "Returns the Sequence of owned functional chains for the given Capability.",
+     "example": "myCapability.getOwnedFunctionalChains()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getOwnedFunctionalChains() : Sequence{fa::FunctionalChain}",
+     "description": "Returns the Sequence of owned functional chains for the given SystemFunction.",
+     "example": "mySystemFunction.getOwnedFunctionalChains()"
+    },
+    {
+     "signature": "la::CapabilityRealization.getOwnedFunctionalChains() : Sequence{fa::FunctionalChain}",
+     "description": "Returns the Sequence of owned functional chains for the given CapabilityRealization.",
+     "example": "myCapabilityRealization.getOwnedFunctionalChains()"
+    },
+    {
+     "signature": "la::LogicalFunction.getOwnedFunctionalChains() : Sequence{fa::FunctionalChain}",
+     "description": "Returns the Sequence of owned functional chains for the given LogicalFunction.",
+     "example": "myLogicalFunction.getOwnedFunctionalChains()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getOwnedFunctionalChains() : Sequence{fa::FunctionalChain}",
+     "description": "Returns the Sequence of owned functional chains for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getOwnedFunctionalChains()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getOwnedOperationalProcesses() : Sequence{oa::OperationalProcess}",
+     "description": "Returns the Sequence of owned operational processes for the given OperationalActivity.",
+     "example": "myOperationalActivity.getOwnedOperationalProcesses()"
+    },
+    {
+     "signature": "oa::OperationalCapability.getOwnedOperationalProcesses() : Sequence{oa::OperationalProcess}",
+     "description": "Returns the Sequence of owned operational processes for the given OperationalCapability.",
+     "example": "myOperationalCapability.getOwnedOperationalProcesses()"
+    },
+    {
+     "signature": "modellingcore::IState.getOwnedStateAndMode() : Sequence{capellacommon::AbstractState}",
+     "description": "Returns the Sequence of owned state and mode for the given IState.",
+     "example": "myIState.getOwnedStateAndMode()"
+    },
+    {
+     "signature": "activity::Pin.getOwner() : Sequence{EObject}",
+     "description": "Returns the Sequence of owner for the given Pin.",
+     "example": "myPin.getOwner()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getOwner() : Sequence{EObject}",
+     "description": "Returns the Sequence of owner for the given ComponentExchange.",
+     "example": "myComponentExchange.getOwner()"
+    },
+    {
+     "signature": "fa::ComponentPort.getOwner() : Sequence{EObject}",
+     "description": "Returns the Sequence of owner for the given ComponentPort.",
+     "example": "myComponentPort.getType()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getOwner() : Sequence{fa::AbstractFunction}",
+     "description": "Returns the Sequence of owners for the given OperationalActivity.",
+     "example": "myOperationalActivity.getOwner()"
+    },
+    {
+     "signature": "fa::FunctionalChainInvolvementFunction.getOwner() : Sequence{EObject}",
+     "description": "Returns the Sequence of owner for the given FunctionalChainInvolvementFunction.",
+     "example": "myFunctionalChainInvolvementFunction.getOwner()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getOwner() : Sequence{EObject}",
+     "description": "Returns the Sequence of owners for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getOwner()"
+    },
+    {
+     "signature": "fa::SequenceLink.getOwner() : Sequence{EObject}",
+     "description": "Returns the Sequence of owner for the given SequenceLink.",
+     "example": "mySequenceLink.getOwner()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getParentFunctionalChains() : Sequence{fa::FunctionalChainReference}",
+     "description": "Returns the Sequence of parent functional chains for the given FunctionalChain.",
+     "example": "myFunctionalChain.getParentFunctionalChains()"
+    },
+    {
+     "signature": "fa::FunctionalChainReference.getParentFunctionalChains() : Sequence{fa::FunctionalChainReference}",
+     "description": "Returns the Sequence of parent fuctional chains for the given FunctionalChainReference.",
+     "example": "myFunctionalChainReference.getParentFunctionalChains()"
+    },
+    {
+     "signature": "oa::OperationalProcess.getParentOperationalProcesses() : Sequence{oa::OperationalProcess}",
+     "description": "Returns the Sequence of parent operational processes for the given OperationalProcess.",
+     "example": "myOperationalProcess.getParentOperationalProcesses()"
+    },
+    {
+     "signature": "capellacommon::Pseudostate.getParentRegion() : Sequence{capellacommon::Region}",
+     "description": "Returns the Sequence of parent region for the given Pseudostate.",
+     "example": "myPseudostate.getParentRegion()"
+    },
+    {
+     "signature": "interaction::InstanceRole.getParentScenario() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of parent scenario for the given InstanceRole.",
+     "example": "myInstanceRole.getParentScenario()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getParentScenario() : Sequence{EObject}",
+     "description": "Returns the Sequence of parent scenario for the given SequenceMessage.",
+     "example": "mySequenceMessage.getParentScenario()"
+    },
+    {
+     "signature": "modellingcore::IState.getParentStateAndMode() : Sequence{capellacommon::State}",
+     "description": "Returns the Sequence of parent state and mode for the given IState.",
+     "example": "myIState.getParentStateAndMode()"
+    },
+    {
+     "signature": "cs::Component.getParent() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of parent for the given Component.",
+     "example": "myComponent.getParent()"
+    },
+    {
+     "signature": "fa::AbstractFunction.getParent() : Sequence{fa::AbstractFunction}",
+     "description": "Returns the Sequence of parents for the given AbstractFunction.",
+     "example": "myAbstractFunction.getParent()"
+    },
+    {
+     "signature": "information::Property.getParent() : Sequence{EObject}",
+     "description": "Returns the Sequence of parents for the given Property.",
+     "example": "myProperty.getParent()"
+    },
+    {
+     "signature": "interaction::Scenario.getParent() : Sequence{EObject}",
+     "description": "Returns the Sequence of parent for the given Scenario.",
+     "example": "myScenario.getParent()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getPartSource() : Sequence{cs::Part}",
+     "description": "Returns the Sequence of part source for the given SequenceMessage.",
+     "example": "mySequenceMessage.getPartSource()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getPartTarget() : Sequence{cs::Part}",
+     "description": "Returns the Sequence of part target for the given SequenceMessage.",
+     "example": "mySequenceMessage.getPartTarget()"
+    },
+    {
+     "signature": "cs::PhysicalLinkCategory.getPhysicalLinks() : Sequence{cs::PhysicalLink}",
+     "description": "Returns the Sequence of physical links for the given PhysicalLinkCategory.",
+     "example": "myPhysicalLinkCategory.getPhysicalLinks()"
+    },
+    {
+     "signature": "cs::PhysicalLink.getPhysicalPaths() : Sequence{cs::PhysicalPath}",
+     "description": "Returns the Sequence of physical paths for the given PhysicalLink.",
+     "example": "myPhysicalLink.getPhysicalPaths()"
+    },
+    {
+     "signature": "cs::PhysicalPath.getPhysicalPaths() : Sequence{cs::PhysicalPath}",
+     "description": "Returns the Sequence of physical paths for the given PhysicalPath.",
+     "example": "myPhysicalPath.getPhysicalPaths()"
+    },
+    {
+     "signature": "modellingcore::ModelElement.getPostCondition() : Sequence{modellingcore::AbstractConstraint}",
+     "description": "Returns the Sequence of post consition for the given ModelElement.",
+     "example": "myModelElement.getPostCondition()"
+    },
+    {
+     "signature": "modellingcore::ModelElement.getPreCondition() : Sequence{modellingcore::AbstractConstraint}",
+     "description": "Returns the Sequence of pre conditions for the given ModelElement.",
+     "example": "myModelElement.getPreCondition()"
+    },
+    {
+     "signature": "cs::Component.getProvidedInterfaces() : Sequence{cs::Interface}",
+     "description": "Returns the Sequence of provided interfaces for the given Component.",
+     "example": "myComponent.getProvidedInterfaces()"
+    },
+    {
+     "signature": "fa::ComponentPort.getProvidedInterfaces() : Sequence{cs::Interface}",
+     "description": "Returns the Sequence of provided interfaces for the given ComponentPort.",
+     "example": "myComponentPort.getProvidedInterfaces()"
+    },
+    {
+     "signature": "cs::Interface.getProviders() : Sequence{fa::ComponentPort}",
+     "description": "Returns the Sequence of providers for the given Interface.",
+     "example": "myInterface.getProviders()"
+    },
+    {
+     "signature": "org.polarsys.kitalpha.emde.model.Element.getRECSourceElement() : Sequence{EObject}",
+     "description": "Returns the Sequence of REC source element for the given Element.",
+     "example": "myElement.getRECSourceElement()"
+    },
+    {
+     "signature": "org.polarsys.kitalpha.emde.model.Element.getREC() : Sequence{re::CatalogElement}",
+     "description": "Returns the Sequence of REC for the given Element.",
+     "example": "myElement.getREC()"
+    },
+    {
+     "signature": "re::CatalogElement.getRPL() : Sequence{re::CatalogElement}",
+     "description": "Returns the Sequence of RPL for the given CatalogElement.",
+     "example": "myCatalogElement.getRPL()"
+    },
+    {
+     "signature": "org.polarsys.kitalpha.emde.model.Element.getRPL() : Sequence{re::CatalogElement}",
+     "description": "Returns the Sequence of RPL for the given Element.",
+     "example": "myElement.getRPL()"
+    },
+    {
+     "signature": "la::CapabilityRealization.getRealizedCapabilities() : Sequence{ctx::Capability}",
+     "description": "Returns the Sequence of realized capabilities for the given CapabilityRealization.",
+     "example": "myCapabilityRealization.getRealizedCapabilities()"
+    },
+    {
+     "signature": "la::CapabilityRealization.getRealizedCapabilityRealizations() : Sequence{la::CapabilityRealization}",
+     "description": "Returns the Sequence of realized capabilities realizations for the given CapabilityRealization.",
+     "example": "myCapabilityRealization.getRealizedCapabilityRealizations()"
+    },
+    {
+     "signature": "information::Class.getRealizedClasses() : Sequence{information::Class}",
+     "description": "Returns the Sequence of realized classes for the given Class.",
+     "example": "myClass.getRealizedClasses()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getRealizedCommunicationMean() : Sequence{oa::CommunicationMean}",
+     "description": "Returns the Sequence of realized communication means for the given ComponentExchange.",
+     "example": "myComponentExchange.getRealizedCommunicationMean()"
+    },
+    {
+     "signature": "fa::ExchangeSpecification.getRealizedComponentExchanges() : Sequence{oa::CommunicationMean}",
+     "description": "Returns the Sequence of realized system components for the given Entity.",
+     "example": "myEntity.getRealizedComponentExchanges()"
+    },
+    {
+     "signature": "fa::ComponentPort.getRealizedComponentPorts() : Sequence{fa::ComponentPort}",
+     "description": "Returns the Sequence of realized component ports for the given ComponentPort.",
+     "example": "myComponentPort.getRealizedComponentPorts()"
+    },
+    {
+     "signature": "information::ExchangeItem.getRealizedExchangeItems() : Sequence{information::ExchangeItem}",
+     "description": "Returns the Sequence of realized echange items for the given ExchangeItem.",
+     "example": "myExchangeItem.getRealizedExchangeItems()"
+    },
+    {
+     "signature": "fa::FunctionPort.getRealizedFunctionPorts() : Sequence{fa::FunctionPort}",
+     "description": "Returns the Sequence of realized function ports for the given FunctionPort.",
+     "example": "myFunctionPort.getRealizedFunctionPorts()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getRealizedFunctionalChains() : Sequence{oa::OperationalProcess}",
+     "description": "Returns the Sequence of realized functional chains for the given FunctionalChain.",
+     "example": "myFunctionalChain.getRealizedFunctionalChains()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getRealizedFunctionalExchange() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of realized functional exchanges for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getRealizedFunctionalExchange()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getRealizedInteractions() : Sequence{modellingcore::TraceableElement}",
+     "description": "Returns the Sequence of realized interactions for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getRealizedInteractions()"
+    },
+    {
+     "signature": "pa::PhysicalComponent.getRealizedLogicalComponent() : Sequence{la::LogicalComponent}",
+     "description": "Returns the Sequence of realized logical components for the given PhysicalComponent.",
+     "example": "myPhysicalComponent.getRealizedLogicalComponent()"
+    },
+    {
+     "signature": "pa::PhysicalFunction.getRealizedLogicalFunctions() : Sequence{la::LogicalFunction}",
+     "description": "Returns the Sequence of realized logical functions for the given PhysicalFunction.",
+     "example": "myPhysicalFunction.getRealizedLogicalFunctions()"
+    },
+    {
+     "signature": "capellacommon::AbstractState.getRealizedMode() : Sequence{modellingcore::IState}",
+     "description": "Returns the Sequence of realized mode for the given AbstractState.",
+     "example": "myAbstractState.getRealizedMode()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getRealizedOperationalActivities() : Sequence{oa::OperationalActivity}",
+     "description": "Returns the Sequence of realized operational activities for the given SystemFunction.",
+     "example": "mySystemFunction.getRealizedOperationalActivities()"
+    },
+    {
+     "signature": "ctx::Capability.getRealizedOperationalCapabilities() : Sequence{oa::OperationalCapability}",
+     "description": "Returns the Sequence of realized operational capabilities for the given Capability.",
+     "example": "myCapability.getRealizedOperationalCapabilities()"
+    },
+    {
+     "signature": "ctx::SystemComponent.getRealizedOperationalEntities() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of realized operation entities for the given SystemComponent.",
+     "example": "mySystemComponent.getRealizedOperationalEntities()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getRealizedOperationalProcesses() : Sequence{oa::OperationalProcess}",
+     "description": "Returns the Sequence of realized operational processes for the given FunctionalChain.",
+     "example": "myFunctionalChain.getRealizedOperationalProcesses()"
+    },
+    {
+     "signature": "epbs::ConfigurationItem.getRealizedPhysicalComponents() : Sequence{pa::PhysicalComponent}",
+     "description": "Returns the Sequence of realized physical components for the given ConfigurationItem.",
+     "example": "myConfigurationItem.getRealizedPhysicalComponents()"
+    },
+    {
+     "signature": "epbs::ConfigurationItem.getRealizedPhysicalLinks() : Sequence{cs::PhysicalLink}",
+     "description": "Returns the Sequence of realized physical links for the given ConfigurationItem.",
+     "example": "myConfigurationItem.getRealizedPhysicalLinks()"
+    },
+    {
+     "signature": "epbs::ConfigurationItem.getRealizedPhysicalPorts() : Sequence{cs::PhysicalPort}",
+     "description": "Returns the Sequence of realized physical ports for the given ConfigurationItem.",
+     "example": "myConfigurationItem.getRealizedPhysicalLinks()"
+    },
+    {
+     "signature": "activity::Pin.getRealizedPin() : Sequence{EObject}",
+     "description": "Returns the Sequence of realized pins for the given Pin.",
+     "example": "myPin.getRealizedPin()"
+    },
+    {
+     "signature": "interaction::Scenario.getRealizedScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of realized scenarii for the given Scenario.",
+     "example": "myScenario.getRealizedScenarios()"
+    },
+    {
+     "signature": "capellacommon::StateTransition.getRealizedStateTransition() : Sequence{capellacommon::StateTransition}",
+     "description": "Returns the Sequence of realized state transition for the given StateTransition.",
+     "example": "myStateTransition.getRealizedStateTransition()"
+    },
+    {
+     "signature": "capellacommon::AbstractState.getRealizedState() : Sequence{modellingcore::IState}",
+     "description": "Returns the Sequence of realized state for the given AbstractState.",
+     "example": "myAbstractState.getRealizedState()"
+    },
+    {
+     "signature": "la::LogicalComponent.getRealizedSystemComponents() : Sequence{ctx::SystemComponent}",
+     "description": "Returns the Sequence of realized system components for the given LogicalFunction.",
+     "example": "myLogicalFunction.getRealizedSystemComponents()"
+    },
+    {
+     "signature": "la::LogicalFunction.getRealizedSystemFunctions() : Sequence{ctx::SystemFunction}",
+     "description": "Returns the Sequence of realized system functions for the given LogicalFunction.",
+     "example": "myLogicalFunction.getRealizedSystemFunctions()"
+    },
+    {
+     "signature": "oa::OperationalCapability.getRealizingCapabilities() : Sequence{ctx::Capability}",
+     "description": "Returns the Sequence of realizing capabilities for the given OperationalCapability.",
+     "example": "myOperationalCapability.getRealizingCapabilities()"
+    },
+    {
+     "signature": "ctx::Capability.getRealizingCapabilityRealizations() : Sequence{la::CapabilityRealization}",
+     "description": "Returns the Sequence of realizing capability realizations for the given Capability.",
+     "example": "myCapability.getRealizingCapabilityRealizations()"
+    },
+    {
+     "signature": "la::CapabilityRealization.getRealizingCapabilityRealizations() : Sequence{la::CapabilityRealization}",
+     "description": "Returns the Sequence of realizing capability realizations for the given CapabilityRealization.",
+     "example": "myCapabilityRealization.getRealizingCapabilityRealizations()"
+    },
+    {
+     "signature": "information::Class.getRealizingClasses() : Sequence{information::Class}",
+     "description": "Returns the Sequence of realizing classes for the given Class.",
+     "example": "myClass.getRealizingClasses()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getRealizingComponentExchanges() : Sequence{fa::ComponentExchange}",
+     "description": "Returns the Sequence of realizing component exchanges for the given ComponentExchange.",
+     "example": "myComponentExchange.getRealizingComponentExchanges()"
+    },
+    {
+     "signature": "fa::ComponentPort.getRealizingComponentPorts() : Sequence{information::Port}",
+     "description": "Returns the Sequence of realizing component ports for the given ComponentPort.",
+     "example": "myComponentPort.getRealizingComponentPorts()"
+    },
+    {
+     "signature": "pa::PhysicalComponent.getRealizingComponents() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of realizing components for the given PhysicalComponent.",
+     "example": "myPhysicalComponent.getRealizingComponents()"
+    },
+    {
+     "signature": "cs::PhysicalLink.getRealizingConfigurationItems() : Sequence{epbs::ConfigurationItem}",
+     "description": "Returns the Sequence of realizing configuration items for the given PhysicalLink.",
+     "example": "myPhysicalLink.getRealizingConfigurationItems()"
+    },
+    {
+     "signature": "cs::PhysicalPort.getRealizingConfigurationItems() : Sequence{epbs::ConfigurationItem}",
+     "description": "Returns the Sequence of realizing configuration items for the given PhysicalPort.",
+     "example": "myPhysicalPort.getRealizingConfigurationItems()"
+    },
+    {
+     "signature": "pa::PhysicalComponent.getRealizingConfigurationItems() : Sequence{epbs::ConfigurationItem}",
+     "description": "Returns the Sequence of realizing configuration items for the given PhysicalComponent.",
+     "example": "myPhysicalComponent.getRealizingConfigurationItems()"
+    },
+    {
+     "signature": "information::ExchangeItem.getRealizingExchangeItems() : Sequence{information::ExchangeItem}",
+     "description": "Returns the Sequence of realizing exchange items for the given ExchangeItem.",
+     "example": "myExchangeItem.getRealizingExchangeItems()"
+    },
+    {
+     "signature": "fa::FunctionPort.getRealizingFunctionPorts() : Sequence{fa::FunctionPort}",
+     "description": "Returns the Sequence of realizing function ports for the given FunctionPort.",
+     "example": "myFunctionPort.getRealizingFunctionPorts()"
+    },
+    {
+     "signature": "fa::FunctionalChain.getRealizingFunctionalChains() : Sequence{modellingcore::TraceableElement}",
+     "description": "Returns the Sequence of realizing functional chains for the given FunctionalChain.",
+     "example": "myFunctionalChain.getRealizingFunctionalChains()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getRealizingFunctionalExchanges() : Sequence{fa::FunctionalExchange}",
+     "description": "Returns the Sequence of realizing functional exchanges for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getRealizingFunctionalExchanges()"
+    },
+    {
+     "signature": "ctx::SystemComponent.getRealizingLogicalComponents() : Sequence{la::LogicalComponent}",
+     "description": "Returns the Sequence of realizing logical components for the given SystemComponent.",
+     "example": "mySystemComponent.getRealizingLogicalComponents()"
+    },
+    {
+     "signature": "ctx::SystemFunction.getRealizingLogicalFunctions() : Sequence{la::LogicalFunction}",
+     "description": "Returns the Sequence of realizing logical functions for the given SystemFunction.",
+     "example": "mySystemFunction.getRealizingLogicalFunctions()"
+    },
+    {
+     "signature": "capellacommon::AbstractState.getRealizingMode() : Sequence{modellingcore::IState}",
+     "description": "Returns the Sequence of realizing mode for the given AbstractState.",
+     "example": "myAbstractState.getRealizingMode()"
+    },
+    {
+     "signature": "la::LogicalComponent.getRealizingPhysicalComponents() : Sequence{pa::PhysicalComponent}",
+     "description": "Returns the Sequence of realizing physical components for the given LogicalFunction.",
+     "example": "myLogicalFunction.getRealizingPhysicalComponents()"
+    },
+    {
+     "signature": "la::LogicalFunction.getRealizingPhysicalFunctions() : Sequence{pa::PhysicalFunction}",
+     "description": "Returns the Sequence of realizing physical functions for the given LogicalFunction.",
+     "example": "myLogicalFunction.getRealizingPhysicalFunctions()"
+    },
+    {
+     "signature": "activity::Pin.getRealizingPin() : Sequence{EObject}",
+     "description": "Returns the Sequence of realizing pins for the given Pin.",
+     "example": "myPin.getIncomingFunctionalExchanges()"
+    },
+    {
+     "signature": "interaction::Scenario.getRealizingScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of realizing scenarii for the given Scenario.",
+     "example": "myScenario.getRealizingScenarios()"
+    },
+    {
+     "signature": "capellacommon::StateTransition.getRealizingStateTransition() : Sequence{capellacommon::StateTransition}",
+     "description": "Returns the Sequence of realizing state transition for the given StateTransition.",
+     "example": "myStateTransition.getRealizingStateTransition()"
+    },
+    {
+     "signature": "capellacommon::AbstractState.getRealizingState() : Sequence{modellingcore::IState}",
+     "description": "Returns the Sequence of realizing state for the given AbstractState.",
+     "example": "myAbstractState.getRealizingState()"
+    },
+    {
+     "signature": "oa::Entity.getRealizingSystemComponents() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of realizing system components for the given Entity.",
+     "example": "myEntity.getRealizingSystemComponents()"
+    },
+    {
+     "signature": "oa::OperationalActivity.getRealizingSystemFunctions() : Sequence{ctx::SystemFunction}",
+     "description": "Returns the Sequence of realizing system functions for the given OperationalActivity.",
+     "example": "myOperationalActivity.getRealizingSystemFunctions()"
+    },
+    {
+     "signature": "re::CatalogElementLink.getReferencedElement() : Sequence{EObject}",
+     "description": "Returns the Sequence of referenced element for the given CatalogElementLink.",
+     "example": "myCatalogElementLink.getReferencedElement()"
+    },
+    {
+     "signature": "information::datavalue.DataValue.getReferencedProperty() : Sequence{information::Property}",
+     "description": "Returns the Sequence of referenced properties for the given DataValue.",
+     "example": "myDataValue.getReferencedProperty()"
+    },
+    {
+     "signature": "interaction::InteractionUse.getReferencedScenario() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of referenced senario for the given InteractionUse.",
+     "example": "myInteractionUse.getReferencedScenario()"
+    },
+    {
+     "signature": "interaction::Scenario.getReferencedScenario() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of referenced scenario for the given Scenario.",
+     "example": "myScenario.getReferencedScenario()"
+    },
+    {
+     "signature": "information::datavalue.DataValue.getReferencedValue() : Sequence{information::datavalue.DataValue}",
+     "description": "Returns the Sequence of referenced values for the given DataValue.",
+     "example": "myDataValue.getReferencedValue()"
+    },
+    {
+     "signature": "cs::Component.getReferencingComponents() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of referencing components for the given Component.",
+     "example": "myComponent.getReferencingComponents()"
+    },
+    {
+     "signature": "interaction::InteractionUse.getReferencingScenario() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of referencing senario for the given InteractionUse.",
+     "example": "myInteractionUse.getReferencingScenario()"
+    },
+    {
+     "signature": "information::datavalue.DataValue.getReferencingValue() : Sequence{Object}",
+     "description": "Returns the Sequence of referencing values for the given DataValue.",
+     "example": "myDataValue.getReferencingValue()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getRefinedCapabilities() : Sequence{capellacore::CapellaElement}",
+     "description": "Returns the Sequence of refined capabilities for the given AbstractCapability.",
+     "example": "myAbstractCapability.getRefinedCapabilities()"
+    },
+    {
+     "signature": "cs::Interface.getRefinedInterfaces() : Sequence{cs::Interface}",
+     "description": "Returns the Sequence of refined interfaces for the given Interface.",
+     "example": "myInterface.getRefinedInterfaces()"
+    },
+    {
+     "signature": "interaction::Scenario.getRefinedScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of refined scenarii for the given Scenario.",
+     "example": "myScenario.getRefinedScenarios()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getRefinedSequenceMessage() : Sequence{interaction::SequenceMessage}",
+     "description": "Returns the Sequence of refined sequence message for the given SequenceMessage.",
+     "example": "mySequenceMessage.getRefinedSequenceMessage()"
+    },
+    {
+     "signature": "cs::Interface.getRefiningInterfaces() : Sequence{cs::Interface}",
+     "description": "Returns the Sequence of refining interfaces for the given Interface.",
+     "example": "myInterface.getRefiningInterfaces()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getRefiningScenarios() : Sequence{capellacore::CapellaElement}",
+     "description": "Returns the Sequence of refining scenarii for the given AbstractCapability.",
+     "example": "myAbstractCapability.getRefiningScenarios()"
+    },
+    {
+     "signature": "interaction::Scenario.getRefiningScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of refining scenarii for the given Scenario.",
+     "example": "myScenario.getRefiningScenarios()"
+    },
+    {
+     "signature": "interaction::SequenceMessage.getRefiningSequenceMessage() : Sequence{interaction::SequenceMessage}",
+     "description": "Returns the Sequence of refining sequence message for the given SequenceMessage.",
+     "example": "mySequenceMessage.getRefiningSequenceMessage()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getRelatedData() : Sequence{modellingcore::AbstractType}",
+     "description": "Returns the Sequence of related data for the given ComponentExchange.",
+     "example": "myComponentExchange.getRelatedData()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getRelatedData() : Sequence{capellacore::Type}",
+     "description": "Returns the Sequence of related data for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getIncomingFunctionalExchanges()"
+    },
+    {
+     "signature": "re::CatalogElement.getRelatedElements() : Sequence{EObject}",
+     "description": "Returns the Sequence of related elements for the given CatalogElement.",
+     "example": "myCatalogElement.getRelatedElements()"
+    },
+    {
+     "signature": "interaction::StateFragment.getRelatedFunction() : Sequence{fa::AbstractFunction}",
+     "description": "Returns the Sequence of related function for the given StateFragment.",
+     "example": "myStateFragment.getRelatedFunction()"
+    },
+    {
+     "signature": "re::CatalogElement.getRelatedReplicableElements() : Sequence{re::CatalogElement}",
+     "description": "Returns the Sequence of related replicable elements for the given CatalogElement.",
+     "example": "myCatalogElement.getRelatedReplicableElements()"
+    },
+    {
+     "signature": "interaction::StateFragment.getRelatedState() : Sequence{capellacommon::AbstractState}",
+     "description": "Returns the Sequence of related stat for the given StateFragment.",
+     "example": "myStateFragment.getRelatedState()"
+    },
+    {
+     "signature": "interaction::InstanceRole.getRepresentedInstance() : Sequence{modellingcore::AbstractType}",
+     "description": "Returns the Sequence of represented instance for the given InstanceRole.",
+     "example": "myInstanceRole.getRepresentedInstance()"
+    },
+    {
+     "signature": "cs::Component.getRepresentingParts() : Sequence{cs::Part}",
+     "description": "Returns the Sequence of representing parts for the given Component.",
+     "example": "myComponent.getOutgoingComponentExchanges()"
+    },
+    {
+     "signature": "cs::Component.getRequiredInterfaces() : Sequence{cs::Interface}",
+     "description": "Returns the Sequence of required interfaces for the given Component.",
+     "example": "myComponent.getRequiredInterfaces()"
+    },
+    {
+     "signature": "fa::ComponentPort.getRequiredInterfaces() : Sequence{cs::Interface}",
+     "description": "Returns the Sequence of required interfaces for the given ComponentPort.",
+     "example": "myComponentPort.getRequiredInterfaces()"
+    },
+    {
+     "signature": "cs::Interface.getRequirers() : Sequence{fa::ComponentPort}",
+     "description": "Returns the Sequence of requirers for the given Interface.",
+     "example": "myInterface.getRequirers()"
+    },
+    {
+     "signature": "information::Association.getRoles() : Sequence{information::Property}",
+     "description": "Returns the Sequence of roles for the given Association.",
+     "example": "myAssociation.getRoles()"
+    },
+    {
+     "signature": "capellacommon::State.getScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of scenarii for the given State.",
+     "example": "myState.getScenarios()"
+    },
+    {
+     "signature": "cs::Component.getScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of scenarii for the given Component.",
+     "example": "myComponent.getScenarios()"
+    },
+    {
+     "signature": "cs::ExchangeItemAllocation.getScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of scenarii for the given ExchangeItemAllocation.",
+     "example": "myExchangeItemAllocation.getScenarios()"
+    },
+    {
+     "signature": "fa::AbstractFunction.getScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of scenarios for the given AbstractFunction.",
+     "example": "myAbstractFunction.getScenarios()"
+    },
+    {
+     "signature": "fa::ComponentExchange.getScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of scenarii for the given ComponentExchange.",
+     "example": "myComponentExchange.getScenarios()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of categories for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getScenarios()"
+    },
+    {
+     "signature": "information::ExchangeItemInstance.getScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of scenarii for the given ExchangeItemInstance.",
+     "example": "myExchangeItemInstance.getType()"
+    },
+    {
+     "signature": "information::Operation.getScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of scenarii for the given Operation.",
+     "example": "myOperation.getScenarios()"
+    },
+    {
+     "signature": "interaction::AbstractCapability.getScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of scenarii for the given AbstractCapability.",
+     "example": "myAbstractCapability.getScenarios()"
+    },
+    {
+     "signature": "oa::Role.getScenarios() : Sequence{interaction::Scenario}",
+     "description": "Returns the Sequence of scenarii for the given Role.",
+     "example": "myAllocation.getScenarios()"
+    },
+    {
+     "signature": "fa::SequenceLink.getSourceControlNode() : Sequence{fa::ControlNode}",
+     "description": "Returns the Sequence of source control node for the given SequenceLink.",
+     "example": "mySequenceLink.getSourceControlNode()"
+    },
+    {
+     "signature": "fa::SequenceLink.getSourceInvolvementFunction() : Sequence{fa::FunctionalChainInvolvementFunction}",
+     "description": "Returns the Sequence of source involvement functions for the given SequenceLink.",
+     "example": "mySequenceLink.getSourceInvolvementFunction()"
+    },
+    {
+     "signature": "fa::ReferenceHierarchyContext.getSourceReferenceHierachy() : Sequence{fa::FunctionalChainReference}",
+     "description": "Returns the Sequence of source reference hierarchy for the given ReferenceHierarchyContext.",
+     "example": "myReferenceHierarchyContext.getSourceReferenceHierachy()"
+    },
+    {
+     "signature": "fa::SequenceLinkEnd.getSourceSequenceLinks() : Sequence{fa::SequenceLink}",
+     "description": "Returns the Sequence of source sequence links for the given SequenceLinkEnd.",
+     "example": "mySequenceLinkEnd.getTargetSequenceLinks()"
+    },
+    {
+     "signature": "capellacommon::StateTransition.getSource() : Sequence{modellingcore::IState}",
+     "description": "Returns the Sequence of source for the given StateTransition.",
+     "example": "myStateTransition.getSource()"
+    },
+    {
+     "signature": "capellacore::Allocation.getSource() : Sequence{modellingcore::TraceableElement}",
+     "description": "Returns the Sequence of source for the given Allocation.",
+     "example": "myAllocation.getSource()"
+    },
+    {
+     "signature": "capellacore::Generalization.getSource() : Sequence{capellacore::GeneralizableElement}",
+     "description": "Returns the Sequence of source for the given Generalization.",
+     "example": "myGeneralization.getSource()"
+    },
+    {
+     "signature": "capellacore::Trace.getSource() : Sequence{modellingcore::TraceableElement}",
+     "description": "Returns the Sequence of sources for the given Trace.",
+     "example": "myTrace.getSource()"
+    },
+    {
+     "signature": "cs::InterfaceImplementation.getSource() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of sources for the given InterfaceImplementation.",
+     "example": "myInterface.getSource()"
+    },
+    {
+     "signature": "cs::InterfaceUse.getSource() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of sources for the given InterfaceUse.",
+     "example": "myInterfaceUse.getSource()"
+    },
+    {
+     "signature": "ctx::CapabilityExploitation.getSource() : Sequence{ctx::Mission}",
+     "description": "Returns the Sequence of source for the given CapabilityExploitation.",
+     "example": "myCapabilityExploitation.getSource()"
+    },
+    {
+     "signature": "fa::ExchangeSpecification.getSource() : Sequence{modellingcore::InformationsExchanger}",
+     "description": "Returns the Sequence of source for the given ExchangeSpecification.",
+     "example": "myEntity.getSource()"
+    },
+    {
+     "signature": "fa::FunctionalChainInvolvementLink.getSource() : Sequence{fa::FunctionalChainInvolvementFunction}",
+     "description": "Returns the Sequence of source for the given FunctionalChainInvolvementLink.",
+     "example": "myFunctionalChainInvolvementLink.getSource()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getSource() : Sequence{activity::ActivityNode}",
+     "description": "Returns the Sequence of sources for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getSource()"
+    },
+    {
+     "signature": "information::communication.CommunicationLink.getSource() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of source for the given CommunicationLink.",
+     "example": "myCommunicationLink.getSource()"
+    },
+    {
+     "signature": "interaction::AbstractCapabilityExtend.getSource() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of source for the given AbstractCapabilityExtend.",
+     "example": "myAbstractCapabilityExtend.getSource()"
+    },
+    {
+     "signature": "interaction::AbstractCapabilityGeneralization.getSource() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of source for the given AbstractCapabilityGeneralization.",
+     "example": "myAbstractCapabilityGeneralization.getSource()"
+    },
+    {
+     "signature": "interaction::AbstractCapabilityInclude.getSource() : Sequence{Object}",
+     "description": "Returns the Sequence of source for the given AbstractCapabilityInclude.",
+     "example": "myAbstractCapabilityInclude.getSource()"
+    },
+    {
+     "signature": "oa::CommunicationMean.getSource() : Sequence{modellingcore::InformationsExchanger}",
+     "description": "Returns the Sequence of source for the given CommunicationMean.",
+     "example": "myCommunicationMean.getSource()"
+    },
+    {
+     "signature": "fa::SequenceLink.getTargetControlNode() : Sequence{fa::ControlNode}",
+     "description": "Returns the Sequence of target control node for the given SequenceLink.",
+     "example": "mySequenceLink.getTargetControlNode()"
+    },
+    {
+     "signature": "viewpoint::DRepresentationDescriptor.getTargetElement() : Sequence{EObject}",
+     "description": "Returns the Sequence of target element for the given DRepresentationDescriptor.",
+     "example": "myDRepresentationDescriptor.getTargetElement()"
+    },
+    {
+     "signature": "fa::SequenceLink.getTargetInvolvementFunction() : Sequence{fa::FunctionalChainInvolvementFunction}",
+     "description": "Returns the Sequence of target involvement functions for the given SequenceLink.",
+     "example": "mySequenceLink.getTargetInvolvementFunction()"
+    },
+    {
+     "signature": "fa::ReferenceHierarchyContext.getTargetReferenceHierachy() : Sequence{fa::FunctionalChainReference}",
+     "description": "Returns the Sequence of target reference hierarchy for the given ReferenceHierarchyContext.",
+     "example": "myReferenceHierarchyContext.getTargetReferenceHierachy()"
+    },
+    {
+     "signature": "fa::SequenceLinkEnd.getTargetSequenceLinks() : Sequence{fa::SequenceLink}",
+     "description": "Returns the Sequence of target sequence links for the given SequenceLinkEnd.",
+     "example": "mySequenceLinkEnd.getTargetSequenceLinks()"
+    },
+    {
+     "signature": "capellacommon::StateTransition.getTarget() : Sequence{modellingcore::IState}",
+     "description": "Returns the Sequence of target for the given StateTransition.",
+     "example": "myStateTransition.getTarget()"
+    },
+    {
+     "signature": "capellacore::Allocation.getTarget() : Sequence{modellingcore::TraceableElement}",
+     "description": "Returns the Sequence of target for the given Allocation.",
+     "example": "myAllocation.getTarget()"
+    },
+    {
+     "signature": "capellacore::Generalization.getTarget() : Sequence{capellacore::GeneralizableElement}",
+     "description": "Returns the Sequence of target for the given Generalization.",
+     "example": "myGeneralization.getTarget()"
+    },
+    {
+     "signature": "capellacore::Trace.getTarget() : Sequence{modellingcore::TraceableElement}",
+     "description": "Returns the Sequence of targets for the given Trace.",
+     "example": "myTrace.getTarget()"
+    },
+    {
+     "signature": "cs::InterfaceImplementation.getTarget() : Sequence{cs::Interface}",
+     "description": "Returns the Sequence of targets for the given InterfaceImplementation.",
+     "example": "myInterface.getTarget()"
+    },
+    {
+     "signature": "cs::InterfaceUse.getTarget() : Sequence{cs::Interface}",
+     "description": "Returns the Sequence of targets for the given InterfaceUse.",
+     "example": "myInterfaceUse.getTarget()"
+    },
+    {
+     "signature": "fa::ExchangeSpecification.getTarget() : Sequence{modellingcore::InformationsExchanger}",
+     "description": "Returns the Sequence of target for the given ExchangeSpecification.",
+     "example": "myEntity.getTarget()"
+    },
+    {
+     "signature": "fa::FunctionalChainInvolvementLink.getTarget() : Sequence{fa::FunctionalChainInvolvementFunction}",
+     "description": "Returns the Sequence of target for the given FunctionalChainInvolvementLink.",
+     "example": "myFunctionalChainInvolvementLink.getTarget()"
+    },
+    {
+     "signature": "fa::FunctionalExchange.getTarget() : Sequence{activity::ActivityNode}",
+     "description": "Returns the Sequence of targets for the given FunctionalExchange.",
+     "example": "myFunctionalExchange.getTarget()"
+    },
+    {
+     "signature": "information::communication.CommunicationLink.getTarget() : Sequence{modellingcore::AbstractExchangeItem}",
+     "description": "Returns the Sequence of target for the given CommunicationLink.",
+     "example": "myCommunicationLink.getTarget()"
+    },
+    {
+     "signature": "interaction::AbstractCapabilityExtend.getTarget() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of target for the given AbstractCapabilityExtend.",
+     "example": "myAbstractCapabilityExtend.getTarget()"
+    },
+    {
+     "signature": "interaction::AbstractCapabilityGeneralization.getTarget() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of target for the given AbstractCapabilityGeneralization.",
+     "example": "myAbstractCapabilityGeneralization.getTarget()"
+    },
+    {
+     "signature": "interaction::AbstractCapabilityInclude.getTarget() : Sequence{interaction::AbstractCapability}",
+     "description": "Returns the Sequence of target for the given AbstractCapabilityInclude.",
+     "example": "myAbstractCapabilityInclude.getTarget()"
+    },
+    {
+     "signature": "oa::CommunicationMean.getTarget() : Sequence{modellingcore::InformationsExchanger}",
+     "description": "Returns the Sequence of target for the given CommunicationMean.",
+     "example": "myCommunicationMean.getTarget()"
+    },
+    {
+     "signature": "capellacommon::StateTransition.getTrigger() : Sequence{behavior::AbstractEvent}",
+     "description": "Returns the Sequence of trigger for the given StateTransition.",
+     "example": "myStateTransition.getTrigger()"
+    },
+    {
+     "signature": "activity::Pin.getType() : Sequence{modellingcore::AbstractType}",
+     "description": "Returns the Sequence of type for the given Pin.",
+     "example": "myPin.getType()"
+    },
+    {
+     "signature": "cs::Part.getType() : Sequence{modellingcore::AbstractType}",
+     "description": "Returns the Sequence of type for the given Part.",
+     "example": "myPart.getType()"
+    },
+    {
+     "signature": "fa::ComponentPort.getType() : Sequence{capellacore::Type}",
+     "description": "Returns the Sequence of types for the given ComponentPort.",
+     "example": "myComponentPort.getType()"
+    },
+    {
+     "signature": "information::Collection.getType() : Sequence{capellacore::Type}",
+     "description": "Returns the Sequence of type for the given Collection.",
+     "example": "myCollection.getType()"
+    },
+    {
+     "signature": "information::ExchangeItemElement.getType() : Sequence{modellingcore::AbstractType}",
+     "description": "Returns the Sequence of type for the given ExchangeItemElement.",
+     "example": "myExchangeItemElement.getType()"
+    },
+    {
+     "signature": "information::Parameter.getType() : Sequence{capellacore::Type}",
+     "description": "Returns the Sequence of type for the given Parameter.",
+     "example": "myParameter.getType()"
+    },
+    {
+     "signature": "information::Property.getType() : Sequence{capellacore::Type}",
+     "description": "Returns the Sequence of types for the given Property.",
+     "example": "myProperty.getType()"
+    },
+    {
+     "signature": "capellacore::Type.getTypingElements() : Sequence{information::ExchangeItemElement}",
+     "description": "Returns the Sequence of typing elements for the given Type.",
+     "example": "myAllocation.getTypingElements()"
+    },
+    {
+     "signature": "cs::Component.getUsedInterfaces() : Sequence{cs::Interface}",
+     "description": "Returns the Sequence of used interfaces for the given Component.",
+     "example": "myComponent.getUsedInterfaces()"
+    },
+    {
+     "signature": "cs::Interface.getUsers() : Sequence{cs::Component}",
+     "description": "Returns the Sequence of users for the given Interface.",
+     "example": "myInterface.getUsers()"
+    },
+    {
+     "signature": "capellacore::AbstractPropertyValue.getValuedElements() : Sequence{capellacore::CapellaElement}",
+     "description": "Returns the Sequence of valued elements for the given AbstractPropertyValue.",
+     "example": "myAbstractPropertyValue.getValuedElements()"
+    },
+    {
+     "signature": "capellacore::PropertyValueGroup.getValuedElements() : Sequence{capellacore::CapellaElement}",
+     "description": "Returns the Sequence of valued elements for the given PropertyValueGroup.",
+     "example": "myPropertyValueGroup.getValuedElements()"
+    },
+    {
+     "signature": "capellacore::AbstractPropertyValue.getValue() : Sequence{capellacore::AbstractPropertyValue}",
+     "description": "Returns the Sequence of value for the given AbstractPropertyValue.",
+     "example": "myAbstractPropertyValue.getValue()"
+    },
+    {
+     "signature": "information::datavalue.DataValue.getValue() : Sequence{String}",
+     "description": "Returns the Sequence of values for the given DataValue.",
+     "example": "myDataValue.getValue()"
+    }
+   ]
+  },
+  {
+   "key": "m2doceobjectservices",
+   "title": "EObject",
+   "usage": "built in",
+   "intro": "Services available for EObject.",
+   "services": [
+    {
+     "signature": "EObject.getImage() : MImage",
+     "description": "Gets the image of the ILabelProvider for the given EObject.",
+     "example": "myEClass.getImage()"
+    },
+    {
+     "signature": "EObject.getText() : String",
+     "description": "Gets the text of the ILabelProvider for the given EObject.",
+     "example": "myEClass.getText()"
+    }
+   ]
+  },
+  {
+   "key": "documentservices",
+   "title": "Document",
+   "usage": "built in",
+   "intro": "Services available to manipulate the document ifself: title, version, ....",
+   "services": [
+    {
+     "signature": "boolean.addDocumentProperty(String) : void",
+     "description": "Adds a custom property with the given name and boolean value.",
+     "example": "true.addDocumentProperty('myBoolean')"
+    },
+    {
+     "signature": "double.addDocumentProperty(String) : void",
+     "description": "Adds a custom property with the given name and double value.",
+     "example": "myDouble.addDocumentProperty('myDouble')"
+    },
+    {
+     "signature": "float.addDocumentProperty(String) : void",
+     "description": "Adds a custom property with the given name and float value.",
+     "example": "myFloat.addDocumentProperty('myFloat')"
+    },
+    {
+     "signature": "int.addDocumentProperty(String) : void",
+     "description": "Adds a custom property with the given name and integer value.",
+     "example": "myInteger.addDocumentProperty('myInteger')"
+    },
+    {
+     "signature": "String.addDocumentProperty(String) : void",
+     "description": "Adds a custom property with the given name and string value.",
+     "example": "'Some Value'.addDocumentProperty('myString')"
+    },
+    {
+     "signature": "long.addDocumentProperty(String) : void",
+     "description": "Adds a custom property with the given name and long value.",
+     "example": "myLong.addDocumentProperty('myLong')"
+    },
+    {
+     "signature": "String.documentPropertyIsNumber() : boolean",
+     "description": "Tells if the value of the custom property with the given name is a number.",
+     "example": "'MyProperty'.getDocumentPropertyAsLong()"
+    },
+    {
+     "signature": "Object.getDocumentAppVersion() : String",
+     "description": "Gets the document appplication version.",
+     "example": "''.getDocumentAppVersion()"
+    },
+    {
+     "signature": "Object.getDocumentApplication() : String",
+     "description": "Gets the document application.",
+     "example": "''.getDocumentApplication()"
+    },
+    {
+     "signature": "Object.getDocumentCategory() : String",
+     "description": "Gets the document category.",
+     "example": "''.getDocumentCategory()"
+    },
+    {
+     "signature": "Object.getDocumentCompany() : String",
+     "description": "Gets the document company.",
+     "example": "''.getDocumentCompany()"
+    },
+    {
+     "signature": "Object.getDocumentContentStatus() : String",
+     "description": "Gets the document content status.",
+     "example": "''.getDocumentContentStatus()"
+    },
+    {
+     "signature": "Object.getDocumentContentType() : String",
+     "description": "Gets the document content type.",
+     "example": "''.getDocumentContentType()"
+    },
+    {
+     "signature": "Object.getDocumentCreator() : String",
+     "description": "Gets the document creator.",
+     "example": "''.getDocumentCreator()"
+    },
+    {
+     "signature": "Object.getDocumentDescription() : String",
+     "description": "Gets the document description.",
+     "example": "''.getDocumentDescription()"
+    },
+    {
+     "signature": "Object.getDocumentIdentifier() : String",
+     "description": "Gets the document identifier.",
+     "example": "''.getDocumentIdentifier()"
+    },
+    {
+     "signature": "Object.getDocumentKeywords() : String",
+     "description": "Gets the document keywords.",
+     "example": "''.getDocumentKeywords()"
+    },
+    {
+     "signature": "Object.getDocumentManager() : String",
+     "description": "Gets the document manager.",
+     "example": "''.getDocumentManager()"
+    },
+    {
+     "signature": "String.getDocumentPropertyAsBoolean() : boolean",
+     "description": "Gets the value of the custom property with the given name as boolean.",
+     "example": "'MyProperty'.getDocumentPropertyAsBoolean()"
+    },
+    {
+     "signature": "String.getDocumentPropertyAsDouble() : double",
+     "description": "Gets the value of the custom property with the given name as double.",
+     "example": "'MyProperty'.getDocumentPropertyAsDouble()"
+    },
+    {
+     "signature": "String.getDocumentPropertyAsFloat() : float",
+     "description": "Gets the value of the custom property with the given name as float.",
+     "example": "'MyProperty'.getDocumentPropertyAsFloat()"
+    },
+    {
+     "signature": "String.getDocumentPropertyAsInteger() : int",
+     "description": "Gets the value of the custom property with the given name as integer.",
+     "example": "'MyProperty'.getDocumentPropertyAsInteger()"
+    },
+    {
+     "signature": "String.getDocumentPropertyAsLong() : long",
+     "description": "Gets the value of the custom property with the given name as long.",
+     "example": "'MyProperty'.getDocumentPropertyAsLong()"
+    },
+    {
+     "signature": "String.getDocumentPropertyAsString() : String",
+     "description": "Gets the value of the custom property with the given name as string.",
+     "example": "'MyProperty'.getDocumentPropertyAsString()"
+    },
+    {
+     "signature": "Object.getDocumentRevision() : String",
+     "description": "Gets the document revision.",
+     "example": "''.getDocumentRevision()"
+    },
+    {
+     "signature": "Object.getDocumentSubject() : String",
+     "description": "Gets the document subject.",
+     "example": "''.getDocumentSubject()"
+    },
+    {
+     "signature": "Object.getDocumentTitle() : String",
+     "description": "Gets the document title.",
+     "example": "''.getDocumentTitle()"
+    },
+    {
+     "signature": "Object.getDocumentVersion() : String",
+     "description": "Gets the document version.",
+     "example": "''.getDocumentVersion()"
+    },
+    {
+     "signature": "String.hasDocumentProperty() : boolean",
+     "description": "Tells if the custom property with the given name exists.",
+     "example": "'MyProperty'.getDocumentPropertyAsString()"
+    },
+    {
+     "signature": "String.removeDocumentProperty() : void",
+     "description": "Removes a custom property with the given name.",
+     "example": "'MyProperty'.removeDocumentCustomProperty()"
+    },
+    {
+     "signature": "String.setDocumentAppVersion() : void",
+     "description": "Sets the document appplication version.",
+     "example": "'My AppVersion'.setDocumentAppVersion()"
+    },
+    {
+     "signature": "String.setDocumentApplication() : void",
+     "description": "Sets the document application.",
+     "example": "'My Application'.setDocumentApplication()"
+    },
+    {
+     "signature": "String.setDocumentCategory() : void",
+     "description": "Sets the document category.",
+     "example": "'My Category'.setDocumentCategory()"
+    },
+    {
+     "signature": "String.setDocumentCompany() : void",
+     "description": "Sets the document company.",
+     "example": "'My Company'.setDocumentCompany()"
+    },
+    {
+     "signature": "String.setDocumentContentStatus() : void",
+     "description": "Sets the document content status.",
+     "example": "'My ContentStatus'.setDocumentContentStatus()"
+    },
+    {
+     "signature": "String.setDocumentContentType() : void",
+     "description": "Sets the document content type.",
+     "example": "'My ContentType'.setDocumentContentType()"
+    },
+    {
+     "signature": "String.setDocumentCreator() : void",
+     "description": "Sets the document creator.",
+     "example": "'My Creator'.setDocumentCreator()"
+    },
+    {
+     "signature": "String.setDocumentDescription() : void",
+     "description": "Sets the document description.",
+     "example": "'My Description'.setDocumentDescription()"
+    },
+    {
+     "signature": "String.setDocumentIdentifier() : void",
+     "description": "Sets the document identifier.",
+     "example": "'My Identifier'.setDocumentIdentifier()"
+    },
+    {
+     "signature": "String.setDocumentKeywords() : void",
+     "description": "Sets the document keywords.",
+     "example": "'My Keywords'.setDocumentKeywords()"
+    },
+    {
+     "signature": "String.setDocumentManager() : void",
+     "description": "Sets the document manager.",
+     "example": "'My Manager'.setDocumentManager()"
+    },
+    {
+     "signature": "String.setDocumentRevision() : void",
+     "description": "Sets the document revision.",
+     "example": "'My Revision'.setDocumentRevision()"
+    },
+    {
+     "signature": "String.setDocumentSubject() : void",
+     "description": "Sets the document subject.",
+     "example": "'My Subject'.setDocumentSubject()"
+    },
+    {
+     "signature": "String.setDocumentTitle() : void",
+     "description": "Sets the document title.",
+     "example": "'My Title'.setDocumentTitle()"
+    },
+    {
+     "signature": "String.setDocumentVersion() : void",
+     "description": "Sets the document version.",
+     "example": "'My Version'.setDocumentVersion()"
+    }
+   ]
+  },
+  {
+   "key": "imageservices",
+   "title": "Image",
+   "usage": "built in",
+   "intro": "Services available for Images. See [document examples](https://github.com/ObeoNetwork/M2Doc/tree/4.0.1/tests/org.obeonetwork.m2doc.tests/resources/imageServices).",
+   "services": [
+    {
+     "signature": "String.asImage() : MImage",
+     "description": "Convert a String representing an URI to an Image.",
+     "example": "'image.png'.asImage()"
+    },
+    {
+     "signature": "String.asImage(String) : MImage",
+     "description": "Convert a String representing an URI to an Image and specify the image format of the input.",
+     "example": "'image'.asImage('jpg')"
+    },
+    {
+     "signature": "MElement.fitAll(Integer, Integer, boolean) : MElement",
+     "description": "Fits all Images of the given MElement in the given rectangle width and height.",
+     "example": "myImage.fitAll(200, 300, false)"
+    },
+    {
+     "signature": "MImage.fit(Integer, Integer) : MImage",
+     "description": "Fits the Image in the given rectangle width and height. same as myImage.fit(width, height, true)",
+     "example": "myImage.fit(200, 300)"
+    },
+    {
+     "signature": "MImage.fit(Integer, Integer, boolean) : MImage",
+     "description": "Fits the Image in the given rectangle width and height.",
+     "example": "myImage.fit(200, 300, false)"
+    },
+    {
+     "signature": "MImage.getHeight() : Integer",
+     "description": "Gets the height of the image.",
+     "example": "myImage.getHeight()"
+    },
+    {
+     "signature": "MImage.getWidth() : Integer",
+     "description": "Gets the width of the image.",
+     "example": "myImage.getWidth()"
+    },
+    {
+     "signature": "MImage.resize(Double) : MImage",
+     "description": "Resizes the Image by the given factor.",
+     "example": "myImage.resize(0.5)"
+    },
+    {
+     "signature": "MImage.rotate(Integer) : MImage",
+     "description": "Rotates the Image by the given angle in degres.",
+     "example": "myImage.rotate(90)"
+    },
+    {
+     "signature": "MImage.setConserveRatio(Boolean) : MImage",
+     "description": "Sets the conserve ratio of the image.",
+     "example": "myImage.setConserveRatio(false)"
+    },
+    {
+     "signature": "MImage.setHeight(Integer) : MImage",
+     "description": "Sets the height of the image.",
+     "example": "myImage.setHeight(300)"
+    },
+    {
+     "signature": "MImage.setWidth(Integer) : MImage",
+     "description": "Sets the width of the image.",
+     "example": "myImage.setWidth(300)"
+    }
+   ]
+  },
+  {
+   "key": "linkservices",
+   "title": "Link",
+   "usage": "built in",
+   "intro": "Services available for links. See [document examples](https://github.com/ObeoNetwork/M2Doc/tree/4.0.1/tests/org.obeonetwork.m2doc.tests/resources/linkServices).",
+   "services": [
+    {
+     "signature": "String.asBookmarkRef(String) : MBookmark",
+     "description": "Converts a String to a bookmark reference",
+     "example": "'Artifact1'.asBookmarkRef('Art1')"
+    },
+    {
+     "signature": "String.asBookmarkRef(String, boolean) : MBookmark",
+     "description": "Converts a String to a bookmark reference",
+     "example": "'Artifact1'.asBookmarkRef('Art1', true)"
+    },
+    {
+     "signature": "String.asBookmark(String) : MBookmark",
+     "description": "Converts a String to a bookmark declaration",
+     "example": "'Definition of Artifact1'.asBookmark('Art1')"
+    },
+    {
+     "signature": "String.asLink(String) : MHyperLink",
+     "description": "Converts a String to an hyperlink",
+     "example": "'My website'.asLink('https://www.example.org')"
+    },
+    {
+     "signature": "String.asLink(String, String) : MHyperLink",
+     "description": "Converts a String to an hyperlink",
+     "example": "'My website'.asLink('https://www.example.org', 'My tool tip')"
+    }
+   ]
+  },
+  {
+   "key": "paginationservices",
+   "title": "Pagination",
+   "usage": "built in",
+   "intro": "Services available for pagination. See [document examples](https://github.com/ObeoNetwork/M2Doc/tree/4.0.1/tests/org.obeonetwork.m2doc.tests/resources/paginationServices).",
+   "services": [
+    {
+     "signature": "String.asPagination() : MPagination",
+     "description": "Converts a String to an hyperlink",
+     "example": "'newPage'.asPagination()"
+    },
+    {
+     "signature": "String.asParagraph() : MParagraph",
+     "description": "Convert a String into a MParagraph.",
+     "example": "'some text'.asParagraph()"
+    },
+    {
+     "signature": "String.asStyle(String) : MParagraph",
+     "description": "Converts a String with a given style if the style exists in the template, this service will insert a new paragraph. You can add styled text in comment to make sure they are present.",
+     "example": "'Section 1'.asStyle('Title1')"
+    },
+    {
+     "signature": "MTable.asStyle(String) : MTable",
+     "description": "Converts a MTable with a given style if the style exists in the template. You can add styled text in blockcomment to make sure they are present.",
+     "example": "myTable.asStyle('Title1')"
+    },
+    {
+     "signature": "Object.availableNumberingIDs() : Sequence{MParagraph}",
+     "description": "Lists available numbering IDs in the template. You can add bullet/numbered list in comment to make sure a numbering is present.",
+     "example": "''.availableNumberingIDs()"
+    },
+    {
+     "signature": "Object.availableTableStyles() : Sequence{MElement}",
+     "description": "Lists available table styles in the template. You can add styled table in comment to make sure a style is present.",
+     "example": "''.availableTableStyles()"
+    },
+    {
+     "signature": "Object.availableTextStyles() : Sequence{MParagraph}",
+     "description": "Lists available text styles in the template. You can add styled text in comment to make sure a style is present.",
+     "example": "''.availableTextStyles()"
+    },
+    {
+     "signature": "MParagraph.setAlignment(String) : MParagraph",
+     "description": "Sets the alignment of the paragraph.",
+     "example": "myParagraph.setAlignment('CENTER')"
+    },
+    {
+     "signature": "MParagraph.setNumbering(Integer, Integer) : MParagraph",
+     "description": "Sets the numbering and level of the paragraph.",
+     "example": "myParagraph.setNumbering(0, 3)"
+    },
+    {
+     "signature": "MParagraph.setStyle(String) : MParagraph",
+     "description": "Sets the style of the paragraph.",
+     "example": "myParagraph.setStyle('Title1')"
+    }
+   ]
+  },
+  {
+   "key": "booleanservices",
+   "title": "Boolean",
+   "usage": "built in",
+   "intro": "Services available for Booleans. See [document examples](https://github.com/ObeoNetwork/M2Doc/tree/4.0.1/tests/org.obeonetwork.m2doc.tests/resources/booleanServices).",
+   "services": [
+    {
+     "signature": "boolean.check() : String",
+     "description": "Returns \"X\" for boolean true.",
+     "example": "true.check()"
+    },
+    {
+     "signature": "boolean.yesNo() : String",
+     "description": "Returns \"Yes\" for boolean true, \"No\" otherwise.",
+     "example": "true.yesNo()"
+    }
+   ]
+  }
+ ]
+}

@@ -5,13 +5,16 @@ Scans `code spans` and fenced code in markdown files and reports:
   - `pkg::Class` or `pkg::Enum::LITERAL` that is not in the index
   - `.feature` navigations (and bare camelCase names in code spans) that no class declares
 
-Generated files (references/metamodel/) are skipped.
+Generated files (references/metamodel/ and the GENERATED references) are skipped. Quoted string
+literals ('...') and spans holding Java package names (org.…) are ignored. AQL and M2Doc service
+names come from data/aql-services.json and data/m2doc-services.json.
 
 Usage:
     python check_docs.py [FILE.md ...]     (default: hand-written references, verification checks, SKILL.md)
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -35,7 +38,30 @@ NOT_FEATURES = {
     "lookup", "path", "refs", "search", "subtypes", "feature", "class", "enum", "packages", "target",
     "eContainerOrSelf", "matches", "replaceAll", "substring", "trim", "concat", "count", "sum",
     "indexOf", "at", "reverse", "including", "excluding", "dropRight", "drop", "insertAt",
+    # Sirius variables and view features (contexts.md)
+    "view", "diagram", "container", "containerView", "sourceView", "targetView", "element",
+    "elementView", "sourceNode", "targetNode", "activatedFilters", "selection",
+    # file extensions and placeholders
+    "g4", "docx", "genconf", "odesign", "aql", "f", "x", "xs", "op",
 }
+
+# generated references: their names come from upstream documentation, not from this skill
+GENERATED = {"aql-services-reference.md", "m2doc-services.md", "semantic-browser-queries.md"}
+
+
+def service_names() -> set[str]:
+    names = set()
+    aql = json.loads((ROOT / "data" / "aql-services.json").read_text(encoding="utf-8"))
+    for services in aql["classes"].values():
+        names |= {s["name"] for s in services}
+    m2doc = ROOT / "data" / "m2doc-services.json"
+    if m2doc.exists():
+        for g in json.loads(m2doc.read_text(encoding="utf-8"))["groups"]:
+            for s in g["services"]:
+                m = re.search(r"\.(\w+)\(", s["signature"])
+                if m:
+                    names.add(m.group(1))
+    return names
 
 
 def known_features(mm) -> set[str]:
@@ -49,8 +75,9 @@ def check(path: Path, mm, feats: set[str]) -> list[str]:
     spans = re.findall(r"```.*?```", text, flags=re.S) + re.findall(r"`([^`\n]+)`", text)
     problems = []
     for span in spans:
-        if "org.polarsys" in span:  # XML namespace prefixes, not AQL
+        if re.search(r"\borg\.[a-z]", span):  # Java packages / XML namespace prefixes, not AQL
             continue
+        span = re.sub(r"'(?:[^'\\\n]|\\.)*'", "''", span)  # string literals
         for pkg, cls, lit in QNAME.findall(span):
             if pkg not in mm.packages:  # placeholder such as package::Class
                 continue
@@ -71,13 +98,13 @@ def check(path: Path, mm, feats: set[str]) -> list[str]:
 
 def main() -> None:
     mm = load()
-    feats = known_features(mm)
+    feats = known_features(mm) | service_names()
     files = [Path(p) for p in sys.argv[1:]] or \
         sorted((ROOT / "references").glob("*.md")) + sorted((ROOT / "verification").glob("*.md")) \
         + [ROOT / "SKILL.md"]
     bad = 0
     for f in files:
-        if not f.exists() or "metamodel" in f.parent.name:
+        if not f.exists() or "metamodel" in f.parent.name or f.name in GENERATED:
             continue
         probs = check(f, mm, feats)
         bad += len(probs)

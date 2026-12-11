@@ -1,26 +1,32 @@
 ---
 name: capella-aql
-description: Write, explain and fix AQL (Acceleo Query Language) queries for Eclipse Capella 7.0 and 7.1 models, as used in the Sirius Interpreter view, diagram filters and styles, semantic browser queries and M2Doc document templates. Use whenever the user asks for an AQL / aql: expression, wants to query, count, filter or list Capella model elements (components, functions, exchanges, capabilities, chains, ports, requirements…), or has an AQL query that fails in Capella.
+description: Write, explain and fix AQL (Acceleo Query Language) queries for Eclipse Capella 7.0 and 7.1 models, as used in the Sirius Interpreter view, diagram title blocks, diagram definitions (filters, styles, labels), the semantic browser (capella: queries) and M2Doc document templates. Use whenever the user asks for an AQL / aql: expression or an M2Doc {m:...} expression, wants to query, count, filter or list Capella model elements (components, functions, exchanges, capabilities, chains, ports, requirements…), or has an AQL query that fails in Capella.
 ---
 
 # Capella AQL
 
 AQL is the query language Capella uses everywhere a model expression is
 needed. Queries fail mostly because of **wrong metamodel names** (invented
-types or features) and **wrong context** (what `self` is). This skill
-grounds every query in the real Capella 7.0 / 7.1 metamodel (identical in both).
+types or features), **wrong context** (what `self` is) and **AQL traps**
+(`.` vs `->`, enumerations, `not` precedence). This skill grounds every query
+in the real Capella 7.0 / 7.1 metamodel (identical in both) and AQL 7.0.0, the
+version both releases ship.
 
-> Status: phase 1 (metamodel grounding). Syntax, services, contexts, recipes
-> and the query validator come in later phases (marked *planned* below).
+> Status: phase 2 (metamodel, syntax, contexts, offline runner). Tested recipes
+> come in a later phase.
 
 ## Workflow
 
-1. **Pin down the context.** Where will the query run (Interpreter view,
-   diagram filter or style, semantic browser, M2Doc template)? What is `self`
-   (a model element selected in the explorer, a diagram element, a template
-   variable)? If unknown, assume the Interpreter view with a model element
-   selected, and say so. **Selection in a diagram:** `self` is the graphical
-   element (`diagram::DNodeContainer`, …); use `self.target` for the model element.
+1. **Pin down the context** (`references/contexts.md`). Where will the query run, and what is
+   `self` there?
+   - Interpreter view, element selected in the Project Explorer: `self` = the model element (`aql:` prefix).
+   - Interpreter view, element selected **in a diagram**: `self` = the diagram element; use `self.target`.
+   - Diagram title block: `self` = the diagram descriptor; `self.target` = the diagram's element.
+   - Diagram definitions (`.odesign`): `self` = the model element, plus variables (`view`, `container`, `diagram`, …).
+   - M2Doc template: `{m:expression}`, no `aql:` prefix, only the template's declared variables.
+   - Semantic browser: Java, not AQL; `capella:<query>` expressions only.
+
+   If unknown, assume the Interpreter with a model element selected, and say so.
 2. **Resolve every type and feature with the lookup tool. Never guess.**
    Paths are relative to this skill's directory; the scripts work from any
    working directory (`python3 <skill-dir>/scripts/lookup.py …`):
@@ -35,37 +41,55 @@ grounds every query in the real Capella 7.0 / 7.1 metamodel (identical in both).
    `derived` with their formula) over walking the intermediate link objects.
    `path` only checks types: `[exact]` and `[maybe]` routes can both be wrong
    in meaning, so read the description of each step before using one.
-3. **Write the query** using `package::Class` type names
-   (see `references/capella-metamodel.md` §1).
+3. **Write the query** following `references/aql-syntax.md` (checklist in §14):
+   `package::Class` types, `->` for collection services, named lambda variables,
+   single quotes, `and`/`or`/`not (…)`, enumeration literals, `if … then … else … endif`.
 4. **Check the traps** in `references/capella-metamodel.md` §3–4, notably:
    - actors are components with `actor = true`; there is no Actor class;
    - `FunctionalExchange.source` / `.target` are usually ports (function = `source.eContainer()`),
      but activities themselves in Operational Analysis;
    - `owned…` means stored in, not connected to;
-   - never use `allInstances()` (returns 0 in the Capella Interpreter): use `eAllContents(type)` from a root;
-   - a misspelled type returns an **empty result without error**, so check names before trusting an empty result.
-5. **Answer** with the query in a code block, the context to paste it in, a
-   one-line explanation of each navigation step, and any assumption you made.
+   - never use `allInstances()` (empty in the Capella Interpreter): use `eAllContents(type)` from a root;
+   - a misspelled type or feature returns an **empty result without error** in the Interpreter.
+5. **Run the query** when Java 11+ is available and you have a `.capella` file (the user's, or
+   Capella's IFE sample): `python3 scripts/aql_runner.py run --model FILE.capella --pretty "EXPR"`.
+   It parses, validates and evaluates with AQL 7.0.0 on the real metamodel, with `self` = the
+   model root (`--self-id ID` for another element). Fix every syntax and validation error,
+   except "Couldn't find the '…' service" for a Capella Java service (`contexts.md` §5), which
+   only exists inside Capella. Check that the result is plausible. The first run downloads and
+   compiles the runner (about 18 MB, 10 s); see `tools/aql-runner/README.md`.
+6. **Answer** with the query in a code block (with the `aql:` prefix where the context needs it),
+   where to paste it, a one-line explanation of each navigation step, any assumption you made,
+   and whether you ran it (on which model, with which result).
 
 ## References
 
 | File | Read when |
 |---|---|
 | `references/capella-metamodel.md` | always, before the first query: prefixes, model structure, key features, traps |
+| `references/aql-syntax.md` | always, before writing a query: operators, `.` vs `->`, lambdas, null, collections, strings, navigation, checklist |
+| `references/contexts.md` | to know `self` and the variables: Interpreter, diagram, title blocks, VSM, semantic browser, M2Doc |
+| `references/aql-services-reference.md` | exact signature of a standard AQL service (generated from AQL 7.0.0; search it) |
+| `references/semantic-browser-queries.md` | `capella:` queries by element type (generated; search it) |
+| `references/m2doc-services.md` | M2Doc-only services: diagrams as images, Capella helpers (generated; search it) |
 | `references/metamodel/index.md` | to browse all classes by package (large: search it, don't read it whole) |
 | `references/metamodel/<package>.md` | details of one package (large: search for `` ## `pkg::Class` ``) |
-| `references/aql-syntax.md` | *planned*: operators, lambdas, `let`, `if`, null handling |
-| `references/aql-services.md` | *planned*: string, collection, EObject services |
-| `references/contexts.md` | *planned*: Interpreter vs diagram vs semantic browser vs M2Doc |
 | `references/capella-recipes.md` | *planned*: tested queries for common questions |
 
-## Scripts (Python 3.9+, standard library only)
+## Scripts
+
+Python 3.9+, standard library only. `aql_runner.py` also needs Java 11+, `git` and network
+access on its first run.
 
 | Script | Purpose |
 |---|---|
 | `scripts/lookup.py` | query the metamodel index (`data/metamodel.json`) |
+| `scripts/aql_runner.py` | parse, validate and evaluate AQL on a `.capella` file (offline, AQL 7.0.0) |
 | `scripts/check_docs.py` | verify that names quoted in the references exist |
+| `scripts/check_examples.py` | run the `aql` examples of the references through the runner (maintainers) |
 | `scripts/build_metamodel_index.py` | rebuild the index from a Capella source checkout (maintainers) |
 | `scripts/generate_metamodel_docs.py` | regenerate `references/metamodel/` (maintainers) |
 | `scripts/check_model_against_index.py` | check the index against a `.capella` file (maintainers) |
-| `scripts/validate_aql.py` | *planned*: static check of a query against the metamodel |
+| `scripts/build_services_index.py` | regenerate the AQL services reference from the Acceleo sources (maintainers) |
+| `scripts/build_semantic_queries_index.py` | regenerate the `capella:` query list from the Capella sources (maintainers) |
+| `scripts/build_m2doc_services_index.py` | regenerate the M2Doc services reference (maintainers) |

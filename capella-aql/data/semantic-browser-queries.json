@@ -1,0 +1,4119 @@
+{
+ "capellaVersion": "7.0.1",
+ "count": 457,
+ "queries": [
+  {
+   "browser": "referenced",
+   "expression": "capella:relatedElements",
+   "name": "Related Elements",
+   "plugin": "org.polarsys.capella.common.re.ui",
+   "types": [
+    "re::CatalogElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:relatedReplicableElements",
+   "name": "Related Replicable Elements",
+   "plugin": "org.polarsys.capella.common.re.ui",
+   "types": [
+    "re::CatalogElement"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:rpl",
+   "name": "RPL",
+   "plugin": "org.polarsys.capella.common.re.ui",
+   "types": [
+    "re::CatalogElement"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:rpl",
+   "name": "RPL",
+   "plugin": "org.polarsys.capella.common.re.ui",
+   "types": [
+    "model::Element"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:rec",
+   "name": "REC",
+   "plugin": "org.polarsys.capella.common.re.ui",
+   "types": [
+    "model::Element"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:recSourceElement",
+   "name": "REC Source Element",
+   "plugin": "org.polarsys.capella.common.re.ui",
+   "types": [
+    "model::Element"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:referencedElement",
+   "name": "Referenced Element",
+   "plugin": "org.polarsys.capella.common.re.ui",
+   "types": [
+    "re::CatalogElementLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:appliedPropertyValues",
+   "name": "Applied Property Values",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::CapellaElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:appliedPropertyValueGroups",
+   "name": "Applied Property Value Groups",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::CapellaElement"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:valuedElements",
+   "name": "Valued Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::AbstractPropertyValue"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:value",
+   "name": "Value",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::AbstractPropertyValue"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:value",
+   "name": "Value",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::DataValue"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:valuedElements",
+   "name": "Valued Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::PropertyValueGroup"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:generalizedComponents",
+   "name": "Generalized Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:generalizedElements",
+   "name": "Generalized Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::GeneralizableElement"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:generalizingComponents",
+   "name": "Generalizing Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:generalizingElements",
+   "name": "Generalizing Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::GeneralizableElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::InterfaceUse"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::InterfaceUse"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::InterfaceImplementation"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::InterfaceImplementation"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedElement",
+   "name": "Involved Element",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Involvement"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingElement",
+   "name": "Involving Element",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Involvement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedElement",
+   "name": "Involved Element",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::CapabilityExploitation"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::CapabilityExploitation"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapabilityExtend"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapabilityExtend"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapabilityInclude"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapabilityInclude"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapabilityGeneralization"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapabilityGeneralization"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Generalization"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Generalization"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:roles",
+   "name": "Roles",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Association"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Allocation"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Allocation"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Trace"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Trace"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:requiredInterfaces",
+   "name": "Required Interfaces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:providedInterfaces",
+   "name": "Provided Interfaces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:communicationLink",
+   "name": "Communication Link",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:componentBreakdown",
+   "name": "Component Breakdown",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parent",
+   "name": "Parent",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:referencingComponents",
+   "name": "Referencing Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:ownedComponents",
+   "name": "Owned Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:componentPorts",
+   "name": "Component Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:implementedInterfaces",
+   "name": "Implemented Interfaces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:usedInterfaces",
+   "name": "Used Interfaces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:representingParts",
+   "name": "Representing Parts",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingCapabilityRealizations",
+   "name": "Involving Capability Realizations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::CapabilityRealizationInvolvedElement"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingPhysicalComponents",
+   "name": "Realizing Physical Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalComponent"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedSystemComponents",
+   "name": "Realized System Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalComponent"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:implementors",
+   "name": "Implementors",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Interface"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:users",
+   "name": "Users",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Interface"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:requirers",
+   "name": "Requirers",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Interface"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:providers",
+   "name": "Providers",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Interface"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:exchangeItems",
+   "name": "Exchange Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Interface"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:inheritedExchangeItems",
+   "name": "Inherited Exchange Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Interface"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:refiningInterfaces",
+   "name": "Refining Interfaces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Interface"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:refinedInterfaces",
+   "name": "Refined Interfaces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Interface"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingScenarios",
+   "name": "Involving Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Interface"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:deployingPhysicalComponents",
+   "name": "Deploying Physical Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalComponent"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:deployedPhysicalComponents",
+   "name": "Deployed Physical Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalComponent"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingConfigurationItems",
+   "name": "Realizing Configuration Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalComponent"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedLogicalComponent",
+   "name": "Realized Logical Component",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalComponent"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:breakdown",
+   "name": "Breakdown",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::AbstractFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:activeInModes",
+   "name": "Active In Modes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::AbstractFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:activeInStates",
+   "name": "Active In States",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::AbstractFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingActor/component(computed)",
+   "name": "Allocating Actor/Component (computed)",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::AbstractFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingActor/entity/role(computed)",
+   "name": "Allocating Actor/Entity/Role (computed)",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingOperationalCapabilities",
+   "name": "Involving Operational Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outFlowPorts",
+   "name": "Out Flow Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:inFlowPorts",
+   "name": "In Flow Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingCapabilities",
+   "name": "Involving Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outFlowPorts",
+   "name": "Out Flow Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:inFlowPorts",
+   "name": "In Flow Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingCapabilityRealizations",
+   "name": "Involving Capability Realizations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outFlowPorts",
+   "name": "Out Flow Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:inFlowPorts",
+   "name": "In Flow Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingCapabilityRealizations",
+   "name": "Involving Capability Realizations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:owner",
+   "name": "Owner",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:relatedData",
+   "name": "Related Data",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:exchangeItems",
+   "name": "Exchange Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:categories",
+   "name": "Categories",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingPhysicalPorts",
+   "name": "Allocating Physical Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingComponentExchanges",
+   "name": "Incoming Component Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingComponentExchanges",
+   "name": "Outgoing Component Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingDelegations",
+   "name": "Incoming Delegations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingDelegations",
+   "name": "Outgoing Delegations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingComponentPorts",
+   "name": "Realizing Component Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedComponentPorts",
+   "name": "Realized Component Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedFunctionPorts",
+   "name": "Allocated Function Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:owner",
+   "name": "Owner",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:type",
+   "name": "Type",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:providedInterfaces",
+   "name": "Provided Interfaces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:requiredInterfaces",
+   "name": "Required Interfaces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentPort"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingPin",
+   "name": "Realizing Pin",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "activity::Pin"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:owner",
+   "name": "Owner",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "activity::Pin"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:type",
+   "name": "Type",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "activity::Pin"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingFunctionalExchanges",
+   "name": "Incoming Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "activity::Pin"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingFunctionalExchanges",
+   "name": "Outgoing Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "activity::Pin"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedPin",
+   "name": "Realized Pin",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "activity::Pin"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingMissions",
+   "name": "Involving Missions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemComponent"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingCapabilities",
+   "name": "Involving Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemComponent"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parent",
+   "name": "Parent",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:refinedScenarios",
+   "name": "Refined Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:refiningScenarios",
+   "name": "Refining Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:referencedScenarios",
+   "name": "Referenced Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:referencingScenario",
+   "name": "Referencing Scenario",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::InteractionUse"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedScenarios",
+   "name": "Realized Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingScenarios",
+   "name": "Realizing Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parentScenario",
+   "name": "Parent Scenario",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:refinedSequencemessage",
+   "name": "Refined SequenceMessage",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:refiningSequencemessage",
+   "name": "Refining SequenceMessage",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:exchangeItems",
+   "name": "Exchange Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:scenarios",
+   "name": "Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:type",
+   "name": "Type",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Part"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:relatedFunctions",
+   "name": "Related Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::StateFragment"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:relatedOperationalActivities",
+   "name": "Related Operational Activities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::StateFragment"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:relatedState",
+   "name": "Related State",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::StateFragment"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:activeElements(computed)",
+   "name": "Active Elements (computed)",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::State"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:representedInstance",
+   "name": "Represented Instance",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::InstanceRole"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:referencedScenario",
+   "name": "Referenced Scenario",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::InteractionUse"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parentScenario",
+   "name": "Parent Scenario",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::InstanceRole"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:type",
+   "name": "Type",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Parameter"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:breakdown",
+   "name": "Breakdown",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::Entity"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingCommunicationMeans",
+   "name": "Outgoing Communication Means",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::Entity"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingCommunicationMeans",
+   "name": "Incoming Communication Means",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::Entity"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parent",
+   "name": "Parent",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::AbstractFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:exchangeItemElements",
+   "name": "Exchange Item Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItem"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:referencedProperties",
+   "name": "Referenced Properties",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItemElement"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:interfaces",
+   "name": "Interfaces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItem"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:communicationLinks",
+   "name": "Communication Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItem"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingFunctionInputPorts",
+   "name": "Allocating Function Input Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItem"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingFunctionOutputPorts",
+   "name": "Allocating Function Output Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItem"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingExchangeItems",
+   "name": "Realizing Exchange Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItem"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedExchangeItems",
+   "name": "Realized Exchange Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItem"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:functionalExchanges",
+   "name": "Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ExchangeCategory"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "communication::CommunicationLink"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "communication::CommunicationLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:inheritedOfTypingElements",
+   "name": "Inherited of Typing Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::AbstractType"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:functionalChains",
+   "name": "Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::AbstractFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:operationalProcesses",
+   "name": "Operational Processes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:functionalChains",
+   "name": "Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:operationalProcesses",
+   "name": "Operational Processes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:exchangeItem",
+   "name": "Exchange Item",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::ExchangeItemAllocation"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parent",
+   "name": "Parent",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::ExchangeItemAllocation"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parent",
+   "name": "Parent",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::EnumerationLiteral"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:domainValue",
+   "name": "Domain Value",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::EnumerationLiteral"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parent",
+   "name": "Parent",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::LiteralBooleanValue"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:leftOperand",
+   "name": "Left Operand",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::BinaryExpression"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:rightOperand",
+   "name": "Right Operand",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::BinaryExpression"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:operand",
+   "name": "Operand",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::UnaryExpression"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:defaultValue",
+   "name": "Default Value",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::MultiplicityElement"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:max.Card",
+   "name": "Max. Card",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::MultiplicityElement"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:max.Length",
+   "name": "Max. Length",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::MultiplicityElement"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:max.",
+   "name": "Max.",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::MultiplicityElement"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:min.Card",
+   "name": "Min. Card",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::MultiplicityElement"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:min.Length",
+   "name": "Min. Length",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::MultiplicityElement"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:min.",
+   "name": "Min.",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::MultiplicityElement"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:null",
+   "name": "Null",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::MultiplicityElement"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:min.Value",
+   "name": "Min. Value",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datatype::DataType"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:max.Value",
+   "name": "Max. Value",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datatype::DataType"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:nullValue",
+   "name": "Null Value",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datatype::DataType"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:domainType",
+   "name": "Domain Type",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datatype::DataType"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:max.Length",
+   "name": "Max. Length",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datatype::DataType"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:min.Length",
+   "name": "Min. Length",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datatype::DataType"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:connectedNodeComponents",
+   "name": "Connected Node Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:ends",
+   "name": "Ends",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:activeInStates",
+   "name": "Active In States",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:activeInModes",
+   "name": "Active In Modes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:activeInStates",
+   "name": "Active In States",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:activeInModes",
+   "name": "Active In Modes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingExchanges",
+   "name": "Allocating Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItem"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:physicalLinks",
+   "name": "Physical Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedComponentPorts",
+   "name": "Allocated Component Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingDelegations",
+   "name": "Outgoing Delegations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedFunctionPorts",
+   "name": "Allocated Function Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:invokedOperation",
+   "name": "Invoked Operation",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:invokedInteraction",
+   "name": "Invoked Interaction",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:invokedFunctionalExchange",
+   "name": "Invoked Functional Exchange",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:invokedComponentExchange",
+   "name": "Invoked Component Exchange",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:invokedCommunicationMean",
+   "name": "Invoked Communication Mean",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:invokedExchangeItemAllocation",
+   "name": "Invoked Exchange Item Allocation",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::SequenceMessage"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingStatesAndModes",
+   "name": "Involving States and modes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::IState"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:involvedStatesAndModes",
+   "name": "Involved States and Modes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::IState"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parentStateAndMode",
+   "name": "Parent State and Mode",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::IState"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:ownedStateAndMode",
+   "name": "Owned State and Mode",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::IState"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:ownedEntry/exitPoints",
+   "name": "Owned Entry/Exit Points",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::Region"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parentRegion",
+   "name": "Parent Region",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::Pseudostate"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::StateTransition"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::StateTransition"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:effect",
+   "name": "Effect",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::StateTransition"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:trigger",
+   "name": "Trigger",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::StateTransition"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedStateTransition",
+   "name": "Realized State Transition",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::StateTransition"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingStateTransition",
+   "name": "Realizing State Transition",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::StateTransition"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:activeElements",
+   "name": "Active Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::State"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingTransition",
+   "name": "Incoming Transition",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::IState"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingTransition",
+   "name": "Outgoing Transition",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::IState"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:doActivity",
+   "name": "Do Activity",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::State"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedState",
+   "name": "Realized State",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::AbstractState"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedMode",
+   "name": "Realized Mode",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::AbstractState"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingState",
+   "name": "Realizing State",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::AbstractState"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingMode",
+   "name": "Realizing Mode",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::AbstractState"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedFunctionPorts",
+   "name": "Realized Function Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionPort"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingFunctionPorts",
+   "name": "Realizing Function Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionPort"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingComponentPorts",
+   "name": "Allocating Component Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedLogicalFunctions",
+   "name": "Realized Logical Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingPhysicalComponent",
+   "name": "Allocating Physical Component",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingPhysicalActor",
+   "name": "Allocating Physical Actor",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingFunctionalExchanges",
+   "name": "Incoming Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingFunctionalExchanges",
+   "name": "Outgoing Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:internalIncomingFunctionalExchanges",
+   "name": "Internal Incoming Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:internalOutgoingFunctionalExchanges",
+   "name": "Internal Outgoing Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:ownedFunctionalChains",
+   "name": "Owned Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedSystemFunctions",
+   "name": "Realized System Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingPhysicalFunctions",
+   "name": "Realizing Physical Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingLogicalComponent",
+   "name": "Allocating Logical Component",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingLogicalActor",
+   "name": "Allocating Logical Actor",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingFunctionalExchanges",
+   "name": "Incoming Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingFunctionalExchanges",
+   "name": "Outgoing Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:internalIncomingFunctionalExchanges",
+   "name": "Internal Incoming Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:internalOutgoingFunctionalExchanges",
+   "name": "Internal Outgoing Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:ownedFunctionalChains",
+   "name": "Owned Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedOperationalActivities",
+   "name": "Realized Operational Activities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingLogicalFunctions",
+   "name": "Realizing Logical Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingSystem",
+   "name": "Allocating System",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingActor",
+   "name": "Allocating Actor",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingFunctionalExchanges",
+   "name": "Incoming Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingFunctionalExchanges",
+   "name": "Outgoing Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:internalIncomingFunctionalExchanges",
+   "name": "Internal Incoming Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:internalOutgoingFunctionalExchanges",
+   "name": "Internal Outgoing Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:ownedFunctionalChains",
+   "name": "Owned Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingSystemFunctions",
+   "name": "Realizing System Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingEntity",
+   "name": "Allocating Entity",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingOperationalActor",
+   "name": "Allocating Operational Actor",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingRole",
+   "name": "Allocating Role",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingInteractions",
+   "name": "Incoming Interactions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingInteractions",
+   "name": "Outgoing Interactions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:internalIncomingInteractions",
+   "name": "Internal Incoming Interactions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:internalOutgoingInteractions",
+   "name": "Internal Outgoing Interactions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:ownedOperationalProcesses",
+   "name": "Owned Operational Processes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalActivity"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedOperationalActivities",
+   "name": "Allocated Operational Activities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::Entity"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingOperationalCapabilities",
+   "name": "Involving Operational Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::Entity"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedRoles",
+   "name": "Allocated Roles",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::Entity"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingSystemComponents",
+   "name": "Realizing System Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::Entity"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedOperationalActivities",
+   "name": "Allocated Operational Activities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::Role"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingEntities",
+   "name": "Allocating Entities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::Role"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedSystemFunctions",
+   "name": "Allocated System Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemComponent"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedOperationalEntities",
+   "name": "Realized Operational Entities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemComponent"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedLogicalFunctions",
+   "name": "Allocated Logical Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::LogicalComponent"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedPhysicalFunctions",
+   "name": "Allocated Physical Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalComponent"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingComponentExchanges",
+   "name": "Outgoing Component Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingComponentExchanges",
+   "name": "Incoming Component Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingDelegations",
+   "name": "Outgoing Delegations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingDelegations",
+   "name": "Incoming Delegations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:internalOutgoingComponentExchanges(computed)",
+   "name": "Internal Outgoing Component Exchanges (computed)",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:internalIncomingComponentExchanges(computed)",
+   "name": "Internal Incoming Component Exchanges (computed)",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:physicalLinks",
+   "name": "Physical Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalComponent"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:internalPhysicalLinks(computed)",
+   "name": "Internal Physical Links (computed)",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalComponent"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:exchangeItems",
+   "name": "Exchange Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionPort"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedFunctionalExchanges",
+   "name": "Allocated Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:connectedComponents",
+   "name": "Connected Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:connectedEntities",
+   "name": "Connected Entities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::CommunicationMean"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:connectedFunctions",
+   "name": "Connected Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:connectedOperationalActivities",
+   "name": "Connected Operational Activities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:connectedParts",
+   "name": "Connected Parts",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:exchangeItems",
+   "name": "Exchange Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ExchangeSpecification"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ExchangeSpecification"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingComponentExchanges",
+   "name": "Realizing Component Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedComponentExchanges",
+   "name": "Realized Component Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ExchangeSpecification"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedCommunicationMean",
+   "name": "Realized Communication Mean",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:owner",
+   "name": "Owner",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:relatedData",
+   "name": "Related Data",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingPhysicalLink",
+   "name": "Allocating Physical Link",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingPhysicalPath",
+   "name": "Allocating Physical Path",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:categories",
+   "name": "Categories",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:inheritedCategories",
+   "name": "Inherited Categories",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:componentExchanges",
+   "name": "Component Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchangeCategory"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:physicalLinks",
+   "name": "Physical Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalLinkCategory"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedInteractions",
+   "name": "Allocated Interactions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::CommunicationMean"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::CommunicationMean"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::CommunicationMean"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:owner",
+   "name": "Owner",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:functionsInvolvements",
+   "name": "Functions Involvements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:functionsInvolvements",
+   "name": "Functions Involvements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChainReference"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvementLinks",
+   "name": "Involvement Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvementLinks",
+   "name": "Involvement Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChainReference"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedComponents",
+   "name": "Involved Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingFunctionalChains",
+   "name": "Realizing Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedOperationalProcesses",
+   "name": "Realized Operational Processes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedFunctionalChains",
+   "name": "Realized Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingCapabilities",
+   "name": "Involving Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingCapabilityRealizations",
+   "name": "Involving Capability Realizations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:parentFunctionalChains",
+   "name": "Parent Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedFunctionalChains",
+   "name": "Involved Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:source",
+   "name": "Source",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChainInvolvementLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:target",
+   "name": "Target",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChainInvolvementLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:exchangeContext",
+   "name": "Exchange Context",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChainInvolvementLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:sourceReferenceHierachy",
+   "name": "Source Reference Hierachy",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ReferenceHierarchyContext"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:targetReferenceHierachy",
+   "name": "Target Reference Hierachy",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ReferenceHierarchyContext"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:parentFunctionalChains",
+   "name": "Parent Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChainReference"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedFunctionalChains",
+   "name": "Involved Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChainReference"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:sourceInvolvementFunction",
+   "name": "Source Involvement Function",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::SequenceLink"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:sourceControlNode",
+   "name": "Source Control Node",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::SequenceLink"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:owner",
+   "name": "Owner",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::SequenceLink"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:condition",
+   "name": "Condition",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::SequenceLink"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:links",
+   "name": "Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::SequenceLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:targetInvolvementFunction",
+   "name": "Target Involvement Function",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::SequenceLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:targetControlNode",
+   "name": "Target Control Node",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::SequenceLink"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:sourceSequenceLinks",
+   "name": "Source Sequence Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::SequenceLinkEnd"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:targetSequenceLinks",
+   "name": "Target Sequence Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::SequenceLinkEnd"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingInvolvementLinks",
+   "name": "Incoming Involvement Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChainInvolvementFunction"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:owner",
+   "name": "Owner",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChainInvolvementFunction"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingInvolvementLinks",
+   "name": "Outgoing Involvement Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChainInvolvementFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:parentOperationalProcesses",
+   "name": "Parent Operational Processes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalProcess"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:operationalActivitiesInvolvements",
+   "name": "Operational Activities Involvements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalProcess"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedOperationalProcesses",
+   "name": "Involved Operational Processes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalProcess"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:involvingOperationalCapabilities",
+   "name": "Involving Operational Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalProcess"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingCommunicationMean",
+   "name": "Allocating Communication Mean",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:allocatingComponentExchange",
+   "name": "Allocating Component Exchange",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingFunctionalExchanges",
+   "name": "Realizing Functional Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedInteractions",
+   "name": "Realized Interactions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedFunctionalExchange",
+   "name": "Realized Functional Exchange",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:physicalPaths",
+   "name": "Physical Paths",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPath"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedPhysicalPaths",
+   "name": "Involved Physical Paths",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPath"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedPhysicalLinks",
+   "name": "Involved Physical Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPath"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedComponentExchanges",
+   "name": "Allocated Component Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPath"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedNodeComponents",
+   "name": "Involved Node Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPath"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:allocatedComponentExchanges",
+   "name": "Allocated Component Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalLink"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:physicalPaths",
+   "name": "Physical Paths",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:categories",
+   "name": "Categories",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:inheritedCategories",
+   "name": "Inherited Categories",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalLink"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:extendedCapabilities",
+   "name": "Extended Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:extendingCapabilities",
+   "name": "Extending Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:includedCapabilities",
+   "name": "Included Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:includingCapabilities",
+   "name": "Including Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:generalizedElements",
+   "name": "Generalized Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:generalizingElements",
+   "name": "Generalizing Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:refinedCapabilities",
+   "name": "Refined Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:refiningScenarios",
+   "name": "Refining Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedComponents",
+   "name": "Involved Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedEntities",
+   "name": "Involved Entities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedOperationalProcesses",
+   "name": "Involved Operational Processes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalCapability"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:ownedOperationalProcesses",
+   "name": "Owned Operational Processes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:operationalActivitiesInvolvements",
+   "name": "Operational Activities Involvements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:externalReferencedOperationalProcesses",
+   "name": "External Referenced Operational Processes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:exploitingMissions",
+   "name": "Exploiting Missions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::Capability"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:ownedFunctionalChains",
+   "name": "Owned Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::Capability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedFunctionalChains",
+   "name": "Involved Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::Capability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedSystemFunctions",
+   "name": "Involved System Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::Capability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:externalReferencedFunctionalChains",
+   "name": "External Referenced Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:externalReferencedScenarios",
+   "name": "External Referenced Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::AbstractCapability"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:ownedFunctionalChains",
+   "name": "Owned Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::CapabilityRealization"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedFunctionalChains",
+   "name": "Involved Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::CapabilityRealization"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedLogicalFunctions",
+   "name": "Involved Logical Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::CapabilityRealization"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedPhysicalFunctions",
+   "name": "Involved Physical Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::CapabilityRealization"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:exploitedCapabilities",
+   "name": "Exploited Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::Mission"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedSystemComponents",
+   "name": "Involved System Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::Mission"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:exchangeItemElements",
+   "name": "Exchange Item Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Type"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:typingElements",
+   "name": "Typing Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Type"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:type",
+   "name": "Type",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Property"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:association",
+   "name": "Association",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Property"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parent",
+   "name": "Parent",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Property"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedPhysicalComponents",
+   "name": "Realized Physical Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "epbs::ConfigurationItem"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedPhysicalLinks",
+   "name": "Realized Physical Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "epbs::ConfigurationItem"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedPhysicalPorts",
+   "name": "Realized Physical Ports",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "epbs::ConfigurationItem"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingConfigurationItems",
+   "name": "Realizing Configuration Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPort"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingConfigurationItems",
+   "name": "Realizing Configuration Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalLink"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingConfigurationItems",
+   "name": "Realizing Configuration Items",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "pa::PhysicalComponent"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:constrainingElements",
+   "name": "Constraining Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::ModelElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:guard",
+   "name": "Guard",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::ModelElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:exchangeContext",
+   "name": "Exchange Context",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::ModelElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:pre-condition",
+   "name": "Pre-condition",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::ModelElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:post-condition",
+   "name": "Post-condition",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::ModelElement"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:expression",
+   "name": "Expression",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::ModelElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:constrainedElements",
+   "name": "Constrained Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::Constraint"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:type",
+   "name": "Type",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItemElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedPhysicalLink",
+   "name": "Involved Physical Link",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPathInvolvement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedPhysicalPath",
+   "name": "Involved Physical Path",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPathInvolvement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedPhysicalComponent",
+   "name": "Involved Physical Component",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::PhysicalPathInvolvement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:deployedPart",
+   "name": "Deployed Part",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "deployment::PartDeploymentLink"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:scenarios",
+   "name": "Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::Component"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:scenarios",
+   "name": "Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::AbstractFunction"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:scenarios",
+   "name": "Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::Role"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:scenarios",
+   "name": "Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::ExchangeItemInstance"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:scenarios",
+   "name": "Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalExchange"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:scenarios",
+   "name": "Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::ComponentExchange"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:scenarios",
+   "name": "Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "cs::ExchangeItemAllocation"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:scenarios",
+   "name": "Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Operation"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parent",
+   "name": "Parent",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Operation"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parameters",
+   "name": "Parameters",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Operation"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:parent",
+   "name": "Parent",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Parameter"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:discriminant",
+   "name": "Discriminant",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Union"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:defaultProperty",
+   "name": "Default Property",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Union"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:properties",
+   "name": "Properties",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Class"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:operations",
+   "name": "Operations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Class"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:properties",
+   "name": "Properties",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Collection"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:operations",
+   "name": "Operations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Collection"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:indexes",
+   "name": "Indexes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Collection"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedDatatypes",
+   "name": "Realized Datatypes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datatype::DataType"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingDatatypes",
+   "name": "Realizing Datatypes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datatype::DataType"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:defaultValue",
+   "name": "Default Value",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datatype::DataType"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:unit",
+   "name": "Unit",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datatype::PhysicalQuantity"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:unit",
+   "name": "Unit",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::NumericValue"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:type",
+   "name": "Type",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::DataValue"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:physicalQuantities",
+   "name": "Physical Quantities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Unit"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:numericValues",
+   "name": "Numeric Values",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Unit"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:scenarios",
+   "name": "Scenarios",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacommon::State"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:incomingGenericTraces",
+   "name": "Incoming Generic Traces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::TraceableElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:outgoingGenericTraces",
+   "name": "Outgoing Generic Traces",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::TraceableElement"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:referencedValue",
+   "name": "Referenced Value",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::DataValue"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:referencedProperty",
+   "name": "Referenced Property",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::DataValue"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:referencingValue",
+   "name": "Referencing Value",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "datavalue::DataValue"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:dependencies",
+   "name": "Dependencies",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::AbstractDependenciesPkg"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:inverseDependencies",
+   "name": "Inverse Dependencies",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "capellacore::AbstractDependenciesPkg"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedClasses",
+   "name": "Realized Classes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Class"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingClasses",
+   "name": "Realizing Classes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Class"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingLogicalComponents",
+   "name": "Realizing Logical Components",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::SystemComponent"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingCapabilities",
+   "name": "Realizing Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "oa::OperationalCapability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedOperationalCapabilities",
+   "name": "Realized Operational Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::Capability"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingCapabilityRealizations",
+   "name": "Realizing Capability Realizations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "ctx::Capability"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedCapabilities",
+   "name": "Realized Capabilities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::CapabilityRealization"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:realizedCapabilityRealizations",
+   "name": "Realized Capability Realizations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::CapabilityRealization"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:realizingCapabilityRealizations",
+   "name": "Realizing Capability Realizations",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "la::CapabilityRealization"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:type",
+   "name": "Type",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "information::Collection"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:allRelatedDiagrams",
+   "name": "All Related Diagrams",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::ModelElement"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:allRelatedTables",
+   "name": "All Related Tables",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "modellingcore::ModelElement"
+   ]
+  },
+  {
+   "browser": "referencing",
+   "expression": "capella:elementOfInterestForDiagram",
+   "name": "Element of Interest for Diagram",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "model::Element"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:elementsOfInterest",
+   "name": "Elements of Interest",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "viewpoint::DRepresentationDescriptor"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:contextualElements",
+   "name": "Contextual Elements",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "viewpoint::DRepresentationDescriptor"
+   ]
+  },
+  {
+   "browser": "current",
+   "expression": "capella:targetElement",
+   "name": "Target Element",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "viewpoint::DRepresentationDescriptor"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:associatedElement",
+   "name": "Associated Element",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "description::DAnnotation"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:associatedDiagram",
+   "name": "Associated Diagram",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "description::DAnnotation"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedFunctions",
+   "name": "Involved Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedOperationalActivities",
+   "name": "Involved Operational Activities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedExchanges",
+   "name": "Involved Exchanges",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:involvedInteractions",
+   "name": "Involved Interactions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:startingFunctions",
+   "name": "Starting Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:startingOperationalActivities",
+   "name": "Starting Operational Activities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:endingFunctions",
+   "name": "Ending Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:endingOperationalActivities",
+   "name": "Ending Operational Activities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:internalLinks",
+   "name": "Internal Links",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:externalReferencedFunctionalChains",
+   "name": "External Referenced Functional Chains",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:externalReferencedOperationalProcesses",
+   "name": "External Referenced Operational Processes",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "fa::FunctionalChain"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:representedInstances",
+   "name": "Represented Instances",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:invokedMessages",
+   "name": "Invoked Messages",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:relatedStates",
+   "name": "Related States",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:relatedFunctions",
+   "name": "Related Functions",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  },
+  {
+   "browser": "referenced",
+   "expression": "capella:relatedOperationalActivities",
+   "name": "Related Operational Activities",
+   "plugin": "org.polarsys.capella.core.semantic.queries",
+   "types": [
+    "interaction::Scenario"
+   ]
+  }
+ ]
+}
