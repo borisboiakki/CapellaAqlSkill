@@ -122,7 +122,7 @@
     "returns": "Object",
     "description": "Casts the current object to the given type.",
     "result": "The current object cast to a \"type\"",
-    "comment": "Contrary to Acceleo 3, the type is ignored, the given object will be returned directly.",
+    "comment": "Corrected: upstream says the type is ignored; in AQL 7.0.0 an incompatible type gives an evaluation error and a validation ERROR \"Nothing will be left after calling oclAsType\".",
     "examples": [
      {
       "expression": "anEPackage.oclAsType(ecore::EPackage)",
@@ -130,7 +130,8 @@
      },
      {
       "expression": "anEPackage.oclAsType(ecore::EClass)",
-      "result": "anEPackage"
+      "result": "an evaluation error (null)",
+      "correction": "corrected: upstream documentation says the type is ignored, but AQL 7.0.0 fails with \"cannot be cast\" for an incompatible type"
      }
     ]
    },
@@ -628,7 +629,8 @@
     "examples": [
      {
       "expression": "Sequence{eCls}->closure(e | e.eContainer())",
-      "result": "Sequence{subEPkg, ePkg, rootEPkg}"
+      "result": "OrderedSet{eCls, subEPkg, ePkg, rootEPkg}",
+      "correction": "corrected: the result also contains the starting elements"
      }
     ]
    },
@@ -1404,15 +1406,17 @@
     "name": "sum",
     "receiver": "Collection(T)",
     "params": [],
-    "returns": "Real",
+    "returns": "Number",
     "description": "Sums elements of the given collection if possible.",
     "result": "The sum of elements of the given collection if possible",
     "examples": [
      {
       "expression": "Sequence{1, 2, 3, 4}->sum()",
-      "result": "10"
+      "result": "10 (a Long)",
+      "correction": "corrected: the sum of integers is a Long, not a Real"
      }
-    ]
+    ],
+    "comment": "Returns a Long when all elements are integers, a Real (Double) otherwise. A Long never equals an Integer literal and does not mix with + or <: compare with a Long (x > 2.toLong()) or convert with toString().toInteger() (see aql-syntax.md §4)."
    },
    {
     "name": "indexOf",
@@ -2825,8 +2829,9 @@
     "result": "Returns the resulting String of a substitution of all the substrings matching the given regex by the given replacement",
     "examples": [
      {
-      "expression": "'TestTest'.replace('.st', 'erminated')",
-      "result": "'TerminatedTerminated'"
+      "expression": "'TestTest'.replaceAll('.st', 'erminated')",
+      "result": "'TerminatedTerminated'",
+      "correction": "corrected: upstream example calls replace, which changes the first match only"
      }
     ]
    },

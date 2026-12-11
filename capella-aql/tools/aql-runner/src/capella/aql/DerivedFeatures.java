@@ -40,9 +40,10 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
  * <li>{@code alias}: a navigation path such as {@code functionalAllocations.function};</li>
  * <li>{@code opposite}: the inverse of the named reference;</li>
  * <li>{@code patternbody} / {@code freeform}: VIATRA pattern bodies made of path constraints
- * {@code Type.feature(a, b)}, type constraints {@code Type(x)} and {@code ==} / {@code !=};</li>
+ * {@code Type.feature(a, b)}, type constraints {@code Type(x)}, {@code ==} / {@code !=}
+ * and pattern calls {@code find} / {@code neg find};</li>
  * </ul>
- * Anything else (e.g. {@code find}, {@code neg find}, {@code check}) is reported as unsupported:
+ * Anything else (e.g. {@code check}, aggregators) is reported as unsupported:
  * the feature then evaluates to empty and its name is recorded in {@link #unsupportedUsed}.
  */
 public final class DerivedFeatures {

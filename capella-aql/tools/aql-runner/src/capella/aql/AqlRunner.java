@@ -28,6 +28,7 @@ import org.eclipse.acceleo.query.runtime.Query;
 import org.eclipse.acceleo.query.runtime.impl.QueryBuilderEngine;
 import org.eclipse.acceleo.query.runtime.impl.QueryEvaluationEngine;
 import org.eclipse.acceleo.query.parser.AstValidator;
+import org.eclipse.emf.ecore.util.ECrossReferenceAdapter;
 import org.eclipse.acceleo.query.validation.type.EClassifierType;
 import org.eclipse.acceleo.query.validation.type.IType;
 import org.eclipse.emf.common.util.Diagnostic;
@@ -59,6 +60,11 @@ public final class AqlRunner {
 	}
 
 	public static void main(String[] args) throws IOException {
+		// UTF-8 output whatever the platform charset (the Python wrapper decodes UTF-8)
+		System.setOut(new java.io.PrintStream(new java.io.FileOutputStream(java.io.FileDescriptor.out), true,
+				"UTF-8"));
+		System.setErr(new java.io.PrintStream(new java.io.FileOutputStream(java.io.FileDescriptor.err), true,
+				"UTF-8"));
 		Path ecores = null;
 		Path model = null;
 		String selfId = null;
@@ -148,7 +154,13 @@ public final class AqlRunner {
 			}
 		}
 
-		IQueryEnvironment env = Query.newEnvironmentWithDefaultServices(index::settings, Collections::emptySet);
+		// eInverse(): EMF's ECrossReferenceAdapter, which Capella's cross-referencer extends
+		// (CapellaECrossReferenceAdapter -> SiriusCrossReferenceAdapter): it also returns the container
+		// and references through features that have an opposite, derived ones included.
+		ECrossReferenceAdapter crossReferencer = new ECrossReferenceAdapter();
+		modelResource.eAdapters().add(crossReferencer);
+		IQueryEnvironment env = Query.newEnvironmentWithDefaultServices(crossReferencer::getInverseReferences,
+				Collections::emptySet);
 		for (EPackage p : packages) {
 			env.registerEPackage(p);
 		}
@@ -350,6 +362,9 @@ public final class AqlRunner {
 		private static void write(Object v, StringBuilder b) {
 			if (v == null) {
 				b.append("null");
+			} else if ((v instanceof Double && !Double.isFinite((Double) v))
+					|| (v instanceof Float && !Float.isFinite((Float) v))) {
+				write(v.toString(), b); // NaN / Infinity are not valid JSON numbers
 			} else if (v instanceof Number || v instanceof Boolean) {
 				b.append(v);
 			} else if (v instanceof Map) {

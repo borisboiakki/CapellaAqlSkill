@@ -35,15 +35,16 @@ SERVICE_FILES = [
     ("booleanservices", "Boolean", "built in"),
 ]
 
+# Java qualified names -> AQL type literals. The AQL prefix of an EPackage is its nsPrefix, which for
+# Capella and Sirius is the last segment of the Java package (information.datavalue -> datavalue::,
+# viewpoint.description -> description::). Specific rules first, then the generic last-segment rule.
 TYPE_PREFIXES = [
-    (r"org\.polarsys\.capella\.(?:core|common)\.data\.(\w+)\.", r"\1::"),
-    (r"org\.polarsys\.capella\.common\.(\w+)\.", r"\1::"),
-    (r"org\.eclipse\.sirius\.table\.metamodel\.table\.", "table::"),
-    (r"org\.eclipse\.sirius\.diagram\.", "diagram::"),
-    (r"org\.eclipse\.sirius\.viewpoint\.", "viewpoint::"),
-    (r"org\.obeonetwork\.m2doc\.element\.", ""),
-    (r"org\.eclipse\.emf\.ecore\.", ""),
-    (r"java\.lang\.", ""),
+    (r"\bjava\.lang\.", ""),
+    (r"\borg\.eclipse\.emf\.ecore\.", ""),
+    (r"\borg\.obeonetwork\.m2doc\.element\.", ""),
+    (r"\borg\.polarsys\.kitalpha\.emde\.model\.", "emde::"),
+    (r"\borg\.eclipse\.sirius\.table\.metamodel\.table\.", "table::"),
+    (r"\b(?:[a-z]\w*\.)*([a-z]\w*)\.(?=[A-Z])", r"\1::"),
 ]
 
 
@@ -112,7 +113,8 @@ def main():
         "services (`aql-services-reference.md`). They do not exist in the Sirius Interpreter, diagram",
         "expressions or title blocks. Signatures read `ReceiverType.service(ParameterTypes) : ReturnType`;",
         "call them as `receiver.service(args)`. Package prefixes are shortened (`fa::ComponentExchange`,",
-        "`viewpoint::DRepresentation`, `MImage` = an image inserted in the document).",
+        "`viewpoint::DRepresentation`, `MImage` = an image inserted in the document). `some::...` in an",
+        "example is a placeholder of the upstream documentation, not a real type.",
         "",
     ]
     for g in groups:

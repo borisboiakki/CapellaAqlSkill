@@ -6,8 +6,11 @@ Scans `code spans` and fenced code in markdown files and reports:
   - `.feature` navigations (and bare camelCase names in code spans) that no class declares
 
 Generated files (references/metamodel/ and the GENERATED references) are skipped. Quoted string
-literals ('...') and spans holding Java package names (org.…) are ignored. AQL and M2Doc service
-names come from data/aql-services.json and data/m2doc-services.json.
+literals ('...') and spans holding Java package names (org.…) or URIs (http://…) are ignored. AQL
+and M2Doc service names come from data/aql-services.json and data/m2doc-services.json.
+
+A file can declare intentional unknown names (e.g. a misspelling used as a test) with an HTML
+comment: <!-- check_docs: ignore .nam oWorld --> (the names as the report prints them).
 
 Usage:
     python check_docs.py [FILE.md ...]     (default: hand-written references, verification checks, SKILL.md)
@@ -74,8 +77,10 @@ def check(path: Path, mm, feats: set[str]) -> list[str]:
     text = path.read_text(encoding="utf-8")
     spans = re.findall(r"```.*?```", text, flags=re.S) + re.findall(r"`([^`\n]+)`", text)
     problems = []
+    ignored = {n for m in re.finditer(r"<!--\s*check_docs:\s*ignore\s+(.*?)-->", text)
+               for n in m.group(1).split()}
     for span in spans:
-        if re.search(r"\borg\.[a-z]", span):  # Java packages / XML namespace prefixes, not AQL
+        if re.search(r"\borg\.[a-z]|https?://", span):  # Java packages, namespaces, URIs: not AQL
             continue
         span = re.sub(r"'(?:[^'\\\n]|\\.)*'", "''", span)  # string literals
         for pkg, cls, lit in QNAME.findall(span):
@@ -93,7 +98,7 @@ def check(path: Path, mm, feats: set[str]) -> list[str]:
         s = span.strip()
         if BARE.match(s) and s not in feats and s not in NOT_FEATURES:
             problems.append(f"unknown feature {s}")
-    return sorted(set(problems))
+    return sorted(p for p in set(problems) if p.split()[-1] not in ignored)
 
 
 def main() -> None:

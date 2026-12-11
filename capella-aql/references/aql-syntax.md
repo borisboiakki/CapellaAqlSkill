@@ -104,6 +104,10 @@ Traps (all checked):
 - `-3.abs()` is `-(3.abs())` → `-3`: write `(-3).abs()`.
 - **Integers and reals don't mix**: `5 / 2.0`, `5.0 / 2` and `'3.5'.toReal() * 2` all fail
   ("Couldn't find the 'divOp(…)' service"). Use reals on both sides: `5.0 / 2.0` → `2.5`.
+  Comparisons fail too, some silently: `1 = 1.0` → `false`, `1 < 2.5` → no result (evaluation error).
+- **`->sum()` returns a Long**, which mixes with nothing either: `Sequence{1,2}->sum() = 3` →
+  `false` without error, `->sum() + 1` and `->sum() > 2` fail. Compare with a Long
+  (`->sum() > 2.toLong()`) or convert (`->sum().toString().toInteger()`). `->size()` is an Integer.
 - `'a' + 1 + 2` → `'a12'` but `1 + 2 + 'a'` → `'3a'` (evaluated left to right; as soon as one
   side is a String, `+` concatenates).
 - `&&`, `||` and double quotes are syntax errors. The Interpreter may still print a result after
@@ -139,7 +143,7 @@ They are called with `->` on a collection.
 | `xs->exists(x \| cond)` / `xs->forAll(x \| cond)` / `xs->one(x \| cond)` | Boolean |
 | `xs->isUnique(x \| expr)` | true if `expr` gives distinct values |
 | `xs->sortedBy(x \| expr)` | sorted by `expr`, ascending |
-| `xs->closure(x \| expr)` | transitive closure of `expr` (e.g. all sub-functions) |
+| `xs->closure(x \| expr)` | the elements of `xs` **themselves** plus everything reached by applying `expr` repeatedly (e.g. a function and all its sub-functions) |
 
 **Nested lambdas need different variable names.** An inner lambda reusing the outer name shadows
 it without any error: `Sequence{1,2,3}->select(i | Sequence{2,3}->exists(i | i = 2))` returns all
@@ -152,7 +156,8 @@ self.eAllContents(la::LogicalComponent)->sortedBy(c | c.name)->first().name
 self.eAllContents(la::LogicalFunction)->select(f | f.name = 'Root Logical Function')->first()->closure(f | f.ownedFunctions)->size()
 ```
 
-IFE: `4`; `Media Server`; `Aircraft`; `64`.
+IFE: `4`; `Media Server`; `Aircraft`; `64` (the root function and its 63 sub-functions: add
+`->excluding(…)` or `->size() - 1` to leave the start element out).
 
 ## 6. `let` and `if`
 
@@ -210,7 +215,8 @@ self.eAllContents(pa::PhysicalComponent)->select(c | c.nature = 'NODE')->size()
 ## 8. null and empty values
 
 - There is **no `oclIsUndefined()`**: write `x <> null` / `x = null`.
-- Reading a feature of `null` returns `null` (with a validation warning), no exception.
+- Reading a feature of `null` returns `null`, no exception (the validator reports it when it can see
+  the `null`).
 - `->` on `null` treats it as an empty collection: `null->size()` → `0`, `null->isEmpty()` → `true`.
 - `->first()` / `->any()` on an empty collection return `null`.
 - Single-valued references can be `null`; many-valued ones are empty collections, never `null`.
@@ -240,7 +246,7 @@ start at **1**.
 | `prepend(x)` / `insertAt(i, x)` | | |
 | `reverse()` | `Sequence{1,2,3}->reverse()` | `Sequence{3, 2, 1}` |
 | `subSequence(from, to)` / `subOrderedSet(from, to)` | `Sequence{1,2,3}->subSequence(2, 3)` | `Sequence{2, 3}` (bounds included) |
-| `sum()` | `Sequence{1,2,3}->sum()` | `6` |
+| `sum()` | `Sequence{1,2,3}->sum()` | `6`, a **Long** (see §4) |
 | `sep(separator)` / `sep(prefix, separator, suffix)` | `Sequence{'b','a'}->sep(', ')` | `Sequence{'b', ', ', 'a'}` |
 
 - There is **no `->max()` or `->min()`** on collections (only `3.max(5)` on two numbers). Use
@@ -269,8 +275,8 @@ Indexes start at **1**. There is no `at()` on strings: use `substring(i, i)`.
 | `equalsIgnoreCase(s)` | `'Ab'.equalsIgnoreCase('aB')` | `true` |
 | `toUpper()` / `toLower()` / `toUpperFirst()` / `toLowerFirst()` | `'abc'.toUpper()` | `'ABC'` |
 | `trim()` | `'  x '.trim()` | `'x'` |
-| `replace(regex, s)` / `replaceAll(regex, s)` | `'a1b2'.replaceAll('[0-9]', '#')` | `'a#b#'` |
-| `substitute(s1, s2)` / `substituteAll(s1, s2)` | | literal text, no regex |
+| `replace(regex, s)` / `replaceAll(regex, s)` | `'a1b2'.replace('[0-9]', '#')` / `'a1b2'.replaceAll('[0-9]', '#')` | `'a#b2'` (first match only) / `'a#b#'` |
+| `substitute(s1, s2)` / `substituteAll(s1, s2)` | `'a.b.c'.substitute('.', '#')` | `'a#b.c'`: literal text, no regex; `substitute` replaces the first occurrence only |
 | `tokenize(separators)` | `'Hello World'.tokenize(' ')` | `Sequence{'Hello', 'World'}` |
 | `concat(s)` / `+` / `prefix(s)` | `'abc'.prefix('x')` | `'xabc'` |
 | `toInteger()` / `toReal()` | `'12'.toInteger() + 1` | `13` |
@@ -290,7 +296,7 @@ the result is `'oWorld'` (1-based start index).
 | `x.eContents()` / `x.eContents(T)` | direct children |
 | `x.eAllContents()` / `x.eAllContents(T)` | all children at any depth (optionally of type `T` or a type union) |
 | `x.siblings()` / `x.siblings(T)` | the other children of the same container |
-| `x.eInverse()` / `x.eInverse(T)` / `x.eInverse('feature')` | objects that reference `x` (all, of type `T`, through the named feature) |
+| `x.eInverse()` / `x.eInverse(T)` / `x.eInverse('feature')` | objects that point to `x` (all, of type `T`, through the named feature), **including its container** |
 | `x.eCrossReferences()` | objects that `x` references |
 | `x.eClass()` | the metaclass, e.g. `x.eClass().name` |
 | `x.eGet('feature')` | reflective feature read |
@@ -300,13 +306,15 @@ the result is `'oWorld'` (1-based start index).
   from a root and use `eAllContents(T)`. From any element:
   `self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(T)`
   (from a diagram element, start from `self.target`).
-- `eInverse('feature')` only follows stored references. Most Capella features listed as `derived`
-  by `lookup.py` are computed, so they don't work there. Use the stored feature
-  (`eInverse('abstractType')`, not `eInverse('type')`), or better the derived opposite feature
-  when there is one, or `eInverse(T)`.
-- In Capella, `eInverse` uses the Sirius session cross-referencer, which may also return diagram
-  elements pointing at `x` (verification check P2-9): filter by a model type
-  (`eInverse(cs::Part)`) rather than counting `eInverse()`.
+- `eInverse` uses the session's EMF cross-referencer. It returns the container of `x` (through its
+  containment feature, e.g. `eInverse('ownedLogicalComponents')`), objects pointing to `x` through
+  stored references, and objects pointing to `x` through features that have an opposite, derived
+  ones included. It does **not** follow derived features without an opposite: `eInverse('type')`
+  is empty, use the stored feature `eInverse('abstractType')`. Better: use the derived opposite
+  feature when `lookup.py` shows one (e.g. `representingParts` instead of `eInverse(cs::Part)`).
+- So `x.eInverse(la::LogicalComponent)` includes the parent component of `x`. Filter by a precise
+  type, and don't count `eInverse()`: in Capella it may also return diagram elements pointing at `x`
+  (to be confirmed by verification check P2-9).
 
 ```aql
 self.eAllContents(la::LogicalComponent)->first().eContainer(la::LogicalArchitecture).name
@@ -343,5 +351,5 @@ component); `ownedLogicalComponents`.
 5. Single quotes; `and`/`or`/`not`; `not (a = b)`; `if … then … else … endif`.
 6. Enumerations compared with `package::Enum::LITERAL`.
 7. No `allInstances()`, no `oclIsUndefined()`, no `->max()`.
-8. Integers and reals are not mixed in arithmetic.
+8. Integers, reals and `->sum()` (a Long) are not mixed in arithmetic or comparisons.
 9. The context's `self` and variables are right (`contexts.md`).

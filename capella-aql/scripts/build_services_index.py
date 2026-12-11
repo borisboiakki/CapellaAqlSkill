@@ -24,13 +24,40 @@ SERVICES_DIR = "query/plugins/org.eclipse.acceleo.query/src/org/eclipse/acceleo/
 MANIFEST = "query/plugins/org.eclipse.acceleo.query/META-INF/MANIFEST.MF"
 SKILL = Path(__file__).resolve().parent.parent
 
-# Upstream @Example results that contradict the implementation.
-# (service, expression) -> (corrected result, reason)
+# Upstream @Example results that contradict the implementation (checked with the offline runner
+# on AQL 7.0.0). (service, expression) -> (corrected result, reason) or
+# (corrected expression, corrected result, reason).
 EXAMPLE_FIXES = {
     ("substring", "'HelloWorld'.substring(5)"): (
         "'oWorld'",
         "corrected: upstream documentation says 'World', but the code is 1-based "
         "(self.substring(lower - 1)), so index 5 is the letter o"),
+    ("oclAsType", "anEPackage.oclAsType(ecore::EClass)"): (
+        "an evaluation error (null)",
+        "corrected: upstream documentation says the type is ignored, but AQL 7.0.0 fails "
+        "with \"cannot be cast\" for an incompatible type"),
+    ("replaceAll", "'TestTest'.replace('.st', 'erminated')"): (
+        "'TestTest'.replaceAll('.st', 'erminated')", "'TerminatedTerminated'",
+        "corrected: upstream example calls replace, which changes the first match only"),
+    ("closure", "Sequence{eCls}->closure(e | e.eContainer())"): (
+        "OrderedSet{eCls, subEPkg, ePkg, rootEPkg}",
+        "corrected: the result also contains the starting elements"),
+    ("sum", "Sequence{1, 2, 3, 4}->sum()"): (
+        "10 (a Long)",
+        "corrected: the sum of integers is a Long, not a Real"),
+}
+
+# Upstream documentation fields that contradict the implementation.
+# service name -> {field: corrected value}; a value of None removes the field.
+SERVICE_FIXES = {
+    "oclAsType": {"comment": "Corrected: upstream says the type is ignored; in AQL 7.0.0 an "
+                             "incompatible type gives an evaluation error and a validation ERROR "
+                             "\"Nothing will be left after calling oclAsType\"."},
+    "sum": {"returns": "Number",
+            "comment": "Returns a Long when all elements are integers, a Real (Double) otherwise. "
+                       "A Long never equals an Integer literal and does not mix with + or <: "
+                       "compare with a Long (x > 2.toLong()) or convert with toString().toInteger() "
+                       "(see aql-syntax.md §4)."},
 }
 
 
@@ -46,7 +73,10 @@ def fix_example(service: str, expression: str, result: str) -> dict:
     ex = {"expression": expression, "result": result}
     fix = EXAMPLE_FIXES.get((service, expression))
     if fix:
-        ex["result"], ex["correction"] = fix
+        if len(fix) == 3:
+            ex["expression"], ex["result"], ex["correction"] = fix
+        else:
+            ex["result"], ex["correction"] = fix
     return ex
 
 
@@ -157,6 +187,11 @@ def parse_file(path: Path) -> list[dict]:
             entry["comment"] = comment
         if examples:
             entry["examples"] = examples
+        for key, value in SERVICE_FIXES.get(name, {}).items():
+            if value is None:
+                entry.pop(key, None)
+            else:
+                entry[key] = value
         out.append(entry)
     return out
 

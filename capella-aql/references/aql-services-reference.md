@@ -36,9 +36,9 @@ Returns the concatenation of the current string and the given object "any" (as a
 ### `Object.oclAsType(type)` → `Object`
 Casts the current object to the given type.  
 - `type` (Object): The type to cast the object to
-Note: Contrary to Acceleo 3, the type is ignored, the given object will be returned directly.
+Note: Corrected: upstream says the type is ignored; in AQL 7.0.0 an incompatible type gives an evaluation error and a validation ERROR "Nothing will be left after calling oclAsType".
 - `anEPackage.oclAsType(ecore::EPackage)` = `anEPackage`
-- `anEPackage.oclAsType(ecore::EClass)` = `anEPackage`
+- `anEPackage.oclAsType(ecore::EClass)` = `an evaluation error (null)` (corrected: upstream documentation says the type is ignored, but AQL 7.0.0 fails with "cannot be cast" for an incompatible type)
 
 ### `Object.oclIsKindOf(type)` → `Boolean`
 Evaluates to "true" if the type of the object o1 conforms to the type "classifier". That is, o1 is of type "classifier" or a subtype of "classifier".  
@@ -179,7 +179,7 @@ Returns a sequence containing the result of applying "lambda" on all elements co
 ### `Collection(T)->closure(lambda)` → `OrderedSet(Object)`
 Returns a set containing the result of applying "lambda" recursivly.  
 - `lambda` (lambda): The lambda expression
-- `Sequence{eCls}->closure(e | e.eContainer())` = `Sequence{subEPkg, ePkg, rootEPkg}`
+- `Sequence{eCls}->closure(e | e.eContainer())` = `OrderedSet{eCls, subEPkg, ePkg, rootEPkg}` (corrected: the result also contains the starting elements)
 
 ### `Sequence(T)->sortedBy(lambda)` → `Sequence(T)`
 Returns a sequence containing the elements of the original sequence ordered by the result of the given lamba  
@@ -378,9 +378,10 @@ Indicates if one and only one element of the given collection validates the give
 - `Sequence{'a', 'b', 'c'}->one(str | str.equals('a'))` = `true`
 - `Sequence{'a', 'a', 'c'}->one(str | str.equals('a'))` = `false`
 
-### `Collection(T)->sum()` → `Real`
+### `Collection(T)->sum()` → `Number`
 Sums elements of the given collection if possible.  
-- `Sequence{1, 2, 3, 4}->sum()` = `10`
+Note: Returns a Long when all elements are integers, a Real (Double) otherwise. A Long never equals an Integer literal and does not mix with + or <: compare with a Long (x > 2.toLong()) or convert with toString().toInteger() (see aql-syntax.md §4).
+- `Sequence{1, 2, 3, 4}->sum()` = `10 (a Long)` (corrected: the sum of integers is a Long, not a Real)
 
 ### `Sequence(T)->indexOf(object)` → `Integer`
 Returns the index of the given object in the given sequence ([1..size]).  
@@ -775,7 +776,7 @@ Replaces the first substring of the current String that matches the regular expr
 Replaces each substring of the current String that matches the given regular expression "regex" with the String "replacement".  
 - `regex` (String): The regular expression used to find all the substrings to replace in the current String.
 - `replacement` (String): The replacement String.
-- `'TestTest'.replace('.st', 'erminated')` = `'TerminatedTerminated'`
+- `'TestTest'.replaceAll('.st', 'erminated')` = `'TerminatedTerminated'` (corrected: upstream example calls replace, which changes the first match only)
 
 ### `String.prefix(prefix)` → `String`
 Returns the current String prefixed with the given "prefix".  

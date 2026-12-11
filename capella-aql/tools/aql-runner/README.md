@@ -38,7 +38,7 @@ Without `--pretty` it prints one JSON object per expression: `expression`, `synt
 | Other EOperations | fail with "not available outside Capella" | available |
 | Capella Java services (`isActor()`, `getComponentType()`, …) | **not available**: validation error "Couldn't find the '…' service" | available in Sirius contexts (`references/contexts.md` §5) |
 | `allInstances()` | empty, like the Capella Interpreter | empty in the Interpreter |
-| `eInverse()` | references stored in the `.capella` file | Sirius session cross-referencer (may include diagram elements) |
+| `eInverse()` | EMF `ECrossReferenceAdapter` on the `.capella` file: the container plus references that have an opposite (derived ones included) | Capella's cross-referencer, built on the same adapter; it may also return diagram elements (check P2-9) |
 | Diagram elements (`self.target`, `view`, …) | not loaded | available |
 | `capella:` queries, M2Doc services | not available | in their contexts |
 

@@ -18,7 +18,9 @@ Copy or link the `capella-aql/` folder into a skills directory:
 | opencode | `.opencode/skills/capella-aql/` (also reads `.claude/skills/`) | `~/.config/opencode/skills/capella-aql/` |
 
 The folder name must stay `capella-aql` (it matches the `name` in `SKILL.md`).
-The scripts need Python 3.9+ and nothing else.
+The lookup and doc scripts need Python 3.9+ and nothing else. The optional offline AQL runner
+(`scripts/aql_runner.py`) also needs a JDK 17+ and a local Capella 7.0/7.1 installation, whose jars it uses
+(see `capella-aql/tools/aql-runner/README.md`).
 
 ## Layout
 

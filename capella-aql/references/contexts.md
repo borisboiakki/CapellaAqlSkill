@@ -131,7 +131,8 @@ The name is the browser label in lower camel case ("Allocated Logical Functions"
 `allocatedLogicalFunctions`). The query runs on the selected element (a diagram element is
 resolved to its model element). A `capella:` expression is a whole expression on its own: it
 cannot be combined with AQL operators or used inside an `aql:` expression. It works in the
-Interpreter view and in title blocks.
+Interpreter view and in title blocks. On a diagram box of a part (LAB/PAB/EAB component), it
+runs on the **component**, not on the part, unlike `aql:self.target` (see §1).
 
 `semantic-browser-queries.md` lists every query (309 names in Capella 7.0/7.1) by the type it
 applies to. To get the same information inside an AQL expression, navigate the metamodel instead
@@ -145,6 +146,10 @@ Capella's diagram definitions declare Java service classes (`CsServices`, `Capel
 features: `self.isActor()`. They are **not standard AQL**, are not documented by Capella, and do
 not exist in M2Doc or in the offline runner (`scripts/aql_runner.py` reports "Couldn't find the
 'isActor(…)' service").
+
+*Pending verification*: that these services resolve in the Interpreter view and in title blocks,
+and not only in diagram expressions, is not yet checked (checks P2-11 and P2-20 in
+`verification/phase2-checks.md`). Until then, prefer metamodel features there.
 
 Read-only services that are often useful (signatures from the Capella 7.1.1 source):
 
@@ -183,15 +188,25 @@ Statements:
 | Loop | `{m:for x \| expression}` … `{m:endfor}` |
 | Variable | `{m:let x = expression}` … `{m:endlet}` |
 | Comment | `{m:comment text}` |
-| Bookmark / link | `{m:bookmark id}` … `{m:endbookmark}`, `{m:link id text}` |
-| Kept user text | `{m:userdoc id}` … `{m:enduserdoc}` |
+| Bookmark / link | `{m:bookmark 'id'}` … `{m:endbookmark}`, `{m:link 'id' 'text'}` |
+| Kept user text | `{m:userdoc 'id'}` … `{m:enduserdoc}` |
 
-- The expression is plain AQL **without** the `aql:` prefix. Since M2Doc 4.0.2 statements are
-  plain text in the document; older versions use Word fields holding `m:…`.
+The bookmark name, link text and user doc id are AQL expressions too: write a literal in single
+quotes (`'intro'`) or build it (`{m:bookmark 'comp-' + c.id}`).
+
+- The expression is plain AQL **without** the `aql:` prefix. Since M2Doc 4.0 statements are
+  plain text `{m:…}` typed in the document (M2Doc 4 migrates older templates); M2Doc 3.x uses
+  Word fields holding `m:…`.
 - `{m:` has no spaces inside; a statement starts and ends in the same paragraph.
 - There is no implicit `self`: the variables are declared in the template properties
   (`m:var:<name>` = type, e.g. `m:var:self` = `capellamodeller::SystemEngineering`; types use the same
   `package::Class` names) and get their values from the generation configuration (`.genconf`).
+- The metamodels used in types are declared in the template properties as `m:uri:<nsURI>`, e.g.
+  `m:uri:http://www.polarsys.org/capella/core/la/7.0.0` (one per Capella package used:
+  `…/core/modeller/7.0.0`, `…/core/cs/7.0.0`, `…/core/fa/7.0.0`, …; the nsURIs are in
+  `data/metamodel.json`) and, for diagrams, `m:uri:http://www.eclipse.org/sirius/1.1.0` and
+  `m:uri:http://www.eclipse.org/sirius/diagram/1.1.0`. The *Edit Template properties* command
+  (right-click on the `.docx` template) edits these properties.
 - Capella and Sirius services must be imported in the template properties (select the Capella
   package, or `m:import:org.obeonetwork.capella.m2doc.aql.queries.M2DocGenServices` and
   `…SemanticBrowserServices`). The Sirius services need the `SiriusSession` option (the `.aird` file).

@@ -129,10 +129,13 @@ def setup(force: bool = False) -> None:
 def javac(sources: list[str], out: Path, classpath: list[Path]) -> None:
     out.mkdir(parents=True, exist_ok=True)
     argfile = out.parent / f"{out.name}-sources.txt"
-    argfile.write_text("\n".join(f'"{s}"' for s in sources), encoding="utf-8")
-    run(["javac", "-nowarn", "-encoding", "UTF-8", "-d", str(out),
-         "-cp", os.pathsep.join(str(c) for c in classpath), f"@{argfile}"],
-        stderr=subprocess.PIPE, text=True)
+    # forward slashes: javac reads backslashes inside quoted argfile entries as escapes (Windows)
+    argfile.write_text("\n".join(f'"{Path(s).as_posix()}"' for s in sources), encoding="utf-8")
+    proc = subprocess.run(["javac", "-nowarn", "-encoding", "UTF-8", "-d", str(out),
+                           "-cp", os.pathsep.join(str(c) for c in classpath), f"@{argfile}"],
+                          stderr=subprocess.PIPE, text=True)
+    if proc.returncode != 0:
+        sys.exit(f"javac failed:\n{proc.stderr}")
 
 
 def compile_runner() -> None:
@@ -164,8 +167,17 @@ def java(args: list[str]) -> list[dict]:
     return [json.loads(line) for line in proc.stdout.splitlines() if line.startswith("{")]
 
 
+def check_model(model: str) -> None:
+    p = Path(model)
+    if not p.is_file():
+        sys.exit(f"model file not found: {model}")
+    if p.suffix != ".capella":
+        sys.exit(f"expected a .capella file (the semantic model), got: {model}")
+
+
 def run_expressions(model: str, args: list) -> list:
     """Run the runner on a model (setting it up first if needed); args as for the Java runner."""
+    check_model(model)
     ensure_ready()
     return java(["--model", model, *args])
 
@@ -208,6 +220,7 @@ def main() -> None:
     if a.cmd == "setup":
         setup(a.force)
         return
+    check_model(a.model)
     ensure_ready()
     if a.cmd == "info":
         print(json.dumps(java(["--model", a.model, "--stats"])[0], indent=1, ensure_ascii=False))

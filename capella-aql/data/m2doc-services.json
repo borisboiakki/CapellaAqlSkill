@@ -191,12 +191,12 @@
      "example": "myDataPkg.getDataPkgQualifiedName(myComponent)"
     },
     {
-     "signature": "org.polarsys.kitalpha.emde.model.ExtensibleElement.getExtensions(OrderedSet{EClass}) : Sequence{EObject}",
+     "signature": "emde::ExtensibleElement.getExtensions(OrderedSet{EClass}) : Sequence{EObject}",
      "description": "Return the list of extension of the given types for the given extensible element.",
      "example": "myExtensibleElement.getExtensions({some::Extension1 | some::Extension2})"
     },
     {
-     "signature": "org.polarsys.kitalpha.emde.model.ExtensibleElement.getExtensions(EClass) : Sequence{EObject}",
+     "signature": "emde::ExtensibleElement.getExtensions(EClass) : Sequence{EObject}",
      "description": "Return the list of extension of the given type for the given extensible element.",
      "example": "myExtensibleElement.getExtensions(some::Extension)"
     },
@@ -464,12 +464,12 @@
      "example": "myCapellaElement.getAppliedPropertyValues()"
     },
     {
-     "signature": "viewpoint::description.DAnnotation.getAssociatedDiagram() : Sequence{viewpoint::DRepresentationDescriptor}",
+     "signature": "description::DAnnotation.getAssociatedDiagram() : Sequence{viewpoint::DRepresentationDescriptor}",
      "description": "Returns the Sequence of associated diagram for the given DAnnotation.",
      "example": "myDAnnotation.getAssociatedDiagram()"
     },
     {
-     "signature": "viewpoint::description.DAnnotation.getAssociatedElement() : Sequence{EObject}",
+     "signature": "description::DAnnotation.getAssociatedElement() : Sequence{EObject}",
      "description": "Returns the Sequence of associated element for the given DAnnotation.",
      "example": "myDAnnotation.getAssociatedElement()"
     },
@@ -504,7 +504,7 @@
      "example": "myFunctionalExchange.getCategories()"
     },
     {
-     "signature": "cs::Component.getCommunicationLink() : Sequence{information::communication.CommunicationLink}",
+     "signature": "cs::Component.getCommunicationLink() : Sequence{communication::CommunicationLink}",
      "description": "Returns the Sequence of communication links for the given Component.",
      "example": "myComponent.getCommunicationLink()"
     },
@@ -584,7 +584,7 @@
      "example": "myStateTransition.getEffect()"
     },
     {
-     "signature": "org.polarsys.kitalpha.emde.model.Element.getElementOfInterestForDiagram() : Sequence{EObject}",
+     "signature": "emde::Element.getElementOfInterestForDiagram() : Sequence{EObject}",
      "description": "Returns the Sequence of element of interest for diagram for the given Element.",
      "example": "myModelElement.getElementOfInterestForDiagram()"
     },
@@ -1429,12 +1429,12 @@
      "example": "myInterface.getProviders()"
     },
     {
-     "signature": "org.polarsys.kitalpha.emde.model.Element.getRECSourceElement() : Sequence{EObject}",
+     "signature": "emde::Element.getRECSourceElement() : Sequence{EObject}",
      "description": "Returns the Sequence of REC source element for the given Element.",
      "example": "myElement.getRECSourceElement()"
     },
     {
-     "signature": "org.polarsys.kitalpha.emde.model.Element.getREC() : Sequence{re::CatalogElement}",
+     "signature": "emde::Element.getREC() : Sequence{re::CatalogElement}",
      "description": "Returns the Sequence of REC for the given Element.",
      "example": "myElement.getREC()"
     },
@@ -1444,7 +1444,7 @@
      "example": "myCatalogElement.getRPL()"
     },
     {
-     "signature": "org.polarsys.kitalpha.emde.model.Element.getRPL() : Sequence{re::CatalogElement}",
+     "signature": "emde::Element.getRPL() : Sequence{re::CatalogElement}",
      "description": "Returns the Sequence of RPL for the given Element.",
      "example": "myElement.getRPL()"
     },
@@ -1714,7 +1714,7 @@
      "example": "myCatalogElementLink.getReferencedElement()"
     },
     {
-     "signature": "information::datavalue.DataValue.getReferencedProperty() : Sequence{information::Property}",
+     "signature": "datavalue::DataValue.getReferencedProperty() : Sequence{information::Property}",
      "description": "Returns the Sequence of referenced properties for the given DataValue.",
      "example": "myDataValue.getReferencedProperty()"
     },
@@ -1729,7 +1729,7 @@
      "example": "myScenario.getReferencedScenario()"
     },
     {
-     "signature": "information::datavalue.DataValue.getReferencedValue() : Sequence{information::datavalue.DataValue}",
+     "signature": "datavalue::DataValue.getReferencedValue() : Sequence{datavalue::DataValue}",
      "description": "Returns the Sequence of referenced values for the given DataValue.",
      "example": "myDataValue.getReferencedValue()"
     },
@@ -1744,7 +1744,7 @@
      "example": "myInteractionUse.getReferencingScenario()"
     },
     {
-     "signature": "information::datavalue.DataValue.getReferencingValue() : Sequence{Object}",
+     "signature": "datavalue::DataValue.getReferencingValue() : Sequence{Object}",
      "description": "Returns the Sequence of referencing values for the given DataValue.",
      "example": "myDataValue.getReferencingValue()"
     },
@@ -1969,7 +1969,7 @@
      "example": "myFunctionalExchange.getSource()"
     },
     {
-     "signature": "information::communication.CommunicationLink.getSource() : Sequence{cs::Component}",
+     "signature": "communication::CommunicationLink.getSource() : Sequence{cs::Component}",
      "description": "Returns the Sequence of source for the given CommunicationLink.",
      "example": "myCommunicationLink.getSource()"
     },
@@ -2064,7 +2064,7 @@
      "example": "myFunctionalExchange.getTarget()"
     },
     {
-     "signature": "information::communication.CommunicationLink.getTarget() : Sequence{modellingcore::AbstractExchangeItem}",
+     "signature": "communication::CommunicationLink.getTarget() : Sequence{modellingcore::AbstractExchangeItem}",
      "description": "Returns the Sequence of target for the given CommunicationLink.",
      "example": "myCommunicationLink.getTarget()"
     },
@@ -2159,7 +2159,7 @@
      "example": "myAbstractPropertyValue.getValue()"
     },
     {
-     "signature": "information::datavalue.DataValue.getValue() : Sequence{String}",
+     "signature": "datavalue::DataValue.getValue() : Sequence{String}",
      "description": "Returns the Sequence of values for the given DataValue.",
      "example": "myDataValue.getValue()"
     }

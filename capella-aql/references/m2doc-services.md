@@ -7,7 +7,8 @@ These services are available **only in M2Doc templates** (`{m:...}`), on top of 
 services (`aql-services-reference.md`). They do not exist in the Sirius Interpreter, diagram
 expressions or title blocks. Signatures read `ReceiverType.service(ParameterTypes) : ReturnType`;
 call them as `receiver.service(args)`. Package prefixes are shortened (`fa::ComponentExchange`,
-`viewpoint::DRepresentation`, `MImage` = an image inserted in the document).
+`viewpoint::DRepresentation`, `MImage` = an image inserted in the document). `some::...` in an
+example is a placeholder of the upstream documentation, not a real type.
 
 ## Sirius (diagrams and tables as images/tables)
 
@@ -59,8 +60,8 @@ Availability: import org.obeonetwork.capella.m2doc.aql.queries.M2DocGenServices 
 | `fa::ComponentExchange.getCeDirection(cs::Component) : String` | Return the component exchange direction (UNSET/IN/OUT/INOUT) for the given component. | `myDataPkg.getDataPkgQualifiedName(myComponent)` |
 | `information::DataPkg.getDataPkgQualifiedName() : String` | Compute a "qualified name" of the given data package. The root of the qualified name is the upper level data package. |  |
 | `fa::ComponentExchange.getDestinationComponent(cs::Component) : String` | Return the component at the other end of the given component exchange and component. | `myDataPkg.getDataPkgQualifiedName(myComponent)` |
-| `org.polarsys.kitalpha.emde.model.ExtensibleElement.getExtensions(OrderedSet{EClass}) : Sequence{EObject}` | Return the list of extension of the given types for the given extensible element. | `myExtensibleElement.getExtensions({some::Extension1 \| some::Extension2})` |
-| `org.polarsys.kitalpha.emde.model.ExtensibleElement.getExtensions(EClass) : Sequence{EObject}` | Return the list of extension of the given type for the given extensible element. | `myExtensibleElement.getExtensions(some::Extension)` |
+| `emde::ExtensibleElement.getExtensions(OrderedSet{EClass}) : Sequence{EObject}` | Return the list of extension of the given types for the given extensible element. | `myExtensibleElement.getExtensions({some::Extension1 \| some::Extension2})` |
+| `emde::ExtensibleElement.getExtensions(EClass) : Sequence{EObject}` | Return the list of extension of the given type for the given extensible element. | `myExtensibleElement.getExtensions(some::Extension)` |
 | `cs::InterfacePkg.getInterfaceSubPkg() : Sequence{cs::InterfacePkg}` | Return recursively all the interface subpackages of the given interface packages. |  |
 | `viewpoint::DRepresentation.isVisibleInDoc() : boolean` | Tell if the given DRepresentation is visible in documentation. | `myDRepresentation.isVisibleInDoc({some::Extension1 \| some::Extension2})` |
 | `viewpoint::DRepresentation.isVisibleInLM() : boolean` | Tell if the given DRepresentation is visible in LM. | `myDRepresentation.isVisibleInDoc({some::Extension1 \| some::Extension2})` |
@@ -119,15 +120,15 @@ Availability: import org.obeonetwork.capella.m2doc.aql.queries.SemanticBrowserSe
 | `ctx::SystemFunction.getAllocatingSystem() : Sequence{EObject}` | Returns the Sequence of allocating system for the given SystemFunction. |  |
 | `capellacore::CapellaElement.getAppliedPropertyValueGroups() : Sequence{capellacore::PropertyValueGroup}` | Returns the Sequence of applied property value groups for the given CapellaElement. |  |
 | `capellacore::CapellaElement.getAppliedPropertyValues() : Sequence{capellacore::AbstractPropertyValue}` | Returns the Sequence of applied property values for the given CapellaElement. |  |
-| `viewpoint::description.DAnnotation.getAssociatedDiagram() : Sequence{viewpoint::DRepresentationDescriptor}` | Returns the Sequence of associated diagram for the given DAnnotation. |  |
-| `viewpoint::description.DAnnotation.getAssociatedElement() : Sequence{EObject}` | Returns the Sequence of associated element for the given DAnnotation. |  |
+| `description::DAnnotation.getAssociatedDiagram() : Sequence{viewpoint::DRepresentationDescriptor}` | Returns the Sequence of associated diagram for the given DAnnotation. |  |
+| `description::DAnnotation.getAssociatedElement() : Sequence{EObject}` | Returns the Sequence of associated element for the given DAnnotation. |  |
 | `information::Property.getAssociation() : Sequence{information::Association}` | Returns the Sequence of associations for the given Property. |  |
 | `fa::AbstractFunction.getBreakdown() : Sequence{fa::AbstractFunction}` | Returns the Sequence of breakdown for the given AbstractFunction. |  |
 | `oa::Entity.getBreakdown() : Sequence{oa::Entity}` | Returns the Sequence of breakdown for the given Entity. |  |
 | `cs::PhysicalLink.getCategories() : Sequence{cs::PhysicalLinkCategory}` | Returns the Sequence of categories for the given PhysicalLink. |  |
 | `fa::ComponentExchange.getCategories() : Sequence{fa::ComponentExchangeCategory}` | Returns the Sequence of categories for the given ComponentExchange. |  |
 | `fa::FunctionalExchange.getCategories() : Sequence{fa::ExchangeCategory}` | Returns the Sequence of categories for the given FunctionalExchange. |  |
-| `cs::Component.getCommunicationLink() : Sequence{information::communication.CommunicationLink}` | Returns the Sequence of communication links for the given Component. |  |
+| `cs::Component.getCommunicationLink() : Sequence{communication::CommunicationLink}` | Returns the Sequence of communication links for the given Component. |  |
 | `information::ExchangeItem.getCommunicationLinks() : Sequence{EObject}` | Returns the Sequence of communication links for the given ExchangeItem. |  |
 | `cs::Component.getComponentBreakdown() : Sequence{cs::Component}` | Returns the Sequence of component breakdown for the given Component. |  |
 | `fa::ComponentExchangeCategory.getComponentExchanges() : Sequence{fa::ComponentExchange}` | Returns the Sequence of component exchanges for the given ComponentExchangeCategory. |  |
@@ -143,7 +144,7 @@ Availability: import org.obeonetwork.capella.m2doc.aql.queries.SemanticBrowserSe
 | `pa::PhysicalComponent.getDeployingPhysicalComponents() : Sequence{pa::PhysicalComponent}` | Returns the Sequence of deploying physical components for the given PhysicalComponent. |  |
 | `capellacommon::State.getDoActivity() : Sequence{behavior::AbstractEvent}` | Returns the Sequence of do activity for the given State. |  |
 | `capellacommon::StateTransition.getEffect() : Sequence{behavior::AbstractEvent}` | Returns the Sequence of effect for the given StateTransition. |  |
-| `org.polarsys.kitalpha.emde.model.Element.getElementOfInterestForDiagram() : Sequence{EObject}` | Returns the Sequence of element of interest for diagram for the given Element. |  |
+| `emde::Element.getElementOfInterestForDiagram() : Sequence{EObject}` | Returns the Sequence of element of interest for diagram for the given Element. |  |
 | `viewpoint::DRepresentationDescriptor.getElementsOfInterest() : Sequence{EObject}` | Returns the Sequence of element of interest for the given DRepresentationDescriptor. |  |
 | `modellingcore::ModelElement.getExchangeContext() : Sequence{modellingcore::AbstractConstraint}` | Returns the Sequence of exchange context for the given ModelElement. |  |
 | `fa::FunctionalChainInvolvementLink.getExchangeContext() : Sequence{capellacore::Constraint}` | Returns the Sequence of exchange context for the given FunctionalChainInvolvementLink. |  |
@@ -312,10 +313,10 @@ Availability: import org.obeonetwork.capella.m2doc.aql.queries.SemanticBrowserSe
 | `cs::Component.getProvidedInterfaces() : Sequence{cs::Interface}` | Returns the Sequence of provided interfaces for the given Component. |  |
 | `fa::ComponentPort.getProvidedInterfaces() : Sequence{cs::Interface}` | Returns the Sequence of provided interfaces for the given ComponentPort. |  |
 | `cs::Interface.getProviders() : Sequence{fa::ComponentPort}` | Returns the Sequence of providers for the given Interface. |  |
-| `org.polarsys.kitalpha.emde.model.Element.getRECSourceElement() : Sequence{EObject}` | Returns the Sequence of REC source element for the given Element. |  |
-| `org.polarsys.kitalpha.emde.model.Element.getREC() : Sequence{re::CatalogElement}` | Returns the Sequence of REC for the given Element. |  |
+| `emde::Element.getRECSourceElement() : Sequence{EObject}` | Returns the Sequence of REC source element for the given Element. |  |
+| `emde::Element.getREC() : Sequence{re::CatalogElement}` | Returns the Sequence of REC for the given Element. |  |
 | `re::CatalogElement.getRPL() : Sequence{re::CatalogElement}` | Returns the Sequence of RPL for the given CatalogElement. |  |
-| `org.polarsys.kitalpha.emde.model.Element.getRPL() : Sequence{re::CatalogElement}` | Returns the Sequence of RPL for the given Element. |  |
+| `emde::Element.getRPL() : Sequence{re::CatalogElement}` | Returns the Sequence of RPL for the given Element. |  |
 | `la::CapabilityRealization.getRealizedCapabilities() : Sequence{ctx::Capability}` | Returns the Sequence of realized capabilities for the given CapabilityRealization. |  |
 | `la::CapabilityRealization.getRealizedCapabilityRealizations() : Sequence{la::CapabilityRealization}` | Returns the Sequence of realized capabilities realizations for the given CapabilityRealization. |  |
 | `information::Class.getRealizedClasses() : Sequence{information::Class}` | Returns the Sequence of realized classes for the given Class. |  |
@@ -369,13 +370,13 @@ Availability: import org.obeonetwork.capella.m2doc.aql.queries.SemanticBrowserSe
 | `oa::Entity.getRealizingSystemComponents() : Sequence{cs::Component}` | Returns the Sequence of realizing system components for the given Entity. |  |
 | `oa::OperationalActivity.getRealizingSystemFunctions() : Sequence{ctx::SystemFunction}` | Returns the Sequence of realizing system functions for the given OperationalActivity. |  |
 | `re::CatalogElementLink.getReferencedElement() : Sequence{EObject}` | Returns the Sequence of referenced element for the given CatalogElementLink. |  |
-| `information::datavalue.DataValue.getReferencedProperty() : Sequence{information::Property}` | Returns the Sequence of referenced properties for the given DataValue. |  |
+| `datavalue::DataValue.getReferencedProperty() : Sequence{information::Property}` | Returns the Sequence of referenced properties for the given DataValue. |  |
 | `interaction::InteractionUse.getReferencedScenario() : Sequence{interaction::Scenario}` | Returns the Sequence of referenced senario for the given InteractionUse. |  |
 | `interaction::Scenario.getReferencedScenario() : Sequence{interaction::Scenario}` | Returns the Sequence of referenced scenario for the given Scenario. |  |
-| `information::datavalue.DataValue.getReferencedValue() : Sequence{information::datavalue.DataValue}` | Returns the Sequence of referenced values for the given DataValue. |  |
+| `datavalue::DataValue.getReferencedValue() : Sequence{datavalue::DataValue}` | Returns the Sequence of referenced values for the given DataValue. |  |
 | `cs::Component.getReferencingComponents() : Sequence{cs::Component}` | Returns the Sequence of referencing components for the given Component. |  |
 | `interaction::InteractionUse.getReferencingScenario() : Sequence{interaction::Scenario}` | Returns the Sequence of referencing senario for the given InteractionUse. |  |
-| `information::datavalue.DataValue.getReferencingValue() : Sequence{Object}` | Returns the Sequence of referencing values for the given DataValue. |  |
+| `datavalue::DataValue.getReferencingValue() : Sequence{Object}` | Returns the Sequence of referencing values for the given DataValue. |  |
 | `interaction::AbstractCapability.getRefinedCapabilities() : Sequence{capellacore::CapellaElement}` | Returns the Sequence of refined capabilities for the given AbstractCapability. |  |
 | `cs::Interface.getRefinedInterfaces() : Sequence{cs::Interface}` | Returns the Sequence of refined interfaces for the given Interface. |  |
 | `interaction::Scenario.getRefinedScenarios() : Sequence{interaction::Scenario}` | Returns the Sequence of refined scenarii for the given Scenario. |  |
@@ -420,7 +421,7 @@ Availability: import org.obeonetwork.capella.m2doc.aql.queries.SemanticBrowserSe
 | `fa::ExchangeSpecification.getSource() : Sequence{modellingcore::InformationsExchanger}` | Returns the Sequence of source for the given ExchangeSpecification. |  |
 | `fa::FunctionalChainInvolvementLink.getSource() : Sequence{fa::FunctionalChainInvolvementFunction}` | Returns the Sequence of source for the given FunctionalChainInvolvementLink. |  |
 | `fa::FunctionalExchange.getSource() : Sequence{activity::ActivityNode}` | Returns the Sequence of sources for the given FunctionalExchange. |  |
-| `information::communication.CommunicationLink.getSource() : Sequence{cs::Component}` | Returns the Sequence of source for the given CommunicationLink. |  |
+| `communication::CommunicationLink.getSource() : Sequence{cs::Component}` | Returns the Sequence of source for the given CommunicationLink. |  |
 | `interaction::AbstractCapabilityExtend.getSource() : Sequence{interaction::AbstractCapability}` | Returns the Sequence of source for the given AbstractCapabilityExtend. |  |
 | `interaction::AbstractCapabilityGeneralization.getSource() : Sequence{interaction::AbstractCapability}` | Returns the Sequence of source for the given AbstractCapabilityGeneralization. |  |
 | `interaction::AbstractCapabilityInclude.getSource() : Sequence{Object}` | Returns the Sequence of source for the given AbstractCapabilityInclude. |  |
@@ -439,7 +440,7 @@ Availability: import org.obeonetwork.capella.m2doc.aql.queries.SemanticBrowserSe
 | `fa::ExchangeSpecification.getTarget() : Sequence{modellingcore::InformationsExchanger}` | Returns the Sequence of target for the given ExchangeSpecification. |  |
 | `fa::FunctionalChainInvolvementLink.getTarget() : Sequence{fa::FunctionalChainInvolvementFunction}` | Returns the Sequence of target for the given FunctionalChainInvolvementLink. |  |
 | `fa::FunctionalExchange.getTarget() : Sequence{activity::ActivityNode}` | Returns the Sequence of targets for the given FunctionalExchange. |  |
-| `information::communication.CommunicationLink.getTarget() : Sequence{modellingcore::AbstractExchangeItem}` | Returns the Sequence of target for the given CommunicationLink. |  |
+| `communication::CommunicationLink.getTarget() : Sequence{modellingcore::AbstractExchangeItem}` | Returns the Sequence of target for the given CommunicationLink. |  |
 | `interaction::AbstractCapabilityExtend.getTarget() : Sequence{interaction::AbstractCapability}` | Returns the Sequence of target for the given AbstractCapabilityExtend. |  |
 | `interaction::AbstractCapabilityGeneralization.getTarget() : Sequence{interaction::AbstractCapability}` | Returns the Sequence of target for the given AbstractCapabilityGeneralization. |  |
 | `interaction::AbstractCapabilityInclude.getTarget() : Sequence{interaction::AbstractCapability}` | Returns the Sequence of target for the given AbstractCapabilityInclude. |  |
@@ -458,7 +459,7 @@ Availability: import org.obeonetwork.capella.m2doc.aql.queries.SemanticBrowserSe
 | `capellacore::AbstractPropertyValue.getValuedElements() : Sequence{capellacore::CapellaElement}` | Returns the Sequence of valued elements for the given AbstractPropertyValue. |  |
 | `capellacore::PropertyValueGroup.getValuedElements() : Sequence{capellacore::CapellaElement}` | Returns the Sequence of valued elements for the given PropertyValueGroup. |  |
 | `capellacore::AbstractPropertyValue.getValue() : Sequence{capellacore::AbstractPropertyValue}` | Returns the Sequence of value for the given AbstractPropertyValue. |  |
-| `information::datavalue.DataValue.getValue() : Sequence{String}` | Returns the Sequence of values for the given DataValue. |  |
+| `datavalue::DataValue.getValue() : Sequence{String}` | Returns the Sequence of values for the given DataValue. |  |
 
 ## EObject
 

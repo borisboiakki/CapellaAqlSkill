@@ -12,6 +12,10 @@ Write ✅, or ❌ with the value or error message you got, in the **Result** col
 In the markdown source, a `|` inside a query is written `\|`: if you copy from the raw file,
 remove the backslash (`select(c | c.actor)`).
 
+P2-12 misspells `name` as `nam` on purpose: it shows how an unknown feature is reported.
+
+<!-- check_docs: ignore .nam oWorld -->
+
 ## A. Interpreter, model root selected
 
 Same setup as phase 1: in the Project Explorer select the top element **In-Flight Entertainment
@@ -27,12 +31,13 @@ System**, open the Interpreter (*Window → Show View → Other… → Interpret
 | P2-5 | Enumeration as text | `aql:self.eAllContents(pa::PhysicalComponent)->select(c \| c.nature.toString() = 'NODE')->size()` | `25` | |
 | P2-6 | Strings are 1-based | `aql:'HelloWorld'.substring(5)` | `oWorld` | |
 | P2-7 | `sep` display | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.actor).name->sep(', ')` | the 4 actor names with `, ` between them. *Observe*: one line of text, or a list of 7 items? | |
-| P2-8 | `closure` | `aql:self.eAllContents(la::LogicalFunction)->select(f \| f.name = 'Root Logical Function')->first()->closure(f \| f.ownedFunctions)->size()` | `64` | |
-| P2-9 | `eInverse` and the session cross-referencer | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.name = 'Media Server')->first().eInverse()->collect(e \| e.eClass().name)->asSet()` | the model gives `CapabilityRealizationInvolvement`, `Part`, `ComponentFunctionalAllocation`, `ComponentRealization`. *Observe*: any diagram classes (`DNodeContainer`, `DRepresentationDescriptor`, …) on top? | |
+| P2-8 | `closure` | `aql:self.eAllContents(la::LogicalFunction)->select(f \| f.name = 'Root Logical Function')->first()->closure(f \| f.ownedFunctions)->size()` | `64` (the root function itself and its 63 sub-functions) | |
+| P2-9 | `eInverse` and the session cross-referencer | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.name = 'Media Server')->first().eInverse()->collect(e \| e.eClass().name)->asSet()` | the model gives `LogicalComponent` (the container, Aircraft Front Servers), `CapabilityRealizationInvolvement`, `Part`, `ComponentFunctionalAllocation`, `ComponentRealization`, `LogicalFunction` (through the derived opposite `allocationBlocks`). *Observe*: any diagram classes (`DNodeContainer`, `DRepresentationDescriptor`, …) on top? | |
 | P2-10 | `eInverse` through a derived feature | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.name = 'Media Server')->first().eInverse('type')->size()` then the same with `eInverse('abstractType')` | `0` then `1` | |
 | P2-11 | Capella Java service in the Interpreter | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.isActor()).name` | the 4 actors (Passenger, Cabin Crew, Aircraft, Ground Operator) if Capella services are available; otherwise an error. *Observe* which | |
 | P2-12 | Misspelled feature on a collection | `aql:self.eAllContents(la::LogicalComponent).nam` | empty. *Observe*: is an error shown? | |
 | P2-13 | Abstract declared type | `aql:self.eAllContents(cs::Part)->select(p \| p.name = 'Seat TV Core Interactions Manager').type.allocatedFunctions.name` | Retrieve VOD Movie Data, Start/Resume Service, Process VOD Movie Controls, Handle VOD Service Activation and Interruption. *Observe*: is an error shown? (it is valid at run time, but the validator reports "Feature allocatedFunctions not found in EClass Type") | |
+| P2-28 | `->sum()` is a Long | `aql:Sequence{1,2}->sum() = 3` then `aql:Sequence{1,2}->sum() = 3.toLong()` | `false` (silent trap), then `true` | |
 
 ## B. Interpreter, deeper element selected
 
