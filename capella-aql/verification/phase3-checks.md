@@ -14,6 +14,8 @@ Write ✅, or ❌ with the value or error message you got, in the **Result** col
 In the markdown source, a `|` inside a query is written `\|`: if you copy from the raw file,
 remove the backslash (`select(c | c.actor)`).
 
+**Results (Capella 7.1.1, 2026-12-11): section A (P3-1 to P3-9) passed, all as expected.**
+
 ## A. Interpreter, model root selected
 
 In the Project Explorer select the top element **In-Flight Entertainment System**, open the
@@ -23,15 +25,15 @@ they also work with any other element selected: try one with another element to 
 
 | # | Recipe | Selection | Query | Expected | Result |
 |---|---|---|---|---|---|
-| P3-1 | R2 Find elements by name | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(capellacore::NamedElement)->select(e \| e.name = 'Media Server')` | 4: the logical component `Media Server`, the physical component `Media Server`, and a part for each | |
-| P3-2 | R5 Number of components and functions per layer | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).ownedArchitectures->collect(a \| a.name + ': ' + a.eAllContents(cs::Component)->size().toString() + ' components, ' + a.eAllContents(fa::AbstractFunction)->size().toString() + ' functions')` | 5 lines: Operational Analysis: 8 components, 24 functions; System Analysis: 5, 44; Logical Architecture: 23, 64; Physical Architecture: 64, 103; EPBS Architecture: 11, 0 | |
-| P3-3 | R6 Elements without a description | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)->select(c \| c.description = null or c.description.trim() = '')` | 23 (no logical component has a description) | |
-| P3-4 | R8 Names sorted alphabetically, as one comma-separated text | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(ctx::SystemComponent)->select(c \| c.actor)->sortedBy(c \| c.name)->collect(c \| c.name)->sep(', ')->toString()` | one line: `Aircraft, Cabin Crew, Ground Operator, Passenger` | |
-| P3-5 | R21 Leaf functions of a layer | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(ctx::SystemFunction)->select(f \| f.ownedFunctions->isEmpty())` | 32 system functions | |
-| P3-6 | R34 Component exchanges that carry no functional exchange | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(fa::ComponentExchange)->select(x \| x.allocatedFunctionalExchanges->isEmpty())` | 12 component exchanges | |
-| P3-7 | R39 Node and behaviour components | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(pa::PhysicalComponent)->select(c \| c.nature = pa::PhysicalComponentNature::NODE and not c.actor)` | 21 physical components | |
-| P3-8 | R41 Physical links and the components they connect | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(cs::PhysicalLink)->collect(l \| l.name + ': ' + l.linkEnds->collect(e \| e.eContainer(cs::Component).name)->sep(' - ')->toString())` | 21 lines, the first `Gigabit Ethernet: Application Server HW / SW - Ethernet Switches` | |
-| P3-9 | R52 Configuration items and the physical artifacts they allocate | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(epbs::ConfigurationItem)->collect(ci \| ci.name + ' (' + ci.kind.toString() + '): ' + ci.allocatedPhysicalArtifacts->collect(a \| a.oclAsType(capellacore::NamedElement).name)->sep(', ')->toString())` | 11 lines, the second `Streaming SW (COTSCI): DAC SW, Media Server, PVDU Video Player, Cabin Video Player, Streaming Server` | |
+| P3-1 | R2 Find elements by name | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(capellacore::NamedElement)->select(e \| e.name = 'Media Server')` | 4: the logical component `Media Server`, the physical component `Media Server`, and a part for each | ✅ |
+| P3-2 | R5 Number of components and functions per layer | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).ownedArchitectures->collect(a \| a.name + ': ' + a.eAllContents(cs::Component)->size().toString() + ' components, ' + a.eAllContents(fa::AbstractFunction)->size().toString() + ' functions')` | 5 lines: Operational Analysis: 8 components, 24 functions; System Analysis: 5, 44; Logical Architecture: 23, 64; Physical Architecture: 64, 103; EPBS Architecture: 11, 0 | ✅ |
+| P3-3 | R6 Elements without a description | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)->select(c \| c.description = null or c.description.trim() = '')` | 23 (no logical component has a description) | ✅ |
+| P3-4 | R8 Names sorted alphabetically, as one comma-separated text | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(ctx::SystemComponent)->select(c \| c.actor)->sortedBy(c \| c.name)->collect(c \| c.name)->sep(', ')->toString()` | one line: `Aircraft, Cabin Crew, Ground Operator, Passenger` | ✅ |
+| P3-5 | R21 Leaf functions of a layer | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(ctx::SystemFunction)->select(f \| f.ownedFunctions->isEmpty())` | 32 system functions | ✅ |
+| P3-6 | R34 Component exchanges that carry no functional exchange | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(fa::ComponentExchange)->select(x \| x.allocatedFunctionalExchanges->isEmpty())` | 12 component exchanges | ✅ |
+| P3-7 | R39 Node and behaviour components | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(pa::PhysicalComponent)->select(c \| c.nature = pa::PhysicalComponentNature::NODE and not c.actor)` | 21 physical components | ✅ |
+| P3-8 | R41 Physical links and the components they connect | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(cs::PhysicalLink)->collect(l \| l.name + ': ' + l.linkEnds->collect(e \| e.eContainer(cs::Component).name)->sep(' - ')->toString())` | 21 lines, the first `Gigabit Ethernet: Application Server HW / SW - Ethernet Switches` | ✅ |
+| P3-9 | R52 Configuration items and the physical artifacts they allocate | model root | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(epbs::ConfigurationItem)->collect(ci \| ci.name + ' (' + ci.kind.toString() + '): ' + ci.allocatedPhysicalArtifacts->collect(a \| a.oclAsType(capellacore::NamedElement).name)->sep(', ')->toString())` | 11 lines, the second `Streaming SW (COTSCI): DAC SW, Media Server, PVDU Video Player, Cabin Video Player, Streaming Server` | ✅ |
 
 ## B. Interpreter, element selected
 
