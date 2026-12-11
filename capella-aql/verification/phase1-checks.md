@@ -9,10 +9,13 @@ and returns a plausible result.
 ## How to run a query
 
 1. Open the IFE project in Capella 7.0.
-2. Open the interpreter: *Window → Show View → Other… → Sirius → Interpreter*.
-3. In the Project Explorer (not in a diagram), select the model's top element
-   **In-Flight Entertainment System** (the one directly under the `.aird` file
-   that contains Operational Analysis, System Analysis, …). It becomes `self`.
+2. Open the interpreter: *Window → Show View → Other…*, type `Interpreter` in
+   the filter box, select **Interpreter** and click *Open*.
+3. In the Capella Project Explorer (not in a diagram), select the model's top
+   element **In-Flight Entertainment System**, the one that contains
+   Operational Analysis, System Analysis, etc. It becomes `self`. (The expected
+   counts are the same whether that element is the project or the
+   system-engineering root.)
 4. Paste the query, including the `aql:` prefix, then press Enter.
 
 For each check, write the result in the **Result** column: ✅ as expected,
@@ -24,13 +27,13 @@ or ❌ and the error message or value you got.
 | 2 | Actors are components with `actor = true` | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.actor).name` | Aircraft, Cabin Crew, Ground Operator, Passenger (any order) | |
 | 3a | Sub-package prefix (short name) | `aql:self.eAllContents(datavalue::LiteralNumericValue)->size()` | `224` | |
 | 3b | Only if 3a fails: nested prefix | `aql:self.eAllContents(information::datavalue::LiteralNumericValue)->size()` | `224` | |
-| 4 | Derived feature on one element | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.name = 'Media Server').allocatedLogicalFunctions.name` | Load Digital Media, Store Digital Media | |
+| 4 | Derived feature on one element | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.name = 'Media Server').allocatedLogicalFunctions.name` | Load Digital Media, Store Digital Media (the first name ends with a space in IFE) | |
 | 5 | Derived feature on a collection (implicit collect) | `aql:self.eAllContents(la::LogicalComponent).allocatedFunctions->size()` | `48` | |
 | 6 | Exchange `source` is a port, except in OA | `aql:self.eAllContents(fa::FunctionalExchange)->collect(e \| e.source.eClass().name)->asSet()` | `FunctionOutputPort`, `OperationalActivity` | |
 | 7 | Enum literal syntax | `aql:self.eAllContents(pa::PhysicalComponent)->select(c \| c.nature = pa::PhysicalComponentNature::NODE)->size()` | `25` | |
 | 8 | `allInstances()` available in the interpreter | `aql:la::LogicalComponent.allInstances()->size()` | `23`, or an error (tell me which) | |
 | 9 | Operation call | `aql:self.eAllContents(la::LogicalFunction)->first().getFullLabel()` | a label string | |
-| 10 | Context in a diagram | Open the *[LAB] Logical System* diagram, select a component box, then run `aql:self` and `aql:self.target.name` | tells us what `self` is when the selection is in a diagram | |
+| 10 | Context in a diagram | Open the *[LAB] IFE System - All Components, CEs* diagram, select a component box, then run `aql:self` and `aql:self.target.name` | tells us what `self` is when the selection is in a diagram | |
 
 The lambdas in checks 2, 4, 6 and 7 contain a `|`, which the markdown source
 writes as `\|` so the table does not break. If you copy from the raw file,

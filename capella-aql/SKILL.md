@@ -21,7 +21,8 @@ grounds every query in the real Capella 7.0 metamodel.
    variable)? If unknown, assume the Interpreter view with a model element
    selected, and say so.
 2. **Resolve every type and feature with the lookup tool. Never guess.**
-   Run from the skill directory:
+   Paths are relative to this skill's directory; the scripts work from any
+   working directory (`python3 <skill-dir>/scripts/lookup.py …`):
    ```bash
    python3 scripts/lookup.py class LogicalComponent      # every feature, own and inherited
    python3 scripts/lookup.py search 'Exchange'           # find classes / features by regex
@@ -31,11 +32,14 @@ grounds every query in the real Capella 7.0 metamodel.
    ```
    Add `--json` for structured output. Prefer **derived features** (flagged
    `derived` with their formula) over walking the intermediate link objects.
+   `path` only checks types: `[exact]` and `[maybe]` routes can both be wrong
+   in meaning, so read the description of each step before using one.
 3. **Write the query** using `package::Class` type names
    (see `references/capella-metamodel.md` §1).
 4. **Check the traps** in `references/capella-metamodel.md` §3–4, notably:
    - actors are components with `actor = true`; there is no Actor class;
-   - `FunctionalExchange.source` / `.target` are ports, so the function is `source.eContainer()`;
+   - `FunctionalExchange.source` / `.target` are usually ports (function = `source.eContainer()`),
+     but activities themselves in Operational Analysis;
    - `owned…` means stored in, not connected to.
 5. **Answer** with the query in a code block, the context to paste it in, a
    one-line explanation of each navigation step, and any assumption you made.

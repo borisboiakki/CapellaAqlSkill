@@ -56,8 +56,8 @@ Inside an architecture (`la` shown; `ctx` and `pa` follow the same pattern):
 
 | From `la::LogicalArchitecture` | Leads to |
 |---|---|
-| `ownedLogicalComponentPkg` | `la::LogicalComponentPkg` → `ownedLogicalComponents` (the root "Logical System" and the actors) |
-| `containedLogicalFunctionPkg` | `la::LogicalFunctionPkg` → `ownedLogicalFunctions` (the root function) |
+| `ownedLogicalComponentPkg` | `la::LogicalComponentPkg` → `ownedLogicalComponents`: the system component (IFE: "IFE System") and the actors; sub-components sit under the system component |
+| `containedLogicalFunctionPkg`* (stored in `ownedFunctionPkg`) | `la::LogicalFunctionPkg` → `ownedLogicalFunctions` (the root function) |
 | `containedCapabilityRealizationPkg` | capability realizations |
 | `ownedDataPkg`, `ownedInterfacePkg` | data model, interfaces |
 | `system` | the root component (derived) |
@@ -106,7 +106,7 @@ easiest way to navigate. `lookup.py class X` shows their formula.
 ### Exchanges
 | Feature | Meaning |
 |---|---|
-| `fa::FunctionalExchange.source` / `.target` | ⚠ usually a **port** (`FunctionOutputPort` / `FunctionInputPort`); the function is `source.eContainer()`. In OA, exchanges connect `OperationalActivity` elements directly (IFE: 249 port sources, 23 activity sources) |
+| `fa::FunctionalExchange.source` / `.target` | ⚠ usually a **port** (`FunctionOutputPort` / `FunctionInputPort`); the function is then `source.eContainer()`. In OA, exchanges connect `OperationalActivity` elements directly (IFE: 249 port sources, 23 activity sources). Layer-independent form: `if e.source.oclIsKindOf(fa::FunctionPort) then e.source.eContainer() else e.source endif` |
 | `fa::FunctionalExchange.sourceFunctionOutputPort`* / `targetFunctionInputPort`* | the ports, typed |
 | `fa::FunctionalExchange.exchangedItems` | `information::ExchangeItem`s |
 | `fa::FunctionalExchange.allocatingComponentExchanges`* | component exchanges carrying it |
@@ -147,6 +147,9 @@ Components are placed in diagrams through parts. `part.type` (or `part.abstractT
 - `allocated…` / `allocating…`, `realized…` / `realizing…`: the pair always goes in both directions.
   `X.allocatedFunctions` ↔ `F.allocationBlocks`, `LF.realizedSystemFunctions` ↔ `SF.realizingLogicalFunctions`.
 - `incoming…` / `outgoing…` on a *trace* (`incomingTraces`) are traceability links, not exchanges.
+- Exchanges *connected to* a function are `incoming` / `outgoing` (filter them with
+  `->filter(fa::FunctionalExchange)`); `ownedFunctionalExchanges` only tells where exchanges are stored.
+  `lookup.py path` lists both kinds of route: it checks types, not meaning.
 - Relations between elements are often model objects of their own (`fa::ComponentFunctionalAllocation`,
   `fa::FunctionRealization`, `capellacommon::TransfoLink`…). Prefer the derived feature that jumps over them.
 

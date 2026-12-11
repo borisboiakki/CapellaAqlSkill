@@ -8,7 +8,7 @@ Scans `code spans` and fenced code in markdown files and reports:
 Generated files (references/metamodel/) are skipped.
 
 Usage:
-    python check_docs.py [FILE.md ...]     (default: every hand-written reference + SKILL.md)
+    python check_docs.py [FILE.md ...]     (default: hand-written references, verification checks, SKILL.md)
 """
 from __future__ import annotations
 
@@ -73,7 +73,8 @@ def main() -> None:
     mm = load()
     feats = known_features(mm)
     files = [Path(p) for p in sys.argv[1:]] or \
-        [p for p in sorted((ROOT / "references").glob("*.md"))] + [ROOT / "SKILL.md"]
+        sorted((ROOT / "references").glob("*.md")) + sorted((ROOT / "verification").glob("*.md")) \
+        + [ROOT / "SKILL.md"]
     bad = 0
     for f in files:
         if not f.exists() or "metamodel" in f.parent.name:

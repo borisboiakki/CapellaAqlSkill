@@ -84,7 +84,10 @@ def cmd_class(mm: Metamodel, a) -> object:
 
 
 def cmd_search(mm: Metamodel, a) -> object:
-    rx = re.compile(a.pattern, re.I)
+    try:
+        rx = re.compile(a.pattern, re.I)
+    except re.error as e:
+        sys.exit(f"Invalid regular expression {a.pattern!r}: {e}")
     classes = [q for q, c in mm.classifiers.items()
                if rx.search(c["name"]) or rx.search(c.get("label", ""))]
     feats = [(q, f) for q, c in mm.classifiers.items() for f in c.get("features", [])
@@ -168,41 +171,44 @@ def cmd_path(mm: Metamodel, a) -> object:
     src, dst = one(mm, a.source), one(mm, a.target)
     results: list[tuple[list[tuple[str, dict]], str]] = []
     queue = deque([(src, [])])
-    best_depth: dict[str, int] = {src: 0}
-    while queue and len(results) < a.limit:
+    seen: set[str] = {src}  # BFS: the first visit of a type is the shortest
+    while queue:
         cur, chain = queue.popleft()
         if len(chain) >= a.depth:
             continue
         for _, f in mm.all_features(cur):
             if f["kind"] != "reference" or not mm.is_class(f["type"]):
                 continue
-            if not a.include_containment_parents and f["name"] in ("eContainer",):
-                continue
             new_chain = chain + [(cur, f)]
             k = compat(mm, f["type"], dst)
             if k == "exact" or (k == "filter" and f["type"] not in GENERIC):
                 results.append((new_chain, k))
-                if len(results) >= a.limit:
-                    break
                 if k == "exact":
                     continue
             nxt = f["type"]
-            d = len(new_chain)
-            if best_depth.get(nxt, 99) >= d and nxt not in GENERIC:
-                best_depth[nxt] = d
+            if nxt not in seen and nxt not in GENERIC:
+                seen.add(nxt)
                 queue.append((nxt, new_chain))
+    # Paths whose type is exactly right first, then those that only *may*
+    # reach the target (a ->filter is needed); shortest first in each group.
+    results.sort(key=lambda r: (r[1] != "exact", len(r[0])))
+    results = results[: a.limit]
     rows = []
     for chain, k in results:
         expr = "self" + "".join(f".{f['name']}" for _, f in chain)
         if k == "filter":
             expr += f"->filter({dst})"
-        rows.append({"aql": expr, "steps": [f"{c}.{f['name']}:{f['type']}" for c, f in chain],
+        rows.append({"aql": expr, "match": k,
+                     "steps": [f"{c}.{f['name']}:{f['type']}" for c, f in chain],
                      "derivedSteps": [f["name"] for _, f in chain if f.get("derived")]})
     if a.json:
         return rows
-    out = [f"navigation from {src} to {dst} (max {a.depth} steps, shortest first):"]
+    out = [f"navigation from {src} to {dst} (max {a.depth} steps):",
+           "  [exact] every value has the target type; [maybe] only some values can, so ->filter is needed.",
+           "  Neither says the path MEANS what was asked (owned* = stored in, not connected to):",
+           "  read each step's description with `lookup.py class` before using a path."]
     for r in rows:
-        out.append(f"  {r['aql']}")
+        out.append(f"  [{'exact' if r['match'] == 'exact' else 'maybe'}] {r['aql']}")
         out.append(f"      via {' / '.join(r['steps'])}")
     if not rows:
         out.append("  (none found: raise --depth, or go through a common container with eAllContents)")
@@ -229,23 +235,29 @@ def cmd_packages(mm: Metamodel, a) -> object:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--json", action="store_true")
-    ap.add_argument("--index", help="path to metamodel.json (default: ../data/metamodel.json)")
+    # --json and --index are accepted before or after the command.
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS,
+                        help="machine-readable output")
+    common.add_argument("--index", default=argparse.SUPPRESS,
+                        help="path to metamodel.json (default: ../data/metamodel.json)")
+    ap = argparse.ArgumentParser(description=__doc__, parents=[common],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.set_defaults(json=False, index=None)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    p = sp.add_parser("class"); p.add_argument("name"); p.add_argument("--short", action="store_true")
-    p = sp.add_parser("search"); p.add_argument("pattern")
-    p = sp.add_parser("feature"); p.add_argument("name")
-    p = sp.add_parser("subtypes"); p.add_argument("name")
-    p = sp.add_parser("refs"); p.add_argument("source"); p.add_argument("target")
-    p = sp.add_parser("path"); p.add_argument("source"); p.add_argument("target")
+
+    def sub(name: str):
+        return sp.add_parser(name, parents=[common])
+    p = sub("class"); p.add_argument("name"); p.add_argument("--short", action="store_true")
+    p = sub("search"); p.add_argument("pattern")
+    p = sub("feature"); p.add_argument("name")
+    p = sub("subtypes"); p.add_argument("name")
+    p = sub("refs"); p.add_argument("source"); p.add_argument("target")
+    p = sub("path"); p.add_argument("source"); p.add_argument("target")
     p.add_argument("--depth", type=int, default=3); p.add_argument("--limit", type=int, default=15)
-    p.add_argument("--include-containment-parents", action="store_true")
-    p = sp.add_parser("enum"); p.add_argument("name")
-    sp.add_parser("packages")
+    p = sub("enum"); p.add_argument("name")
+    sub("packages")
     a = ap.parse_args()
-    if not hasattr(a, "json"):
-        a.json = False
     mm = load(a.index)
     fn = globals()[f"cmd_{a.cmd}"]
     res = fn(mm, a)
