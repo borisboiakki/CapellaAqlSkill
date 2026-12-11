@@ -14,7 +14,7 @@ Write ✅, or ❌ with the value or error message you got, in the **Result** col
 In the markdown source, a `|` inside a query is written `\|`: if you copy from the raw file,
 remove the backslash (`select(c | c.actor)`).
 
-**Results (Capella 7.1.1, 2026-12-11): section A (P3-1 to P3-9) passed, all as expected.**
+**Results (Capella 7.1.1, 2026-12-11): sections A and B (P3-1 to P3-20) passed, all as expected.**
 
 ## A. Interpreter, model root selected
 
@@ -41,16 +41,16 @@ Select the element in the Project Explorer (expand the model tree), then paste t
 
 | # | Recipe | Selection | Query | Expected | Result |
 |---|---|---|---|---|---|
-| P3-10 | R17 Capabilities involving an actor | System Analysis → Structure: system actor **Passenger** | `aql:self.involvingCapabilities` | 9 capabilities: Provide Audio and Video Intercommunication Means, Provide Video Entertainment Services, Provide Video Gaming Services, Provide Wi-Fi Connectivity Service, Provide Satellite and Internal Telephony Services, Provide Moving-Map Services, Provide Audio Entertainment Services, Provide Personal Device Connectivity, Provide Access Management Control | |
-| P3-11 | R26 Direct sub-components | Logical Architecture → Structure → IFE System: **Seat TV** | `aql:self.subLogicalComponents` | Seat TV Interactions Manager, Seat TV Audio Video Player, Seat TV Services Manager | |
-| P3-12 | R27 All sub-components at any depth, and their functions | the same **Seat TV** | `aql:self->closure(c \| c.subLogicalComponents)->excluding(self)` | 5: the 3 above, then Seat TV Core Interactions Manager, Seat TV Airline-Specific Interactions Manager | |
-| P3-13 | R29 Functional exchanges between two components | Logical Architecture: **Seat TV Core Interactions Manager** (inside Seat TV → Seat TV Interactions Manager) | `aql:let b = self.eContainer(la::LogicalArchitecture).eAllContents(la::LogicalComponent)->select(c \| c.name = 'Media Server')->first() in self.allocatedFunctions.outgoing->filter(fa::FunctionalExchange)->select(x \| b.allocatedFunctions->includes(x.target.eContainer()))` | Media Content Request | |
-| P3-14 | R37 Functions realizing a function of the previous layer | System Analysis → System Functions: **Play Airline-Imposed Videos** | `aql:self.realizingLogicalFunctions` | Command Airline-Imposed Video Broadcast | |
-| P3-15 | R38 Capability realizations involving a component | Logical Architecture: logical actor **Passenger** | `aql:self.involvingCapabilityRealizations` | 3: Provide Audio and Video Intercommunication Means, Provide Video Entertainment Services, Provide Access Management Control | |
-| P3-16 | R40 Behaviour components deployed on a node | Physical Architecture: node **ASU Processor** | `aql:self.deployedPhysicalComponents` | 5: Applications Server, Aircraft-Specific Network Manager, Cabin Video Player, Core Aircraft Interface, Aircraft-Specific Aircraft Interface | |
-| P3-17 | R43 Physical components realizing a logical component | Logical Architecture: **Media Server** (inside Aircraft Front Servers) | `aql:self.realizingPhysicalComponents` | Media Server (the physical component) | |
-| P3-18 | R44 Functions and exchanges of a functional chain | Logical Architecture: functional chain **Start Playing VOD Movie** | `aql:self.involvedFunctions` | 9 functions, `Prepare Broadcasts` twice: Capture VOD Selections, Play Audio-Video Stream on Seat TV, Command VOD Session, Process VOD Movie Controls, Prepare Broadcasts, Broadcast Audio Video Stream, Watch Movie on Private Screen, Store Digital Media, Prepare Broadcasts | |
-| P3-19 | R47 States, modes and transitions of a state machine | Operational Analysis → Operational Entities → Aircraft: **Operational Entity State Machine** | `aql:self.eAllContents(capellacommon::StateTransition)->collect(t \| t.source.name + ' -> ' + t.target.name)` | 7 transitions: Initial -> Idle, Idle -> Boarding, Boarding -> Takeoff, Takeoff -> Cruising, Cruising -> Landing, Landing -> Disembarkation, Disembarkation -> Idle | |
+| P3-10 | R17 Capabilities involving an actor | System Analysis → Structure: system actor **Passenger** | `aql:self.involvingCapabilities` | 9 capabilities: Provide Audio and Video Intercommunication Means, Provide Video Entertainment Services, Provide Video Gaming Services, Provide Wi-Fi Connectivity Service, Provide Satellite and Internal Telephony Services, Provide Moving-Map Services, Provide Audio Entertainment Services, Provide Personal Device Connectivity, Provide Access Management Control | ✅ |
+| P3-11 | R26 Direct sub-components | Logical Architecture → Structure → IFE System: **Seat TV** | `aql:self.subLogicalComponents` | Seat TV Interactions Manager, Seat TV Audio Video Player, Seat TV Services Manager | ✅ |
+| P3-12 | R27 All sub-components at any depth, and their functions | the same **Seat TV** | `aql:self->closure(c \| c.subLogicalComponents)->excluding(self)` | 5: the 3 above, then Seat TV Core Interactions Manager, Seat TV Airline-Specific Interactions Manager | ✅ |
+| P3-13 | R29 Functional exchanges between two components | Logical Architecture: **Seat TV Core Interactions Manager** (inside Seat TV → Seat TV Interactions Manager) | `aql:let b = self.eContainer(la::LogicalArchitecture).eAllContents(la::LogicalComponent)->select(c \| c.name = 'Media Server')->first() in self.allocatedFunctions.outgoing->filter(fa::FunctionalExchange)->select(x \| b.allocatedFunctions->includes(x.target.eContainer()))` | Media Content Request | ✅ |
+| P3-14 | R37 Functions realizing a function of the previous layer | System Analysis → System Functions: **Play Airline-Imposed Videos** | `aql:self.realizingLogicalFunctions` | Command Airline-Imposed Video Broadcast | ✅ |
+| P3-15 | R38 Capability realizations involving a component | Logical Architecture: logical actor **Passenger** | `aql:self.involvingCapabilityRealizations` | 3: Provide Audio and Video Intercommunication Means, Provide Video Entertainment Services, Provide Access Management Control | ✅ |
+| P3-16 | R40 Behaviour components deployed on a node | Physical Architecture: node **ASU Processor** | `aql:self.deployedPhysicalComponents` | 5: Applications Server, Aircraft-Specific Network Manager, Cabin Video Player, Core Aircraft Interface, Aircraft-Specific Aircraft Interface | ✅ |
+| P3-17 | R43 Physical components realizing a logical component | Logical Architecture: **Media Server** (inside Aircraft Front Servers) | `aql:self.realizingPhysicalComponents` | Media Server (the physical component) | ✅ |
+| P3-18 | R44 Functions and exchanges of a functional chain | Logical Architecture: functional chain **Start Playing VOD Movie** | `aql:self.involvedFunctions` | 9 functions, `Prepare Broadcasts` twice: Capture VOD Selections, Play Audio-Video Stream on Seat TV, Command VOD Session, Process VOD Movie Controls, Prepare Broadcasts, Broadcast Audio Video Stream, Watch Movie on Private Screen, Store Digital Media, Prepare Broadcasts | ✅ |
+| P3-19 | R47 States, modes and transitions of a state machine | Operational Analysis → Operational Entities → Aircraft: **Operational Entity State Machine** | `aql:self.eAllContents(capellacommon::StateTransition)->collect(t \| t.source.name + ' -> ' + t.target.name)` | 7 transitions: Initial -> Idle, Idle -> Boarding, Boarding -> Takeoff, Takeoff -> Cruising, Cruising -> Landing, Landing -> Disembarkation, Disembarkation -> Idle | ✅ |
 
 ## C. Diagrams
 
@@ -58,7 +58,7 @@ Open the diagram **[LAB] IFE System - All Components, CEs** (Logical Architectur
 
 | # | Recipe | Selection | Query | Expected | Result |
 |---|---|---|---|---|---|
-| P3-20 | R25 Functions allocated to a component selected in a diagram | in the diagram, the box **Seat TV Core Interactions Manager** | `aql:self.target.type.allocatedFunctions` | 4: Retrieve VOD Movie Data, Start/Resume Service, Process VOD Movie Controls, Handle VOD Service Activation and Interruption | |
+| P3-20 | R25 Functions allocated to a component selected in a diagram | in the diagram, the box **Seat TV Core Interactions Manager** | `aql:self.target.type.allocatedFunctions` | 4: Retrieve VOD Movie Data, Start/Resume Service, Process VOD Movie Controls, Handle VOD Service Activation and Interruption | ✅ |
 | P3-21 | R53 Diagram title block: diagram name, element and its type | the diagram itself, in the Project Explorer (under IFE System); *observe* also in a title block cell if you have one | `aql:self.name + ' (' + self.target.name + ', ' + self.target.eClass().name + ')'` | `[LAB] IFE System - All Components, CEs (IFE System, LogicalComponent)` | |
 
 ## D. M2Doc
