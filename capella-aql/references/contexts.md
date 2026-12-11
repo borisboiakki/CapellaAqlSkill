@@ -42,8 +42,9 @@ the selection changes. The result is shown in the lower field.
   `self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)`
   from a model element, or the same expression on `self.target` from a diagram element
   (`eContainerOrSelf` works from a part as well).
-- Problems are reported in the view header ("1 warning detected") while a result is still
-  printed: `aql:not 1 = 2` shows `false` with one warning (checked in Capella 7.1.1; the runner
+- Problems are reported in the view header ("1 warning detected"), and an expression that
+  fails is not an error in the view: `aql:5 / 2.0` shows an empty result (type null) with one
+  warning. A result can even be printed: `aql:not 1 = 2` shows `false` with one warning (checked in Capella 7.1.1; the runner
   reports the same problem as a validation ERROR "Couldn't find the 'not(java.lang.Integer)'
   service"). Treat any warning as a wrong expression, not as a detail. An unknown type or feature
   often just gives an empty result.

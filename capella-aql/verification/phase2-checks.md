@@ -25,7 +25,7 @@ System**, open the Interpreter (*Window → Show View → Other… → Interpret
 | # | What it checks | Query | Expected | Result |
 |---|---|---|---|---|
 | P2-1 | `not` binds tighter than `=` | `aql:not 1 = 2` then `aql:not (1 = 2)` | first: an error ("Couldn't find the 'not(java.lang.Integer)' service") or a wrong value; second: `true`. *Observe* how the error is shown | ✅ first: `false` with "1 warning detected" in the header; second: `true`, no warning |
-| P2-2 | Integers and reals don't mix | `aql:5 / 2.0` then `aql:5.0 / 2.0` | first: error ("Couldn't find the 'divOp(…)' service") or empty; second: `2.5` | |
+| P2-2 | Integers and reals don't mix | `aql:5 / 2.0` then `aql:5.0 / 2.0` | first: error ("Couldn't find the 'divOp(…)' service") or empty; second: `2.5` | ✅ first: empty result (type null) with "1 warning detected"; second: `2.5`, no warning |
 | P2-3 | Syntax errors | `aql:"abc"` then `aql:true && true` | errors ("token recognition error"). *Observe*: is a result still shown? | |
 | P2-4 | Enumeration compared with a string | `aql:self.eAllContents(pa::PhysicalComponent)->select(c \| c.nature = 'NODE')->size()` | `0` without error (the silent trap) | |
 | P2-5 | Enumeration as text | `aql:self.eAllContents(pa::PhysicalComponent)->select(c \| c.nature.toString() = 'NODE')->size()` | `25` | |
