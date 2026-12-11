@@ -2,7 +2,7 @@
 
 An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)
 that helps LLM coding agents (Claude Code, opencode, …) write correct
-**AQL (Acceleo Query Language)** queries for **Eclipse Capella 7.0** models:
+**AQL (Acceleo Query Language)** queries for **Eclipse Capella 7.0 and 7.1** models:
 Sirius Interpreter, diagram filters and styles, semantic browser and M2Doc templates.
 
 The skill grounds the model in the real Capella metamodel, extracted from the
@@ -51,8 +51,10 @@ python3 check_docs.py
 ```
 
 Current index: Capella v7.0.1, 22 packages (+ 2 external Kitalpha classes),
-398 classes, 1057 features. All 313 Capella 7.0 models in the Capella
-repository's tests and samples pass `check_model_against_index.py`.
+398 classes, 1057 features. The Capella 7.1.1 metamodel is identical (same
+packages, namespace URIs, classes and features), so the index covers 7.0.x
+and 7.1.x. All 313 Capella 7.0/7.1 models in the tests and samples of both
+releases pass `check_model_against_index.py`.
 
 ## Roadmap
 

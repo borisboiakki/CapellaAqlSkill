@@ -1,6 +1,7 @@
 # Capella 7.0 metamodel for AQL: overview
 
 How Capella model elements are organised and named, for writing AQL queries.
+Valid for Capella 7.0.x and 7.1.x: the 7.1.1 metamodel is identical to 7.0.1.
 Everything here was checked against the Capella 7.0.1 Ecore files and the
 In-Flight Entertainment System (IFE) sample model. For any class or feature
 not listed here, **run `scripts/lookup.py`; never guess a name.**

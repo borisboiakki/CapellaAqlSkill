@@ -1,6 +1,6 @@
 ---
 name: capella-aql
-description: Write, explain and fix AQL (Acceleo Query Language) queries for Eclipse Capella 7.0 models, as used in the Sirius Interpreter view, diagram filters and styles, semantic browser queries and M2Doc document templates. Use whenever the user asks for an AQL / aql: expression, wants to query, count, filter or list Capella model elements (components, functions, exchanges, capabilities, chains, ports, requirements…), or has an AQL query that fails in Capella.
+description: Write, explain and fix AQL (Acceleo Query Language) queries for Eclipse Capella 7.0 and 7.1 models, as used in the Sirius Interpreter view, diagram filters and styles, semantic browser queries and M2Doc document templates. Use whenever the user asks for an AQL / aql: expression, wants to query, count, filter or list Capella model elements (components, functions, exchanges, capabilities, chains, ports, requirements…), or has an AQL query that fails in Capella.
 ---
 
 # Capella AQL
@@ -8,7 +8,7 @@ description: Write, explain and fix AQL (Acceleo Query Language) queries for Ecl
 AQL is the query language Capella uses everywhere a model expression is
 needed. Queries fail mostly because of **wrong metamodel names** (invented
 types or features) and **wrong context** (what `self` is). This skill
-grounds every query in the real Capella 7.0 metamodel.
+grounds every query in the real Capella 7.0 / 7.1 metamodel (identical in both).
 
 > Status: phase 1 (metamodel grounding). Syntax, services, contexts, recipes
 > and the query validator come in later phases (marked *planned* below).

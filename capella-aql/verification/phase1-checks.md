@@ -1,14 +1,15 @@
-# Phase 1 checks to run in Capella 7.0 on the IFE sample
+# Phase 1 checks to run in Capella 7.0 / 7.1 on the IFE sample
 
 These checks confirm the assumptions behind the metamodel reference. The
 expected results were computed from the IFE model shipped with Capella 7.0.1
-(`samples/In-Flight Entertainment System`). If your copy of IFE has been
+and 7.1.1 (`samples/In-Flight Entertainment System`; the two files differ only
+in their version comment). If your copy of IFE has been
 edited, the counts may differ slightly; what matters is that the query runs
 and returns a plausible result.
 
 ## How to run a query
 
-1. Open the IFE project in Capella 7.0.
+1. Open the IFE project in Capella 7.0 or 7.1.
 2. Open the interpreter: *Window → Show View → Other…*, type `Interpreter` in
    the filter box, select **Interpreter** and click *Open*.
 3. In the Capella Project Explorer (not in a diagram), select the model's top
