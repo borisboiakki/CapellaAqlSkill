@@ -39,19 +39,18 @@ import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
-import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.xmi.XMLResource;
-import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
 
 /**
  * Evaluates AQL expressions on a Capella model outside Capella, with the AQL engine Capella
- * ships (AQL 7.0.0) and the Capella metamodel loaded dynamically from its Ecore files.
+ * ships (AQL 7.0.0) and Capella's own model code and Java helpers (see {@link CapellaModel}), so
+ * derived features and EOperations are computed as in Capella.
  * <p>
- * Differences from Capella: derived features are computed from their metamodel definition
- * (see {@link DerivedFeatures}); Capella / Sirius Java services are not available;
- * {@code allInstances()} returns empty, as in the Capella Interpreter.
+ * Differences from Capella: Capella / Sirius Java services are not available; the REC/RPL
+ * derived features of the re package are not computed (reported); {@code allInstances()}
+ * returns empty, as in the Capella Interpreter.
  * <p>
- * Usage: {@code AqlRunner --ecores DIR --model FILE [--self-id ID] [--stats] EXPR... | -f FILE}
+ * Usage: {@code AqlRunner --capella-classes DIR --model FILE [--self-id ID] [--stats] EXPR... | -f FILE}
  * Output: one JSON object per expression, one per line.
  */
 public final class AqlRunner {
@@ -65,16 +64,17 @@ public final class AqlRunner {
 				"UTF-8"));
 		System.setErr(new java.io.PrintStream(new java.io.FileOutputStream(java.io.FileDescriptor.err), true,
 				"UTF-8"));
-		Path ecores = null;
+		Path capellaClasses = null;
 		Path model = null;
 		String selfId = null;
 		boolean stats = false;
 		boolean checkOpposites = false;
+		String dumpDerived = null;
 		List<String> expressions = new ArrayList<>();
 		for (int i = 0; i < args.length; i++) {
 			switch (args[i]) {
-				case "--ecores":
-					ecores = Paths.get(args[++i]);
+				case "--capella-classes":
+					capellaClasses = Paths.get(args[++i]);
 					break;
 				case "--model":
 					model = Paths.get(args[++i]);
@@ -84,6 +84,9 @@ public final class AqlRunner {
 					break;
 				case "--stats":
 					stats = true;
+					break;
+				case "--dump-derived":
+					dumpDerived = args[++i];
 					break;
 				case "--check-opposites":
 					checkOpposites = true;
@@ -99,47 +102,19 @@ public final class AqlRunner {
 					expressions.add(args[i]);
 			}
 		}
-		if (ecores == null || model == null) {
-			System.err.println("usage: AqlRunner --ecores DIR --model FILE [--self-id ID] [--stats] EXPR... | -f FILE");
+		if (capellaClasses == null || model == null) {
+			System.err.println("usage: AqlRunner --capella-classes DIR --model FILE [--self-id ID] [--stats] EXPR... | -f FILE");
 			System.exit(2);
 		}
 
-		ResourceSet rs = new ResourceSetImpl();
-		rs.getResourceFactoryRegistry().getExtensionToFactoryMap().put("*", new XMIResourceFactoryImpl());
-		// platform:/plugin/<plugin>/... -> <ecores>/<plugin>/...
-		rs.getURIConverter().getURIMap().put(URI.createURI("platform:/plugin/"),
-				URI.createFileURI(ecores.toAbsolutePath().toString() + File.separator));
-
-		List<EPackage> packages = new ArrayList<>();
-		List<Path> ecoreFiles;
-		try (Stream<Path> walk = Files.walk(ecores)) {
-			ecoreFiles = walk.filter(p -> p.toString().endsWith(".ecore")).sorted().collect(Collectors.toList());
-		}
-		for (Path p : ecoreFiles) {
-			Resource r = rs.getResource(URI.createFileURI(p.toAbsolutePath().toString()), true);
-			for (EObject root : r.getContents()) {
-				if (root instanceof EPackage) {
-					collect((EPackage) root, packages);
-				}
-			}
-		}
-		for (EPackage p : packages) {
-			rs.getPackageRegistry().put(p.getNsURI(), p);
-		}
-		DerivedFeatures.install(packages);
-		Operations.install(packages);
-
-		Map<Object, Object> options = new HashMap<>();
-		options.put(XMLResource.OPTION_RECORD_UNKNOWN_FEATURE, Boolean.TRUE);
-		Resource modelResource = rs.createResource(URI.createFileURI(model.toAbsolutePath().toString()));
-		modelResource.load(options);
+		CapellaModel capella = CapellaModel.load(capellaClasses, model);
+		Resource modelResource = capella.resource;
+		List<EPackage> packages = capella.packages;
 
 		List<EObject> all = new ArrayList<>();
 		for (Iterator<EObject> it = modelResource.getAllContents(); it.hasNext();) {
 			all.add(it.next());
 		}
-		DerivedFeatures.ModelIndex index = new DerivedFeatures.ModelIndex(all);
-		DerivedFeatures.setIndex(index);
 
 		if (modelResource.getContents().isEmpty()) {
 			System.err.println("The model file holds no element: " + model);
@@ -157,8 +132,7 @@ public final class AqlRunner {
 		// eInverse(): EMF's ECrossReferenceAdapter, which Capella's cross-referencer extends
 		// (CapellaECrossReferenceAdapter -> SiriusCrossReferenceAdapter): it also returns the container
 		// and references through features that have an opposite, derived ones included.
-		ECrossReferenceAdapter crossReferencer = new ECrossReferenceAdapter();
-		modelResource.eAdapters().add(crossReferencer);
+		ECrossReferenceAdapter crossReferencer = capella.crossReferencer;
 		IQueryEnvironment env = Query.newEnvironmentWithDefaultServices(crossReferencer::getInverseReferences,
 				Collections::emptySet);
 		for (EPackage p : packages) {
@@ -167,15 +141,16 @@ public final class AqlRunner {
 
 		if (stats) {
 			Map<String, Object> s = new LinkedHashMap<>();
-			s.put("ecoreFiles", ecoreFiles.size());
 			s.put("packages", packages.size());
 			s.put("modelElements", all.size());
 			s.put("self", render(self));
-			s.put("derivedFeatureDefinitions", DerivedFeatures.definitionStats());
-			s.put("unsupportedDerivedFeatures", DerivedFeatures.unsupportedDefinitions());
+			s.put("derivedFeatures", "computed by Capella's Java helpers (re::CatalogElement features excepted)");
 			System.out.println(Json.write(s));
 		}
 
+		if (dumpDerived != null) {
+			dumpDerived(all, Paths.get(dumpDerived));
+		}
 		if (checkOpposites) {
 			System.out.println(Json.write(checkOpposites(all)));
 		}
@@ -192,6 +167,53 @@ public final class AqlRunner {
 	 * Self-test: for every reference with an eOpposite where at least one side is derived, check
 	 * that v in o.f implies o in v.opposite, on every element of the model.
 	 */
+	/**
+	 * Maintainers: writes every derived, non-containment reference of every element as
+	 * "id TAB pkg::Class.feature TAB target ids (comma-separated, in order)", to compare with
+	 * an independent computation.
+	 */
+	private static void dumpDerived(List<EObject> all, Path out) throws IOException {
+		try (java.io.BufferedWriter w = Files.newBufferedWriter(out, java.nio.charset.StandardCharsets.UTF_8)) {
+			for (EObject o : all) {
+				EStructuralFeature idf = o.eClass().getEStructuralFeature("id");
+				if (idf == null) {
+					continue;
+				}
+				for (org.eclipse.emf.ecore.EReference r : o.eClass().getEAllReferences()) {
+					if (!r.isDerived() || r.isContainment()) {
+						continue;
+					}
+					Object v;
+					try {
+						v = o.eGet(r);
+					} catch (RuntimeException e) {
+						v = "ERROR " + e;
+					}
+					w.write(o.eGet(idf) + "\t" + qualifiedName(r) + "\t" + ids(v) + "\n");
+				}
+			}
+		}
+	}
+
+	static String ids(Object v) {
+		if (v instanceof String) {
+			return (String) v;
+		}
+		Collection<?> values = v instanceof Collection ? (Collection<?>) v
+				: v == null ? Collections.emptyList() : Collections.singletonList(v);
+		StringBuilder b = new StringBuilder();
+		for (Object t : values) {
+			EObject e = (EObject) t;
+			EStructuralFeature f = e.eClass().getEStructuralFeature("id");
+			Object id = f == null ? null : e.eGet(f);
+			if (b.length() > 0) {
+				b.append(',');
+			}
+			b.append(id != null ? id : e.eClass().getName());
+		}
+		return b.toString();
+	}
+
 	private static Map<String, Object> checkOpposites(List<EObject> all) {
 		Map<String, Integer> checked = new java.util.TreeMap<>();
 		Map<String, List<String>> mismatches = new java.util.TreeMap<>();
@@ -201,7 +223,7 @@ public final class AqlRunner {
 				if (opp == null || !(r.isDerived() || opp.isDerived())) {
 					continue;
 				}
-				String key = DerivedFeatures.qualifiedName(r) + " <-> " + opp.getName();
+				String key = qualifiedName(r) + " <-> " + opp.getName();
 				Object v = o.eGet(r);
 				Collection<?> values = v instanceof Collection ? (Collection<?>) v
 						: v == null ? Collections.emptyList() : Collections.singletonList(v);
@@ -238,11 +260,9 @@ public final class AqlRunner {
 		return root;
 	}
 
-	private static void collect(EPackage p, List<EPackage> out) {
-		out.add(p);
-		for (EPackage sub : p.getESubpackages()) {
-			collect(sub, out);
-		}
+	static String qualifiedName(EStructuralFeature f) {
+		return f.getEContainingClass().getEPackage().getName() + "::" + f.getEContainingClass().getName()
+				+ "." + f.getName();
 	}
 
 	static Map<String, Object> evaluate(String raw, EObject self, IQueryEnvironment env, QueryBuilderEngine builder,
@@ -250,7 +270,7 @@ public final class AqlRunner {
 		Map<String, Object> out = new LinkedHashMap<>();
 		out.put("expression", raw);
 		String expression = raw.startsWith("aql:") ? raw.substring(4) : raw;
-		DerivedFeatures.unsupportedUsed.clear();
+		CapellaModel.unsupportedUsed.clear();
 		try {
 			AstResult ast = builder.build(expression);
 			List<String> syntax = new ArrayList<>();
@@ -294,8 +314,8 @@ public final class AqlRunner {
 		} catch (RuntimeException e) {
 			out.put("error", e.getClass().getSimpleName() + ": " + e.getMessage());
 		}
-		if (!DerivedFeatures.unsupportedUsed.isEmpty()) {
-			out.put("unsupportedDerivedFeatures", new ArrayList<>(DerivedFeatures.unsupportedUsed));
+		if (!CapellaModel.unsupportedUsed.isEmpty()) {
+			out.put("unsupportedDerivedFeatures", new ArrayList<>(CapellaModel.unsupportedUsed));
 		}
 		return out;
 	}

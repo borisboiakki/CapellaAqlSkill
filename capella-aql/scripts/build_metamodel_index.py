@@ -274,8 +274,8 @@ def git_tag(root: Path) -> str | None:
 
 # Derived features that Capella computes with a Java helper (org.polarsys.capella.core.data.helpers)
 # differently from the VIATRA definition stored in the .ecore. The index shows Capella's behaviour,
-# written in AQL, and keeps the stored definition in "storedDerivation". The offline runner
-# implements the same helpers (tools/aql-runner/src/capella/aql/DerivedFeatures.java).
+# written in AQL, and keeps the stored definition in "storedDerivation". The offline runner runs
+# the helpers themselves, so each override can be checked against it (equal on every element).
 DERIVATION_OVERRIDES = {
     "cs::PhysicalLink.sourcePhysicalPort": "self.linkEnds->first()->filter(cs::PhysicalPort)->first()",
     "cs::PhysicalLink.targetPhysicalPort": "self.linkEnds->at(2)->filter(cs::PhysicalPort)->first()",

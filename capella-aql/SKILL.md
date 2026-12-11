@@ -65,7 +65,7 @@ version both releases ship.
      `->filter(SubType)` so it also passes the VSM and M2Doc validators (`aql-syntax.md` §7).
 
    Then check that the result is plausible. The first run downloads and
-   compiles the runner (about 18 MB, 10 s); see `tools/aql-runner/README.md`.
+   compiles the runner (about 15 MB, 20 s); see `tools/aql-runner/README.md`.
 6. **Answer** with the query in a code block (with the `aql:` prefix where the context needs it),
    where to paste it, a one-line explanation of each navigation step, any assumption you made,
    and whether you ran it (on which model, with which result).

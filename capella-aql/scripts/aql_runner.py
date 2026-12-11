@@ -2,7 +2,8 @@
 """Run and validate AQL queries on a Capella model, outside Capella.
 
 Uses the real AQL engine Capella 7.0 / 7.1 ships (AQL 7.0.0, compiled from its
-source) and the Capella metamodel loaded from its Ecore files. Every query is
+source) and Capella's own model code and Java helpers (compiled from the Capella
+7.1.1 sources), so derived features are computed as in Capella. Every query is
 first *validated* by AQL against the metamodel (unknown types and features are
 reported even when evaluation silently returns an empty result), then
 *evaluated* on the model.
@@ -15,14 +16,13 @@ Commands:
   run --model FILE.capella [--self-id ID] [--pretty] EXPR... | -f FILE
                               evaluate expressions ('aql:' prefix optional);
                               self defaults to the model's root element
-  info --model FILE.capella   loading statistics and derived-feature coverage
+  info --model FILE.capella   loading statistics
 
 Differences from Capella (see tools/aql-runner/README.md):
-  - derived features are computed from their metamodel definitions (409/415)
-    plus 3 ported Capella helpers; 3 remain unavailable and are reported;
+  - the 2 REC/RPL derived features of re::CatalogElement are not computed (reported);
   - Capella / Sirius Java services (diagram services) are not available;
   - allInstances() returns empty, as in the Capella Interpreter;
-  - eInverse() follows non-containment, non-derived references.
+  - eInverse() sees the .capella file only (no diagram elements).
 
 Cache: $CAPELLA_AQL_CACHE or ~/.cache/capella-aql
 """
@@ -43,14 +43,40 @@ CACHE = Path(os.environ.get("CAPELLA_AQL_CACHE", Path.home() / ".cache" / "capel
 
 CAPELLA_REPO = "https://github.com/eclipse-capella/capella"
 CAPELLA_TAG = "v7.1.1"  # metamodel identical to 7.0.x
-CAPELLA_ECORE_DIRS = [
-    "common/plugins/org.polarsys.capella.common.data.core.gen/model",
-    "common/plugins/org.polarsys.capella.common.data.behavior.gen/model",
-    "common/plugins/org.polarsys.capella.common.data.activity.gen/model",
-    "common/plugins/org.polarsys.capella.common.re.gen/model",
-    "common/plugins/org.polarsys.capella.common.libraries.gen/model",
-    "core/plugins/org.polarsys.capella.core.data.gen/model",
+# Capella's generated model code and Java helpers: derived features are computed by the same code
+# as in Capella (capella-src-<tag>/<dir>/<subdir>)
+CAPELLA_CODE = {  # plugin dir -> source folders compiled whole
+    "core/plugins/org.polarsys.capella.core.data.gen": ["generated"],
+    "common/plugins/org.polarsys.capella.common.data.core.gen": ["generated", "src"],
+    "common/plugins/org.polarsys.capella.common.data.activity.gen": ["generated"],
+    "common/plugins/org.polarsys.capella.common.data.behavior.gen": ["generated"],
+    "common/plugins/org.polarsys.capella.common.re.gen": ["generated", "src"],
+    "common/plugins/org.polarsys.capella.common.libraries.gen": ["generated", "src"],
+    "core/plugins/org.polarsys.capella.core.data.helpers": ["src"],
+    "common/plugins/org.polarsys.capella.common.data.helpers": ["src"],
+    "common/plugins/org.polarsys.capella.common.model.helpers": ["src"],
+}
+CAPELLA_FILES = [  # single files or packages taken from other plugins
+    "common/plugins/org.polarsys.capella.common.helpers/src/org/polarsys/capella/common/helpers/cache",
+    "common/plugins/org.polarsys.capella.common.model/src/org/polarsys/capella/common/model/label",
+    "common/plugins/org.polarsys.capella.common.model/src/org/polarsys/capella/common/bundle/FeatureHelper.java",
+    "common/plugins/org.polarsys.capella.common.model/src/org/polarsys/capella/common/lib/IdGenerator.java",
+    "legacy/plugins/org.polarsys.capella.common.mdsofa.common/src/org/polarsys/capella/common/mdsofa/common/constant/ICommonConstants.java",
+    "legacy/plugins/org.polarsys.capella.common.mdsofa.common/src/org/polarsys/capella/common/mdsofa/common/helper/EcoreHelper.java",
 ]
+CAPELLA_EXCLUDE = [  # Eclipse-platform glue, replaced by tools/aql-runner/capella-stubs or unused
+    "org/polarsys/capella/common/model/helpers/internal/CapellaHelperAdapterFactory.java",
+    "org/polarsys/capella/common/re/ReIdHandler.java",
+    "org/polarsys/capella/common/libraries/LibraryIdHandler.java",
+    "org/polarsys/kitalpha/emde/model/ExtensionValidationHelper.java",
+    "org/polarsys/kitalpha/emde/xmi/Activator.java",
+]
+KITALPHA_REPO = "https://github.com/eclipse-kitalpha/kitalpha"
+KITALPHA_TAG = "v7.0.1"  # the Kitalpha release in Capella 7.0 / 7.1's target platform
+KITALPHA_CODE = {
+    "emde/plugins/org.polarsys.kitalpha.emde.model": ["generated", "src"],
+    "emde/plugins/org.polarsys.kitalpha.emde.xmi": ["src"],
+}
 ACCELEO_REPO = "https://github.com/eclipse-acceleo/acceleo"
 ACCELEO_TAG = "3.7.15"  # AQL 7.0.0, the version in Capella's target platform
 ACCELEO_DIRS = [
@@ -93,9 +119,12 @@ def setup(force: bool = False) -> None:
     if force:
         shutil.rmtree(CACHE, ignore_errors=True)
     CACHE.mkdir(parents=True, exist_ok=True)
-    capella = CACHE / f"capella-{CAPELLA_TAG}"
+    capella = CACHE / f"capella-src-{CAPELLA_TAG}"
+    kitalpha = CACHE / f"kitalpha-{KITALPHA_TAG}"
     acceleo = CACHE / f"acceleo-{ACCELEO_TAG}"
-    sparse_clone(CAPELLA_REPO, CAPELLA_TAG, CAPELLA_ECORE_DIRS, capella)
+    capella_dirs = sorted(set(CAPELLA_CODE) | {"/".join(f.split("/")[:3]) for f in CAPELLA_FILES})
+    sparse_clone(CAPELLA_REPO, CAPELLA_TAG, capella_dirs, capella)
+    sparse_clone(KITALPHA_REPO, KITALPHA_TAG, list(KITALPHA_CODE), kitalpha)
     sparse_clone(ACCELEO_REPO, ACCELEO_TAG, ACCELEO_DIRS, acceleo)
 
     lib = CACHE / "lib"
@@ -106,14 +135,20 @@ def setup(force: bool = False) -> None:
             log(f"downloading {jar.name}…")
             urllib.request.urlretrieve(f"{MAVEN}/{group}/{artifact}/{version}/{jar.name}", jar)
 
-    # Ecore layout: <ecores>/<plugin>/model/*.ecore, so relative and platform:/plugin/ references resolve
-    ecores = CACHE / "ecores"
-    shutil.rmtree(ecores, ignore_errors=True)
-    for d in CAPELLA_ECORE_DIRS:
-        plugin = d.split("/")[2]
-        shutil.copytree(capella / d, ecores / plugin / "model")
-    (ecores / "org.polarsys.kitalpha.emde" / "model").mkdir(parents=True)
-    shutil.copy(RUNNER_SRC / "emde" / "eMDE.ecore", ecores / "org.polarsys.kitalpha.emde" / "model")
+    capella_classes = CACHE / "capella-classes"
+    if not (capella_classes / "org").exists():
+        log("compiling the Capella model code and helpers…")
+        sources = []
+        for root, code in ((capella, CAPELLA_CODE), (kitalpha, KITALPHA_CODE)):
+            for plugin, folders in code.items():
+                for folder in folders:
+                    sources += (root / plugin / folder).rglob("*.java")
+        for f in CAPELLA_FILES:
+            p = capella / f
+            sources += p.rglob("*.java") if p.is_dir() else [p]
+        sources += (RUNNER_SRC / "capella-stubs").rglob("*.java")
+        sources = [str(p) for p in sources if not any(p.as_posix().endswith(x) for x in CAPELLA_EXCLUDE)]
+        javac(sources, capella_classes, [lib / "*"])
 
     aql_classes = CACHE / "aql-classes"
     if not (aql_classes / "org").exists():
@@ -147,20 +182,22 @@ def compile_runner() -> None:
     if stamp.exists() and stamp.stat().st_mtime >= newest:
         return
     shutil.rmtree(out, ignore_errors=True)
-    javac([str(p) for p in sources], out, [CACHE / "aql-classes", CACHE / "lib" / "*"])
+    javac([str(p) for p in sources], out, [CACHE / "aql-classes", CACHE / "capella-classes", CACHE / "lib" / "*"])
     stamp.touch()
 
 
 def ensure_ready() -> None:
-    if not (CACHE / "aql-classes" / "org").exists() or not (CACHE / "ecores").exists():
+    if not (CACHE / "aql-classes" / "org").exists() or not (CACHE / "capella-classes" / "org").exists():
         setup()
     else:
         compile_runner()
 
 
 def java(args: list[str]) -> list[dict]:
-    cp = os.pathsep.join(str(p) for p in (CACHE / "runner-classes", CACHE / "aql-classes", CACHE / "lib" / "*"))
-    proc = subprocess.run(["java", "-cp", cp, "capella.aql.AqlRunner", "--ecores", str(CACHE / "ecores"), *args],
+    cp = os.pathsep.join(str(p) for p in (CACHE / "runner-classes", CACHE / "aql-classes", CACHE / "capella-classes",
+                                          CACHE / "lib" / "*"))
+    proc = subprocess.run(["java", "-cp", cp, "capella.aql.AqlRunner", "--capella-classes", str(CACHE / "capella-classes"),
+                           *args],
                           capture_output=True, text=True, encoding="utf-8")
     if proc.returncode != 0:
         sys.exit(proc.stderr.strip() or f"runner failed ({proc.returncode})")
