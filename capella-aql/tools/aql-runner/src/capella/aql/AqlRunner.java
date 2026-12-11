@@ -249,7 +249,7 @@ public final class AqlRunner {
 				if (syntax.isEmpty()) {
 					syntax.add(ast.getDiagnostic().getMessage());
 				}
-				out.put("syntaxErrors", syntax);
+				out.put("syntaxErrors", dedupe(syntax));
 			}
 			Map<String, Set<IType>> types = new HashMap<>();
 			Set<IType> selfTypes = new LinkedHashSet<>();
@@ -261,7 +261,7 @@ public final class AqlRunner {
 				messages.add(m.getLevel() + ": " + m.getMessage());
 			}
 			if (!messages.isEmpty()) {
-				out.put("validation", messages);
+				out.put("validation", dedupe(messages));
 			}
 			Map<String, Object> vars = new HashMap<>();
 			vars.put("self", self);
@@ -277,13 +277,26 @@ public final class AqlRunner {
 				for (Diagnostic d : result.getDiagnostic().getChildren()) {
 					diags.add(d.getMessage());
 				}
-				out.put("evaluationDiagnostics", diags);
+				out.put("evaluationDiagnostics", dedupe(diags));
 			}
 		} catch (RuntimeException e) {
 			out.put("error", e.getClass().getSimpleName() + ": " + e.getMessage());
 		}
 		if (!DerivedFeatures.unsupportedUsed.isEmpty()) {
 			out.put("unsupportedDerivedFeatures", new ArrayList<>(DerivedFeatures.unsupportedUsed));
+		}
+		return out;
+	}
+
+	/** Removes repeated messages (one per collection element), keeping the count. */
+	static List<String> dedupe(List<String> messages) {
+		Map<String, Integer> counts = new LinkedHashMap<>();
+		for (String m : messages) {
+			counts.merge(m, 1, Integer::sum);
+		}
+		List<String> out = new ArrayList<>();
+		for (Map.Entry<String, Integer> e : counts.entrySet()) {
+			out.add(e.getValue() > 1 ? e.getKey() + " (x" + e.getValue() + ")" : e.getKey());
 		}
 		return out;
 	}

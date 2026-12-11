@@ -73,7 +73,7 @@ an architecture, a package or a component).
 `la::LogicalComponent.allInstances()->size()` returns `0` on IFE (23 expected).
 To start from any element, climb to the root first, e.g.
 `self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)`
-(checked offline with AQL 7.0.0; Capella check P2-1 in `verification/phase2-checks.md`).
+(checked offline with AQL 7.0.0; Capella check P2-14 in `verification/phase2-checks.md`).
 
 ## 3. Key navigation features (verified in Capella 7.0.1)
 
@@ -166,7 +166,8 @@ Components are placed in diagrams through parts. `part.type` (or `part.abstractT
 
 - **Diagram elements** (Sirius `DDiagram`, `DNode`, `DNodeContainer`, `DEdge`…). **Verified:** when the
   selection is in a diagram, `self` is the graphical element (e.g. `diagram::DNodeContainer`) and the
-  model element is `self.target` (`aql:self.target.name` → the component's name). See `contexts.md`.
+  model element is `self.target` (`aql:self.target.name` → the component's name). For a component box in an
+  architecture diagram, `self.target` is the `cs::Part`; the component is `self.target.type`. See `contexts.md`.
 - **Viewpoint extensions** (Requirements VP, Property Values VP, mass/performance VPs…), stored under `ownedExtensions`.
 - **Services** beyond the metamodel: standard AQL services (`aql-syntax.md`, `aql-services-reference.md`),
   Capella Java services and `capella:` queries (`contexts.md` §4–5), M2Doc services (`m2doc-services.md`).

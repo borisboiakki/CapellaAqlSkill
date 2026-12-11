@@ -8,7 +8,7 @@ Project Explorer.
 | Context | Prefix | `self` | Other variables | Capella Java services | Details |
 |---|---|---|---|---|---|
 | Interpreter view, element selected in the Project Explorer | `aql:` | the model element | — | yes (§5) | §1 |
-| Interpreter view, element selected in a diagram | `aql:` | the **diagram element** (`diagram::DNodeContainer`, `DNode`, `DEdge`, …); model element = `self.target` | — | yes | §1 |
+| Interpreter view, element selected in a diagram | `aql:` | the **diagram element** (`diagram::DNodeContainer`, `DNode`, `DEdge`, …); model element = `self.target`, which is a **`cs::Part`** for a component box in an architecture diagram (component = `self.target.type`) | — | yes | §1 |
 | Diagram title block cell (Content) | `aql:`, `feature:`, `capella:` | diagram title block: the diagram descriptor (`viewpoint::DRepresentationDescriptor`), model element = `self.target`; element title block: the referenced model element | — | yes | §3 |
 | Diagram definitions (VSM / `.odesign`): mappings, styles, labels, filters | `aql:` | usually the model element (the mapping's target) | `view`, `container`, `containerView`, `diagram`, `sourceView`, `targetView`, … | yes | §2 |
 | Semantic browser | none (Java) | — | — | — | §4 |
@@ -26,13 +26,22 @@ the selection changes. The result is shown in the lower field.
 - **Diagram selection**: `self` is the Sirius view element, not the model element. Use
   `self.target`. Checked in Capella 7.1.1 on IFE: selecting the component "Seat TV Core
   Interactions Manager" in an architecture diagram gives `self` = a `diagram::DNodeContainer`
-  and `self.target.name` = `'Seat TV Core Interactions Manager'`. Most useful view features:
-  `target`, `name` (the displayed label), `eContainer()` (the parent view),
+  and `self.target.name` = `'Seat TV Core Interactions Manager'`.
+- **Component boxes show parts.** In LAB, PAB and EAB diagrams (and for actors in SAB) a component
+  box represents the `cs::Part` that uses the component, not the component (the diagram mappings
+  have domain class `Part`); in OAB, entity boxes are the entities themselves. In IFE's
+  "[LAB] IFE System - All Components, CEs" all 23 boxes target parts (read from the sample `.aird`).
+  The part has the component's name, so `self.target.name` hides it. Use `self.target.type` for the
+  component (`self.target.type.allocatedFunctions`), or `self.target.getComponentType()` in Capella.
+- Other view features: `name` (the displayed label), `eContainer()` (the parent view),
   `self.eContainerOrSelf(diagram::DDiagram)` (the diagram). An edge (`diagram::DEdge`) has
-  `sourceNode` and `targetNode`.
+  `sourceNode` and `targetNode` (views; for a component exchange they are the port views, and
+  `self.sourceNode.target` is a `fa::ComponentPort`). The diagram background is the
+  `diagram::DSemanticDiagram`; its `target` is the element the diagram was created on.
 - **`allInstances()` returns an empty result** here (checked: `0`). Start from a root instead:
   `self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)`
-  from a model element, or the same expression on `self.target` from a diagram element.
+  from a model element, or the same expression on `self.target` from a diagram element
+  (`eContainerOrSelf` works from a part as well).
 - Errors are listed under the result: read them, since a result can still be printed after a
   syntax error. An unknown type or feature often just gives an empty result.
 - The `capella:` prefix (semantic browser queries, §4), `feature:name` and `var:self` also work here.

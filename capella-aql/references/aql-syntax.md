@@ -174,8 +174,22 @@ if self.name.startsWith('In') then 'yes' else 'no' endif
 | `xs->filter(T)` | keep the elements of type `T` (and subtypes); also narrows the static type |
 | `x.eClass().name` | the class name of `x`, e.g. `'LogicalComponent'` |
 
-Casting is never needed: AQL navigates any feature that exists on the actual object. `oclAsType`
-fails when the object is not of that type. `null.oclIsKindOf(T)` is false (`null` conforms to no type).
+**Evaluation** never needs a cast: AQL reads any feature that exists on the actual object.
+**Validation** (the VSM and M2Doc editors, `aql_runner.py`) works on declared types, and some
+Capella references are declared with an abstract supertype: `cs::Part.type` is a
+`capellacore::Type`, `fa::ComponentExchange.source` an `modellingcore::InformationsExchanger`.
+`part.type.allocatedFunctions` then evaluates correctly but is reported as an ERROR
+("Feature allocatedFunctions not found in EClass Type"). Narrow the type to make the expression
+valid everywhere:
+
+```aql
+self.eAllContents(cs::Part)->select(p | p.name = 'Seat TV Core Interactions Manager').type->filter(cs::Component).allocatedFunctions.name
+self.eAllContents(cs::Part)->select(p | p.name = 'Seat TV Core Interactions Manager')->first().type.oclAsType(cs::Component).allocatedFunctions.name
+```
+
+IFE: the 4 functions allocated to that component, both times. `oclAsType(T)` fails at evaluation
+when the object is not a `T`; `->filter(T)` drops it instead, so prefer `filter`.
+`null.oclIsKindOf(T)` is false (`null` conforms to no type).
 
 ```aql
 self.eAllContents(la::LogicalComponent)->first().oclIsKindOf(cs::Component)
@@ -322,7 +336,8 @@ component); `ownedLogicalComponents`.
 ## 14. Checklist before giving a query
 
 1. Every type is `package::Class` with the declaring package's short name (`lookup.py class`).
-2. Every feature exists on the static type at that point (`lookup.py class` lists inherited ones).
+2. Every feature exists on the static type at that point (`lookup.py class` lists inherited ones);
+   narrow with `->filter(T)` where a reference is declared with an abstract supertype (§7).
 3. Collection services use `->`; `.` is only for features and per-element services.
 4. Lambdas name their variable; nested lambdas use different names.
 5. Single quotes; `and`/`or`/`not`; `not (a = b)`; `if … then … else … endif`.

@@ -20,7 +20,8 @@ version both releases ship.
 1. **Pin down the context** (`references/contexts.md`). Where will the query run, and what is
    `self` there?
    - Interpreter view, element selected in the Project Explorer: `self` = the model element (`aql:` prefix).
-   - Interpreter view, element selected **in a diagram**: `self` = the diagram element; use `self.target`.
+   - Interpreter view, element selected **in a diagram**: `self` = the diagram element; use `self.target`
+     (a component box in an architecture diagram targets a `cs::Part`: the component is `self.target.type`).
    - Diagram title block: `self` = the diagram descriptor; `self.target` = the diagram's element.
    - Diagram definitions (`.odesign`): `self` = the model element, plus variables (`view`, `container`, `diagram`, …).
    - M2Doc template: `{m:expression}`, no `aql:` prefix, only the template's declared variables.
@@ -54,9 +55,15 @@ version both releases ship.
 5. **Run the query** when Java 11+ is available and you have a `.capella` file (the user's, or
    Capella's IFE sample): `python3 scripts/aql_runner.py run --model FILE.capella --pretty "EXPR"`.
    It parses, validates and evaluates with AQL 7.0.0 on the real metamodel, with `self` = the
-   model root (`--self-id ID` for another element). Fix every syntax and validation error,
-   except "Couldn't find the '…' service" for a Capella Java service (`contexts.md` §5), which
-   only exists inside Capella. Check that the result is plausible. The first run downloads and
+   model root (`--self-id ID` for another element). Fix every syntax error, validation ERROR and
+   any message containing "not found" (a misspelled feature on a collection is only an INFO
+   "Empty collection: Feature … not found"), with two exceptions:
+   - "Couldn't find the '…' service" for a Capella Java service (`contexts.md` §5), which only
+     exists inside Capella;
+   - "Feature f not found in EClass T" where `T` is an abstract declared type and the result is
+     right: valid at run time, but narrow with `->filter(SubType)` (`aql-syntax.md` §7).
+
+   Then check that the result is plausible. The first run downloads and
    compiles the runner (about 18 MB, 10 s); see `tools/aql-runner/README.md`.
 6. **Answer** with the query in a code block (with the `aql:` prefix where the context needs it),
    where to paste it, a one-line explanation of each navigation step, any assumption you made,

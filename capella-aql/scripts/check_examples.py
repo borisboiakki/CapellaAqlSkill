@@ -3,8 +3,9 @@
 
 Every fenced block whose info string is ``aql`` holds one expression per line. Each expression is
 run with the offline runner (scripts/aql_runner.py, needs Java 11+) on a Capella model, with
-``self`` = the model's SystemEngineering element, and must give no syntax error and no validation
-ERROR. ``aql-wrong`` blocks (documented mistakes) and other blocks are not checked.
+``self`` = the model's SystemEngineering element, and must give no syntax error, no validation
+ERROR and no "not found" message (an unknown feature on a collection is only reported as INFO).
+``aql-wrong`` blocks (documented mistakes) and other blocks are not checked.
 
 Usage: check_examples.py --model "In-Flight Entertainment System.capella" [FILE.md ...]
 Default files: references/*.md and verification/*.md. Exit code 1 if an example fails.
@@ -66,7 +67,9 @@ def main():
     failures = 0
     for (f, n, expr), r in zip(examples, results):
         problems = list(r.get("syntaxErrors") or [])
-        problems += [v for v in (r.get("validation") or []) if v.startswith("ERROR")]
+        # a misspelled feature on a collection is only an INFO ("Empty collection: Feature x not found")
+        problems += [v for v in (r.get("validation") or [])
+                     if v.startswith("ERROR") or "not found" in v or "Couldn't find" in v]
         if r.get("error"):
             problems.append(r["error"])
         if problems:
