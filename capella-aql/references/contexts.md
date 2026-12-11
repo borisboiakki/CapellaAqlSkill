@@ -32,7 +32,8 @@ the selection changes. The result is shown in the lower field.
 - **Component boxes show parts.** In LAB, PAB and EAB diagrams (and for actors in SAB) a component
   box represents the `cs::Part` that uses the component, not the component (the diagram mappings
   have domain class `Part`); in OAB, entity boxes are the entities themselves. In IFE's
-  "[LAB] IFE System - All Components, CEs" all 23 boxes target parts (read from the sample `.aird`).
+  "[LAB] IFE System - All Components, CEs" all 23 boxes target parts (read from the sample `.aird`,
+  and checked in Capella 7.1.1: `self.target.eClass().name` = `Part` on a component box).
   The part has the component's name, so `self.target.name` hides it. Use `self.target.type` for the
   component (`self.target.type.allocatedFunctions`), or `self.target.getComponentType()` in Capella.
 - Other view features: `name` (the displayed label), `eContainer()` (the parent view),

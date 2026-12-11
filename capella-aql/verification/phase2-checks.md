@@ -58,11 +58,11 @@ Open **[LAB] IFE System - All Components, CEs** (as in phase 1 check 10).
 
 | # | Select | Query | Expected | Result |
 |---|---|---|---|---|
-| P2-18 | the box **Seat TV Core Interactions Manager** | `aql:self.target.eClass().name` | `Part` (boxes in a LAB represent parts) | |
-| P2-19 | same | `aql:self.target.type.name` then `aql:self.target.type.allocatedFunctions.name` | `Seat TV Core Interactions Manager`, then the 4 functions of P2-13 | |
-| P2-20 | same | `aql:self.target.getComponentType().name` | `Seat TV Core Interactions Manager` (Capella service; an error would mean services are unavailable, compare with P2-11) | |
-| P2-21 | the diagram background (click an empty area) | `aql:self.eClass().name`, then `aql:self.target.name`, then `aql:self.description.name` | `DSemanticDiagram`, `IFE System`, `Logical Architecture Blank` | |
-| P2-22 | the edge **Audio-Video Streams** (from Aircraft Interface) | `aql:self.eClass().name`, then `aql:self.target.eClass().name`, then `aql:self.sourceNode.target.eContainer().name` | `DEdge`, `ComponentExchange`, `Aircraft Interface` | |
+| P2-18 | the box **Seat TV Core Interactions Manager** | `aql:self.target.eClass().name` | `Part` (boxes in a LAB represent parts) |✅ |
+| P2-19 | same | `aql:self.target.type.name` then `aql:self.target.type.allocatedFunctions.name` | `Seat TV Core Interactions Manager`, then the 4 functions of P2-13 |✅ |
+| P2-20 | same | `aql:self.target.getComponentType().name` | `Seat TV Core Interactions Manager` (Capella service; an error would mean services are unavailable, compare with P2-11) |✅ |
+| P2-21 | the diagram background (click an empty area) | `aql:self.eClass().name`, then `aql:self.target.name`, then `aql:self.description.name` | `DSemanticDiagram`, `IFE System`, `Logical Architecture Blank` |✅ |
+| P2-22 | the edge **Audio-Video Streams** (from Aircraft Interface) | `aql:self.eClass().name`, then `aql:self.target.eClass().name`, then `aql:self.sourceNode.target.eContainer().name` | `DEdge`, `ComponentExchange`, `Aircraft Interface` |✅ |
 
 ## D. Diagram title block (optional, modifies the diagram)
 
