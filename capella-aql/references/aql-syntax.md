@@ -257,7 +257,7 @@ start at **1**.
 - There is **no `->max()` or `->min()`** on collections (only `3.max(5)` on two numbers). Use
   `->sortedBy(x | x)->last()` / `->first()`.
 - `sep` returns a **sequence** (elements and separators): the Capella Interpreter shows
-  `->sep(', ')` on 4 names as a list of 7 items (checked in 7.1.1). For one String, add
+  `->sep(', ')` on 4 names as a list of 7 items (checked in 7.1.1). For one String (checked: one line), add
   `->toString()` (with `->`: `.toString()` would convert each item):
   `….name->sep(', ')->toString()` → `'Passenger, Cabin Crew, Aircraft, Ground Operator'`.
   Do this whenever one line of text is wanted (labels, title blocks, comparisons).
