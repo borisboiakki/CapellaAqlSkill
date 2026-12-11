@@ -38,7 +38,7 @@ Inherits features from: `capellacore::CapellaElement` (10), `modellingcore::Trac
 
 | feature | type | mult | notes | description |
 |---|---|---|---|---|
-| `allocatorConfigurationItems` | `epbs::ConfigurationItem` | * | derived; opposite `ConfigurationItem.allocatedPhysicalArtifacts` |  |
+| `allocatorConfigurationItems` | `epbs::ConfigurationItem` | * | derived: `self.incomingTraces.sourceElement`; opposite `ConfigurationItem.allocatedPhysicalArtifacts` |  |
 
 ## `cs::AbstractPhysicalLinkEnd` (abstract)
 End of a physical link
@@ -330,8 +330,8 @@ Inherits features from: `cs::AbstractPhysicalArtifact` (1), `fa::ComponentExchan
 | `ownedPhysicalLinkEnds` | `cs::PhysicalLinkEnd` | * | contained | the physical link endpoints involved in this link A connector consists of at least two connector ends, each r… |
 | `ownedPhysicalLinkRealizations` | `cs::PhysicalLinkRealization` | * | contained |  |
 | `categories` | `cs::PhysicalLinkCategory` | * | derived: `links` |  |
-| `sourcePhysicalPort` | `cs::PhysicalPort` | 0..1 | derived: `Unable to match on a positional criteria linkEnds[0]` |  |
-| `targetPhysicalPort` | `cs::PhysicalPort` | 0..1 | derived: `Unable to match on a positional criteria linkEnds[1]` |  |
+| `sourcePhysicalPort` | `cs::PhysicalPort` | 0..1 | derived: `self.linkEnds->first()->filter(cs::PhysicalPort)->first()` |  |
+| `targetPhysicalPort` | `cs::PhysicalPort` | 0..1 | derived: `self.linkEnds->at(2)->filter(cs::PhysicalPort)->first()` |  |
 | `realizedPhysicalLinks` | `cs::PhysicalLink` | * | derived |  |
 | `realizingPhysicalLinks` | `cs::PhysicalLink` | * | derived |  |
 

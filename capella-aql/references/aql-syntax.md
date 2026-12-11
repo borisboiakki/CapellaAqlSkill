@@ -321,8 +321,9 @@ the result is `'oWorld'` (1-based start index).
   is empty, use the stored feature `eInverse('abstractType')`. Better: use the derived opposite
   feature when `lookup.py` shows one (e.g. `representingParts` instead of `eInverse(cs::Part)`).
 - So `x.eInverse(la::LogicalComponent)` includes the parent component of `x`. Filter by a precise
-  type, and don't count `eInverse()`: in Capella it may also return diagram elements pointing at `x`
-  (to be confirmed by verification check P2-9).
+  type, and don't count `eInverse()`: in Capella it **also returns diagram elements** pointing at
+  `x` (checked in 7.1.1: on IFE's Media Server, `DNode`, `DNodeContainer`, `DEdge` and
+  `DAnnotation` on top of the model elements). `eInverse(T)` with a model type excludes them.
 
 ```aql
 self.eAllContents(la::LogicalComponent)->first().eContainer(la::LogicalArchitecture).name

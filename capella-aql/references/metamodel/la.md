@@ -80,8 +80,8 @@ Inherits features from: `cs::Component` (20), `capellacommon::CapabilityRealizat
 | `ownedLogicalComponentPkgs` | `la::LogicalComponentPkg` | * | contained | logical component packages contained in this logical component |
 | `subLogicalComponents` | `la::LogicalComponent` | * | derived: `ownedPartitions.type` | (automatically computed) the children components of this logical component |
 | `allocatedLogicalFunctions` | `la::LogicalFunction` | * | derived: `allocatedFunctions`; opposite `LogicalFunction.allocatingLogicalComponents` |  |
-| `realizedSystemComponents` | `ctx::SystemComponent` | * | derived: `realizedComponents` | System Components that are realized by this Logical Component |
-| `realizingPhysicalComponents` | `pa::PhysicalComponent` | * | derived: `allocatingComponents`; opposite `PhysicalComponent.realizedLogicalComponents` | Physical Components that realize this Logical Component |
+| `realizedSystemComponents` | `ctx::SystemComponent` | * | derived: `self.realizedComponents->filter(ctx::SystemComponent)` | System Components that are realized by this Logical Component |
+| `realizingPhysicalComponents` | `pa::PhysicalComponent` | * | derived: `self.realizingComponents->filter(pa::PhysicalComponent)`; opposite `PhysicalComponent.realizedLogicalComponents` | Physical Components that realize this Logical Component |
 
 ## `la::LogicalComponentPkg`
 a package containing logical components

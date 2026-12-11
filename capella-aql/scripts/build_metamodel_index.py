@@ -271,6 +271,39 @@ def git_tag(root: Path) -> str | None:
         return None
 
 
+
+# Derived features that Capella computes with a Java helper (org.polarsys.capella.core.data.helpers)
+# differently from the VIATRA definition stored in the .ecore. The index shows Capella's behaviour,
+# written in AQL, and keeps the stored definition in "storedDerivation". The offline runner
+# implements the same helpers (tools/aql-runner/src/capella/aql/DerivedFeatures.java).
+DERIVATION_OVERRIDES = {
+    "cs::PhysicalLink.sourcePhysicalPort": "self.linkEnds->first()->filter(cs::PhysicalPort)->first()",
+    "cs::PhysicalLink.targetPhysicalPort": "self.linkEnds->at(2)->filter(cs::PhysicalPort)->first()",
+    "ctx::SystemComponent.capabilityInvolvements": "self.involvingInvolvements->filter(ctx::CapabilityInvolvement)",
+    "cs::AbstractPhysicalArtifact.allocatorConfigurationItems": "self.incomingTraces.sourceElement",
+    "fa::ComponentPort.delegatedComponentPorts":
+        "self.outgoingInformationFlows->filter(fa::ComponentExchange)->select(e | e.kind = fa::ComponentExchangeKind::DELEGATION).target->filter(fa::ComponentPort)",
+    "fa::ComponentPort.delegatingComponentPorts":
+        "self.incomingInformationFlows->filter(fa::ComponentExchange)->select(e | e.kind = fa::ComponentExchangeKind::DELEGATION).source->filter(fa::ComponentPort)",
+    "la::LogicalComponent.realizingPhysicalComponents": "self.realizingComponents->filter(pa::PhysicalComponent)",
+    "la::LogicalComponent.realizedSystemComponents": "self.realizedComponents->filter(ctx::SystemComponent)",
+    "pa::PhysicalComponent.realizedLogicalComponents": "self.realizedComponents->filter(la::LogicalComponent)",
+    "ctx::SystemComponent.realizedEntities": "self.realizedComponents->filter(oa::Entity)",
+    "ctx::SystemComponent.realizingLogicalComponents": "self.realizingComponents->filter(la::LogicalComponent)",
+    "oa::Entity.realizingSystemComponents": "self.realizingComponents->filter(ctx::SystemComponent)",
+}
+
+
+def apply_overrides(classifiers: dict) -> None:
+    for key, expr in DERIVATION_OVERRIDES.items():
+        cls, name = key.rsplit(".", 1)
+        feat = next(f for f in classifiers[cls]["features"] if f["name"] == name)
+        if feat.get("derivation"):
+            feat["storedDerivation"] = feat["derivation"]
+        feat["derivation"] = expr
+        feat["derivationSource"] = "Capella Java helper"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -283,6 +316,7 @@ def main() -> None:
     b.load()
     b.add_external_stubs()
     b.add_subtypes()
+    apply_overrides(b.classifiers)
 
     unresolved = sorted({f["type"] for c in b.classifiers.values()
                          for f in c.get("features", []) if (f["type"] or "?").startswith("?")})

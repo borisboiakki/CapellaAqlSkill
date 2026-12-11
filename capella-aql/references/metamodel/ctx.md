@@ -151,11 +151,11 @@ Inherits features from: `cs::Component` (20), `capellacore::InvolvedElement` (1)
 | `dataComponent` | `ecore::EBoolean` | 0..1 |  | specifies whether or not this is a data component |
 | `dataType` | `capellacore::Classifier` | * |  | data type(s) associated to this component |
 | `involvingCapabilities` | `ctx::Capability` | * | derived | Capabilities that involve this System Component |
-| `capabilityInvolvements` | `ctx::CapabilityInvolvement` | * | derived | The Capability Involvement relationships in which this element is referenced |
+| `capabilityInvolvements` | `ctx::CapabilityInvolvement` | * | derived: `self.involvingInvolvements->filter(ctx::CapabilityInvolvement)` | The Capability Involvement relationships in which this element is referenced |
 | `involvingMissions` | `ctx::Mission` | * | derived | Missions that involve this System Component |
 | `missionInvolvements` | `ctx::MissionInvolvement` | * | derived: `involvingInvolvements` | The Mission Involvement relationships in which this element is referenced |
-| `realizedEntities` | `oa::Entity` | * | derived: `realizingComponents` | Entities that are realized by this System Component |
-| `realizingLogicalComponents` | `la::LogicalComponent` | * | derived: `realizingComponents` | Logical Components that realize this System Components |
+| `realizedEntities` | `oa::Entity` | * | derived: `self.realizedComponents->filter(oa::Entity)` | Entities that are realized by this System Component |
+| `realizingLogicalComponents` | `la::LogicalComponent` | * | derived: `self.realizingComponents->filter(la::LogicalComponent)` | Logical Components that realize this System Components |
 | `allocatedSystemFunctions` | `ctx::SystemFunction` | * | derived: `allocatedFunctions` |  |
 
 ## `ctx::SystemComponentPkg`

@@ -58,25 +58,39 @@ public final class DerivedFeatures {
 	private static ModelIndex index;
 
 	/**
-	 * Derived features that have no definition in the metamodel, written after the Capella Java
+	 * Derived features whose metamodel definition is missing or differs from Capella, written after the Capella Java
 	 * helpers (org.polarsys.capella.core.data.helpers) that compute them.
 	 */
-	private static final Map<String, String[]> HELPERS = Map.of(
+	private static final Map<String, String[]> HELPERS = Map.ofEntries(
 			// PhysicalLinkHelper -> PhysicalLinkExt.getSourcePort / getTargetPort
-			"cs::PhysicalLink.sourcePhysicalPort", new String[] {"linkEndPort", "0" },
-			"cs::PhysicalLink.targetPhysicalPort", new String[] {"linkEndPort", "1" },
+			Map.entry("cs::PhysicalLink.sourcePhysicalPort", new String[] {"linkEndPort", "0" }),
+			Map.entry("cs::PhysicalLink.targetPhysicalPort", new String[] {"linkEndPort", "1" }),
 			// SystemComponentHelper.getCapabilityInvolvements: involvingInvolvements of type CapabilityInvolvement
-			"ctx::SystemComponent.capabilityInvolvements", new String[] {"alias", "involvingInvolvements" },
+			Map.entry("ctx::SystemComponent.capabilityInvolvements", new String[] {"alias", "involvingInvolvements" }),
 			// AbstractPhysicalArtifactHelper: sources of incoming PhysicalArtifactRealizations (the VIATRA
 			// definition reads allocatingComponent, which is empty for configuration items)
-			"cs::AbstractPhysicalArtifact.allocatorConfigurationItems",
-			new String[] {"alias", "incomingTraces.sourceElement" },
+			Map.entry("cs::AbstractPhysicalArtifact.allocatorConfigurationItems", new String[] {"alias", "incomingTraces.sourceElement" }),
 			// ComponentPortHelper: ends of delegation exchanges that are ports themselves (an exchange
 			// end on a part is not resolved to its port, unlike the VIATRA definition)
-			"fa::ComponentPort.delegatedComponentPorts", new String[] {"patternbody",
-					"ComponentPort.outgoingInformationFlows(self, ce); ComponentExchange.kind(ce, ::DELEGATION); ComponentExchange.target(ce, target);" },
-			"fa::ComponentPort.delegatingComponentPorts", new String[] {"patternbody",
-					"ComponentPort.incomingInformationFlows(self, ce); ComponentExchange.kind(ce, ::DELEGATION); ComponentExchange.source(ce, target);" });
+			Map.entry("fa::ComponentPort.delegatedComponentPorts", new String[] {"patternbody",
+					"ComponentPort.outgoingInformationFlows(self, ce); ComponentExchange.kind(ce, ::DELEGATION); ComponentExchange.target(ce, target);" }),
+			Map.entry("fa::ComponentPort.delegatingComponentPorts", new String[] {"patternbody",
+					"ComponentPort.incomingInformationFlows(self, ce); ComponentExchange.kind(ce, ::DELEGATION); ComponentExchange.source(ce, target);" }),
+			// LogicalComponentHelper, PhysicalComponentHelper, SystemComponentHelper, EntityHelper:
+			// realizedComponents / realizingComponents filtered by type (the VIATRA definitions read
+			// another feature or do not filter)
+			Map.entry("la::LogicalComponent.realizingPhysicalComponents", new String[] {"patternbody",
+					"Component.realizingComponents(self, target); PhysicalComponent(target);" }),
+			Map.entry("la::LogicalComponent.realizedSystemComponents", new String[] {"patternbody",
+					"Component.realizedComponents(self, target); SystemComponent(target);" }),
+			Map.entry("pa::PhysicalComponent.realizedLogicalComponents", new String[] {"patternbody",
+					"Component.realizedComponents(self, target); LogicalComponent(target);" }),
+			Map.entry("ctx::SystemComponent.realizedEntities", new String[] {"patternbody",
+					"Component.realizedComponents(self, target); Entity(target);" }),
+			Map.entry("ctx::SystemComponent.realizingLogicalComponents", new String[] {"patternbody",
+					"Component.realizingComponents(self, target); LogicalComponent(target);" }),
+			Map.entry("oa::Entity.realizingSystemComponents", new String[] {"patternbody",
+					"Component.realizingComponents(self, target); SystemComponent(target);" }));
 
 	private DerivedFeatures() {
 	}

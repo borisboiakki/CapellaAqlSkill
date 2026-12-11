@@ -67,7 +67,7 @@ Inherits features from: `cs::AbstractPhysicalArtifact` (1), `cs::Component` (20)
 | `ownedPhysicalComponentPkgs` | `pa::PhysicalComponentPkg` | * | contained | the sub-(physical component) packages owned by this component |
 | `logicalInterfaceRealizations` | `pa::LogicalInterfaceRealization` | * | derived: `provisionedInterfaceAllocations` | the list of logical interfaces that this physical component reallizes |
 | `subPhysicalComponents` | `pa::PhysicalComponent` | * | derived: `ownedPartitions.type` | the children components of this physical component |
-| `realizedLogicalComponents` | `la::LogicalComponent` | * | derived; opposite `LogicalComponent.realizingPhysicalComponents` | (automatically computed) the list of realizations links coming from logical components, and in which this phy… |
+| `realizedLogicalComponents` | `la::LogicalComponent` | * | derived: `self.realizedComponents->filter(la::LogicalComponent)`; opposite `LogicalComponent.realizingPhysicalComponents` | (automatically computed) the list of realizations links coming from logical components, and in which this phy… |
 | `allocatedPhysicalFunctions` | `pa::PhysicalFunction` | * | derived: `allocatedFunctions`; opposite `PhysicalFunction.allocatingPhysicalComponents` |  |
 | `deployedPhysicalComponents` | `pa::PhysicalComponent` | * | derived |  |
 | `deployingPhysicalComponents` | `pa::PhysicalComponent` | * | derived |  |

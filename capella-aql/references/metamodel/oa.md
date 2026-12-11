@@ -123,7 +123,7 @@ Inherits features from: `oa::AbstractConceptItem` (1), `modellingcore::Informati
 | `allocatedOperationalActivities` | `oa::OperationalActivity` | * | derived: `allocatedFunctions`; opposite `OperationalActivity.allocatorEntities` |  |
 | `allocatedRoles` | `oa::Role` | * | derived: `roleAllocations.role` |  |
 | `involvingOperationalCapabilities` | `oa::OperationalCapability` | * | derived |  |
-| `realizingSystemComponents` | `ctx::SystemComponent` | * | derived: `realizingComponents` | System Components that realize this Entity |
+| `realizingSystemComponents` | `ctx::SystemComponent` | * | derived: `self.realizingComponents->filter(ctx::SystemComponent)` | System Components that realize this Entity |
 
 ## `oa::EntityOperationalCapabilityInvolvement`
 Supertypes: `capellacore::Involvement`  

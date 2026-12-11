@@ -4147,9 +4147,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "PhysicalArtifactRealization.targetElement(par, self); PhysicalArtifactRealization.allocatingComponent(par, target);",
+     "derivation": "self.incomingTraces.sourceElement",
      "readOnly": true,
-     "opposite": "epbs::ConfigurationItem.allocatedPhysicalArtifacts"
+     "opposite": "epbs::ConfigurationItem.allocatedPhysicalArtifacts",
+     "storedDerivation": "PhysicalArtifactRealization.targetElement(par, self); PhysicalArtifactRealization.allocatingComponent(par, target);",
+     "derivationSource": "Capella Java helper"
     }
    ],
    "description": "A physical artifact is any physical element in the physical architecture (component, port, link,...). These artifacts will be part allocated to configuration items in the EPBS.",
@@ -5451,8 +5453,10 @@
      "lower": 0,
      "many": false,
      "derived": true,
-     "derivation": "Unable to match on a positional criteria linkEnds[0]",
-     "readOnly": true
+     "derivation": "self.linkEnds->first()->filter(cs::PhysicalPort)->first()",
+     "readOnly": true,
+     "storedDerivation": "Unable to match on a positional criteria linkEnds[0]",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "targetPhysicalPort",
@@ -5461,8 +5465,10 @@
      "lower": 0,
      "many": false,
      "derived": true,
-     "derivation": "Unable to match on a positional criteria linkEnds[1]",
-     "readOnly": true
+     "derivation": "self.linkEnds->at(2)->filter(cs::PhysicalPort)->first()",
+     "readOnly": true,
+     "storedDerivation": "Unable to match on a positional criteria linkEnds[1]",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "realizedPhysicalLinks",
@@ -6359,7 +6365,9 @@
      "many": true,
      "derived": true,
      "readOnly": true,
-     "description": "The Capability Involvement relationships in which this element is referenced"
+     "description": "The Capability Involvement relationships in which this element is referenced",
+     "derivation": "self.involvingInvolvements->filter(ctx::CapabilityInvolvement)",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "involvingMissions",
@@ -6390,9 +6398,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "realizingComponents",
+     "derivation": "self.realizedComponents->filter(oa::Entity)",
      "readOnly": true,
-     "description": "Entities that are realized by this System Component"
+     "description": "Entities that are realized by this System Component",
+     "storedDerivation": "realizingComponents",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "realizingLogicalComponents",
@@ -6401,9 +6411,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "realizingComponents",
+     "derivation": "self.realizingComponents->filter(la::LogicalComponent)",
      "readOnly": true,
-     "description": "Logical Components that realize this System Components"
+     "description": "Logical Components that realize this System Components",
+     "storedDerivation": "realizingComponents",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "allocatedSystemFunctions",
@@ -9032,9 +9044,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "ComponentPort.outgoingInformationFlows(self, ce); ComponentExchange.kind(ce, ::DELEGATION); ComponentExchange.targetPort(ce, target);",
+     "derivation": "self.outgoingInformationFlows->filter(fa::ComponentExchange)->select(e | e.kind = fa::ComponentExchangeKind::DELEGATION).target->filter(fa::ComponentPort)",
      "readOnly": true,
-     "opposite": "fa::ComponentPort.delegatingComponentPorts"
+     "opposite": "fa::ComponentPort.delegatingComponentPorts",
+     "storedDerivation": "ComponentPort.outgoingInformationFlows(self, ce); ComponentExchange.kind(ce, ::DELEGATION); ComponentExchange.targetPort(ce, target);",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "delegatingComponentPorts",
@@ -9043,9 +9057,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "ComponentPort.incomingInformationFlows(self, ce); ComponentExchange.kind(ce, ::DELEGATION); ComponentExchange.sourcePort(ce, target);",
+     "derivation": "self.incomingInformationFlows->filter(fa::ComponentExchange)->select(e | e.kind = fa::ComponentExchangeKind::DELEGATION).source->filter(fa::ComponentPort)",
      "readOnly": true,
-     "opposite": "fa::ComponentPort.delegatedComponentPorts"
+     "opposite": "fa::ComponentPort.delegatedComponentPorts",
+     "storedDerivation": "ComponentPort.incomingInformationFlows(self, ce); ComponentExchange.kind(ce, ::DELEGATION); ComponentExchange.sourcePort(ce, target);",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "allocatingPhysicalPorts",
@@ -13674,9 +13690,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "realizedComponents",
+     "derivation": "self.realizedComponents->filter(ctx::SystemComponent)",
      "readOnly": true,
-     "description": "System Components that are realized by this Logical Component"
+     "description": "System Components that are realized by this Logical Component",
+     "storedDerivation": "realizedComponents",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "realizingPhysicalComponents",
@@ -13685,10 +13703,12 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "allocatingComponents",
+     "derivation": "self.realizingComponents->filter(pa::PhysicalComponent)",
      "readOnly": true,
      "opposite": "pa::PhysicalComponent.realizedLogicalComponents",
-     "description": "Physical Components that realize this Logical Component"
+     "description": "Physical Components that realize this Logical Component",
+     "storedDerivation": "allocatingComponents",
+     "derivationSource": "Capella Java helper"
     }
    ],
    "description": "Logical Components are the artifacts enabling decomposition of the system as a \"white box\", independently from any technological solutions. Logical components are identified according to logical abstractions (i.e. functional grouping, logical interfaces)",
@@ -15061,9 +15081,11 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "realizingComponents",
+     "derivation": "self.realizingComponents->filter(ctx::SystemComponent)",
      "readOnly": true,
-     "description": "System Components that realize this Entity"
+     "description": "System Components that realize this Entity",
+     "storedDerivation": "realizingComponents",
+     "derivationSource": "Capella Java helper"
     }
    ],
    "description": "An Operational Entity is a thing or entity that occurs in the real world of which information is required about fact that need to be known. An Operational Entity can be for instance: A operational node, an actor, an equipment...",
@@ -16084,10 +16106,12 @@
      "lower": 0,
      "many": true,
      "derived": true,
-     "derivation": "PhysicalComponent.outgoingTraces(self, lcr); LogicalComponentRealization.targetElement(lcr, target);",
+     "derivation": "self.realizedComponents->filter(la::LogicalComponent)",
      "readOnly": true,
      "opposite": "la::LogicalComponent.realizingPhysicalComponents",
-     "description": "(automatically computed) the list of realizations links coming from logical components, and in which this physical component is involved"
+     "description": "(automatically computed) the list of realizations links coming from logical components, and in which this physical component is involved",
+     "storedDerivation": "PhysicalComponent.outgoingTraces(self, lcr); LogicalComponentRealization.targetElement(lcr, target);",
+     "derivationSource": "Capella Java helper"
     },
     {
      "name": "allocatedPhysicalFunctions",

@@ -1,5 +1,7 @@
 # Where AQL runs in Capella, and what `self` is
 
+<!-- check_docs: ignore .nam -->
+
 The same AQL expression can be right in one place and wrong in another, because `self`, the
 available variables, the prefix and the available services change. **Ask (or state) the context
 before writing a query.** Default: the Interpreter view with a model element selected in the
@@ -51,8 +53,13 @@ the selection changes. The result is shown in the lower field.
     result (type null), and `aql:not 1 = 2` even shows a plausible `false` (the runner reports
     both as a validation ERROR, e.g. "Couldn't find the 'not(java.lang.Integer)' service").
 
-  Treat any warning as a wrong expression, not as a detail. An unknown type or feature often
-  just gives an empty result.
+  - a misspelled feature gives an empty result and one warning **per element**:
+    `aql:self.eAllContents(la::LogicalComponent).nam` → 23 × "Feature nam not found in EClass
+    LogicalComponent" (the runner only reports a validation INFO "Empty collection: Feature nam
+    not found").
+
+  Treat any warning as a wrong expression, not as a detail. An unknown type often just gives an
+  empty result.
 - The `capella:` prefix (semantic browser queries, §4), `feature:name` and `var:self` also work here.
 
 To develop a diagram expression (§2) in the Interpreter, select an element of that diagram and
@@ -156,9 +163,9 @@ features: `self.isActor()`. They are **not standard AQL**, are not documented by
 not exist in M2Doc or in the offline runner (`scripts/aql_runner.py` reports "Couldn't find the
 'isActor(…)' service").
 
-*Pending verification*: that these services resolve in the Interpreter view and in title blocks,
-and not only in diagram expressions, is not yet checked (checks P2-11 and P2-20 in
-`verification/phase2-checks.md`). Until then, prefer metamodel features there.
+They also work in the Interpreter view (checked in Capella 7.1.1: `c.isActor()` selects the 4
+IFE actors). In title blocks they are not yet checked (check P2-25 in
+`verification/phase2-checks.md`): prefer metamodel features there.
 
 Read-only services that are often useful (signatures from the Capella 7.1.1 source):
 

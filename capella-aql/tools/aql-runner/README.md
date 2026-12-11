@@ -38,7 +38,7 @@ Without `--pretty` it prints one JSON object per expression: `expression`, `synt
 | Other EOperations | fail with "not available outside Capella" | available |
 | Capella Java services (`isActor()`, `getComponentType()`, …) | **not available**: validation error "Couldn't find the '…' service" | available in Sirius contexts (`references/contexts.md` §5) |
 | `allInstances()` | empty, like the Capella Interpreter | empty in the Interpreter |
-| `eInverse()` | EMF `ECrossReferenceAdapter` on the `.capella` file: the container plus references that have an opposite (derived ones included) | Capella's cross-referencer, built on the same adapter; it may also return diagram elements (check P2-9) |
+| `eInverse()` | EMF `ECrossReferenceAdapter` on the `.capella` file: the container plus references that have an opposite (derived ones included) | Capella's cross-referencer, built on the same adapter; it also returns diagram elements (`DNode`, `DNodeContainer`, `DEdge`, `DAnnotation`; checked on IFE) |
 | Diagram elements (`self.target`, `view`, …) | not loaded | available |
 | `capella:` queries, M2Doc services | not available | in their contexts |
 | Problem reporting | validation `ERROR` / `WARNING` / `INFO` and evaluation messages, separately | the Interpreter header shows a count ("1 warning detected"); an expression the runner flags as a validation ERROR can appear there as a warning, with a result still printed |
@@ -59,7 +59,12 @@ because that is what Capella runs:
 - `ctx::SystemComponent.capabilityInvolvements`: the involvements of the component;
 - `cs::AbstractPhysicalArtifact.allocatorConfigurationItems`: sources of incoming realization links;
 - `fa::ComponentPort.delegatedComponentPorts` / `delegatingComponentPorts`: only ends that are
-  ports (an exchange end on a part is not resolved).
+  ports (an exchange end on a part is not resolved);
+- `la::LogicalComponent.realizingPhysicalComponents` / `realizedSystemComponents`,
+  `pa::PhysicalComponent.realizedLogicalComponents`, `ctx::SystemComponent.realizedEntities` /
+  `realizingLogicalComponents`, `oa::Entity.realizingSystemComponents`: `realizedComponents` /
+  `realizingComponents` filtered by type (found by check P2-9: the stored definitions gave an
+  empty `realizingPhysicalComponents` on IFE).
 
 Self-test: `--check-opposites` (Java runner option) checks that every pair of opposite derived
 features gives symmetric values. On the IFE sample: 88 pairs, 5992 values, 0 mismatches. On
