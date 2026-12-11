@@ -16,6 +16,10 @@ P2-12 misspells `name` as `nam` on purpose: it shows how an unknown feature is r
 
 <!-- check_docs: ignore .nam oWorld -->
 
+**Results (Capella 7.1.1, 2026-12-11): all 29 checks passed.** P2-9 found a runner bug (6
+realization features computed from the stored definitions instead of Capella's helpers), fixed
+before the results were recorded.
+
 ## A. Interpreter, model root selected
 
 Same setup as phase 1: in the Project Explorer select the top element **In-Flight Entertainment
@@ -83,7 +87,7 @@ template declares `self` as `capellamodeller::SystemEngineering`, and run (no `a
 
 | # | Expression | Expected | Result |
 |---|---|---|---|
-| P2-26 | `self.eAllContents(la::LogicalComponent)->size()` | `23` | |
-| P2-27 | `self.eAllContents(la::LogicalComponent)->select(c \| c.isActor())->size()` | an error: Capella's Java services don't exist in M2Doc | |
+| P2-26 | `self.eAllContents(la::LogicalComponent)->size()` | `23` |✅ (sample project IFE With M2Doc, Template SA Complete.genconf) |
+| P2-27 | `self.eAllContents(la::LogicalComponent)->select(c \| c.isActor())->size()` | an error: Capella's Java services don't exist in M2Doc |✅ ERROR: Couldn't find the 'isActor(EClassifier=LogicalComponent)' service |
 
 Please also note the Capella version and, for E, the M2Doc version (*Help → About*).

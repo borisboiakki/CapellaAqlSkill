@@ -163,8 +163,9 @@ applies to. To get the same information inside an AQL expression, navigate the m
 Capella's diagram definitions declare Java service classes (`CsServices`, `CapellaServices`,
 `FaServices`, …). In a Capella session these services can be called from `aql:` expressions like
 features: `self.isActor()`. They are **not standard AQL**, are not documented by Capella, and do
-not exist in M2Doc or in the offline runner (`scripts/aql_runner.py` reports "Couldn't find the
-'isActor(…)' service").
+not exist in M2Doc or in the offline runner. Checked in the M2Doc interpreter (Capella 7.1.1):
+`c.isActor()` gives "ERROR: Couldn't find the 'isActor(EClassifier=LogicalComponent)' service";
+the runner reports the same message. In M2Doc use the feature instead (`c.actor`).
 
 They also work in the Interpreter view and in title blocks (checked in Capella 7.1.1:
 `c.isActor()` selects the 4 IFE actors in the Interpreter; `aql:self.getLastModificationDate()`
@@ -229,8 +230,11 @@ quotes (`'intro'`) or build it (`{m:bookmark 'comp-' + c.id}`).
 - Capella and Sirius services must be imported in the template properties (select the Capella
   package, or `m:import:org.obeonetwork.capella.m2doc.aql.queries.M2DocGenServices` and
   `…SemanticBrowserServices`). The Sirius services need the `SiriusSession` option (the `.aird` file).
-- The *M2Doc interpreter* view evaluates expressions against a `.genconf`, with the template
-  variables plus `selection` (the selected element).
+- The *M2Doc interpreter* view (*Window > Show View > Other… > M2Doc*) evaluates expressions
+  against a `.genconf`, with the template variables plus `selection` (the selected element).
+  Checked in Capella 7.1.1 with the sample project "In-Flight Entertainment System With M2Doc"
+  (`Template SA Complete.genconf`): `self.eAllContents(la::LogicalComponent)->size()` → `23`.
+  That sample project's templates are good starting points for a new template.
 
 `m2doc-services.md` lists the services: diagrams as images (`asImage()`,
 `asImageByRepresentationDescriptionName(...)`), Capella helpers and the semantic browser queries as

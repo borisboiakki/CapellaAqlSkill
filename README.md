@@ -94,7 +94,8 @@ dependencies on first use. Details, coverage and differences from Capella:
 
 1. ✅ **Metamodel extraction**: index, lookup tool, generated reference, overview
 2. ✅ **AQL syntax, services and contexts** (Interpreter, title blocks, diagram definitions,
-   semantic browser, M2Doc), offline runner
+   semantic browser, M2Doc), offline runner; 29 checks passed in Capella 7.1.1 with M2Doc
+   (`capella-aql/verification/phase2-checks.md`)
 3. Recipes: 40–60 queries for common questions, tested on the IFE sample
 4. Validation without Java: static check of a query (syntax + metamodel names) in Python
 5. Evaluations: prompts with expected queries, with vs without the skill
