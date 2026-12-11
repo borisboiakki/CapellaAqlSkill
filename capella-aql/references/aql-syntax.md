@@ -110,8 +110,10 @@ Traps (all checked):
   (`->sum() > 2.toLong()`) or convert (`->sum().toString().toInteger()`). `->size()` is an Integer.
 - `'a' + 1 + 2` → `'a12'` but `1 + 2 + 'a'` → `'3a'` (evaluated left to right; as soon as one
   side is a String, `+` concatenates).
-- `&&`, `||` and double quotes are syntax errors. The Interpreter may still print a result after
-  recovering from the error: read the error list, not only the result.
+- `&&`, `||` and double quotes are syntax errors ("token recognition error at: '&'"; with
+  `"abc"`, also "Couldn't find the 'abc' variable"). The Capella Interpreter shows them as errors
+  with no result; other tools may print a result after recovering, so read the messages, not
+  only the result.
 - A precedence mistake can give a plausible value: `not 1 = 2` is `(not 1) = 2`, and the Capella
   Interpreter shows `false` with only "1 warning detected" (checked in Capella 7.1.1). Always
   parenthesize `not (…)`.

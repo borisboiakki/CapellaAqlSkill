@@ -42,12 +42,17 @@ the selection changes. The result is shown in the lower field.
   `self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)`
   from a model element, or the same expression on `self.target` from a diagram element
   (`eContainerOrSelf` works from a part as well).
-- Problems are reported in the view header ("1 warning detected"), and an expression that
-  fails is not an error in the view: `aql:5 / 2.0` shows an empty result (type null) with one
-  warning. A result can even be printed: `aql:not 1 = 2` shows `false` with one warning (checked in Capella 7.1.1; the runner
-  reports the same problem as a validation ERROR "Couldn't find the 'not(java.lang.Integer)'
-  service"). Treat any warning as a wrong expression, not as a detail. An unknown type or feature
-  often just gives an empty result.
+- Problems are counted in the view header ("1 warning detected", "2 errors detected"); hover
+  the count to read the messages. Checked in Capella 7.1.1:
+  - syntax errors are **errors** and give no result: `aql:true && true` → 2 × "token
+    recognition error at: '&'"; `aql:"abc"` → 2 × "token recognition error at: '"'" plus
+    "Couldn't find the 'abc' variable";
+  - an expression that fails at evaluation is only a **warning**: `aql:5 / 2.0` shows an empty
+    result (type null), and `aql:not 1 = 2` even shows a plausible `false` (the runner reports
+    both as a validation ERROR, e.g. "Couldn't find the 'not(java.lang.Integer)' service").
+
+  Treat any warning as a wrong expression, not as a detail. An unknown type or feature often
+  just gives an empty result.
 - The `capella:` prefix (semantic browser queries, §4), `feature:name` and `var:self` also work here.
 
 To develop a diagram expression (§2) in the Interpreter, select an element of that diagram and
