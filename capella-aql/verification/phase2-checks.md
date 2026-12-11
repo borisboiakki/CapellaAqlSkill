@@ -47,10 +47,10 @@ In the Project Explorer select the logical component **Media Server**
 
 | # | What it checks | Query | Expected | Result |
 |---|---|---|---|---|
-| P2-14 | Climbing to the root from any element | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)->size()` | `23` | |
-| P2-15 | `eContainer(type)` | `aql:self.eContainer(cs::BlockArchitecture).name` | `Logical Architecture` | |
-| P2-16 | Semantic browser query through `capella:` | `capella:allocatedLogicalFunctions` (no `aql:`) | Load Digital Media, Store Digital Media | |
-| P2-17 | Specialised interpreters | `feature:name` | `Media Server` | |
+| P2-14 | Climbing to the root from any element | `aql:self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)->size()` | `23` |✅ |
+| P2-15 | `eContainer(type)` | `aql:self.eContainer(cs::BlockArchitecture).name` | `Logical Architecture` |✅ |
+| P2-16 | Semantic browser query through `capella:` | `capella:allocatedLogicalFunctions` (no `aql:`) | Load Digital Media, Store Digital Media |✅ |
+| P2-17 | Specialised interpreters | `feature:name` | `Media Server` |✅ |
 
 ## C. Interpreter, selection in a diagram
 
