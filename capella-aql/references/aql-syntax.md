@@ -252,18 +252,21 @@ start at **1**.
 | `reverse()` | `Sequence{1,2,3}->reverse()` | `Sequence{3, 2, 1}` |
 | `subSequence(from, to)` / `subOrderedSet(from, to)` | `Sequence{1,2,3}->subSequence(2, 3)` | `Sequence{2, 3}` (bounds included) |
 | `sum()` | `Sequence{1,2,3}->sum()` | `6`, a **Long** (see §4) |
-| `sep(separator)` / `sep(prefix, separator, suffix)` | `Sequence{'b','a'}->sep(', ')` | `Sequence{'b', ', ', 'a'}` |
+| `sep(separator)` / `sep(prefix, separator, suffix)` | `Sequence{'b','a'}->sep(', ')` | `Sequence{'b', ', ', 'a'}`; add `->toString()` for `'b, a'` |
 
 - There is **no `->max()` or `->min()`** on collections (only `3.max(5)` on two numbers). Use
   `->sortedBy(x | x)->last()` / `->first()`.
-- `sep` returns a sequence (elements and separators), shown concatenated where text is
-  expected (labels, M2Doc). For a real String in an expression, build it with `+`.
+- `sep` returns a **sequence** (elements and separators): the Capella Interpreter shows
+  `->sep(', ')` on 4 names as a list of 7 items (checked in 7.1.1). For one String, add
+  `->toString()` (with `->`: `.toString()` would convert each item):
+  `….name->sep(', ')->toString()` → `'Passenger, Cabin Crew, Aircraft, Ground Operator'`.
+  Do this whenever one line of text is wanted (labels, title blocks, comparisons).
 - `Sequence{…}` with literal collections inside is flattened by `collect`.
 
 ```aql
 Sequence{3,1,2}->sortedBy(i | i)->last()
 self.eAllContents(la::LogicalComponent)->collect(c | c.name)->asSet()->size()
-self.eAllContents(la::LogicalComponent)->select(c | c.name = 'Media Server').allocatedFunctions.name->sep(', ')
+self.eAllContents(la::LogicalComponent)->select(c | c.name = 'Media Server').allocatedFunctions.name->sep(', ')->toString()
 ```
 
 ## 10. Strings

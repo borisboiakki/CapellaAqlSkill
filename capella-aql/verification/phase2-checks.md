@@ -27,10 +27,10 @@ System**, open the Interpreter (*Window → Show View → Other… → Interpret
 | P2-1 | `not` binds tighter than `=` | `aql:not 1 = 2` then `aql:not (1 = 2)` | first: an error ("Couldn't find the 'not(java.lang.Integer)' service") or a wrong value; second: `true`. *Observe* how the error is shown | ✅ first: `false` with "1 warning detected" in the header; second: `true`, no warning |
 | P2-2 | Integers and reals don't mix | `aql:5 / 2.0` then `aql:5.0 / 2.0` | first: error ("Couldn't find the 'divOp(…)' service") or empty; second: `2.5` | ✅ first: empty result (type null) with "1 warning detected"; second: `2.5`, no warning |
 | P2-3 | Syntax errors | `aql:"abc"` then `aql:true && true` | errors ("token recognition error"). *Observe*: is a result still shown? | ✅ no result. `"abc"`: 3 errors (2 × token recognition error at '"', "Couldn't find the 'abc' variable"); `&&`: 2 × token recognition error at '&'. Messages appear when hovering the count in the header |
-| P2-4 | Enumeration compared with a string | `aql:self.eAllContents(pa::PhysicalComponent)->select(c \| c.nature = 'NODE')->size()` | `0` without error (the silent trap) | |
-| P2-5 | Enumeration as text | `aql:self.eAllContents(pa::PhysicalComponent)->select(c \| c.nature.toString() = 'NODE')->size()` | `25` | |
-| P2-6 | Strings are 1-based | `aql:'HelloWorld'.substring(5)` | `oWorld` | |
-| P2-7 | `sep` display | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.actor).name->sep(', ')` | the 4 actor names with `, ` between them. *Observe*: one line of text, or a list of 7 items? | |
+| P2-4 | Enumeration compared with a string | `aql:self.eAllContents(pa::PhysicalComponent)->select(c \| c.nature = 'NODE')->size()` | `0` without error (the silent trap) |✅ |
+| P2-5 | Enumeration as text | `aql:self.eAllContents(pa::PhysicalComponent)->select(c \| c.nature.toString() = 'NODE')->size()` | `25` |✅ |
+| P2-6 | Strings are 1-based | `aql:'HelloWorld'.substring(5)` | `oWorld` |✅ |
+| P2-7 | `sep` display | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.actor).name->sep(', ')` | the 4 actor names with `, ` between them. *Observe*: one line of text, or a list of 7 items? | ✅ list of 7 items (names and `, `). Use `->sep(', ')->toString()` for one line |
 | P2-8 | `closure` | `aql:self.eAllContents(la::LogicalFunction)->select(f \| f.name = 'Root Logical Function')->first()->closure(f \| f.ownedFunctions)->size()` | `64` (the root function itself and its 63 sub-functions) | |
 | P2-9 | `eInverse` and the session cross-referencer | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.name = 'Media Server')->first().eInverse()->collect(e \| e.eClass().name)->asSet()` | the model gives `LogicalComponent` (the container, Aircraft Front Servers), `CapabilityRealizationInvolvement`, `Part`, `ComponentFunctionalAllocation`, `ComponentRealization`, `LogicalFunction` (through the derived opposite `allocationBlocks`). *Observe*: any diagram classes (`DNodeContainer`, `DRepresentationDescriptor`, …) on top? | |
 | P2-10 | `eInverse` through a derived feature | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.name = 'Media Server')->first().eInverse('type')->size()` then the same with `eInverse('abstractType')` | `0` then `1` | |
@@ -38,6 +38,7 @@ System**, open the Interpreter (*Window → Show View → Other… → Interpret
 | P2-12 | Misspelled feature on a collection | `aql:self.eAllContents(la::LogicalComponent).nam` | empty. *Observe*: is an error shown? | |
 | P2-13 | Abstract declared type | `aql:self.eAllContents(cs::Part)->select(p \| p.name = 'Seat TV Core Interactions Manager').type.allocatedFunctions.name` | Retrieve VOD Movie Data, Start/Resume Service, Process VOD Movie Controls, Handle VOD Service Activation and Interruption. *Observe*: is an error shown? (it is valid at run time, but the validator reports "Feature allocatedFunctions not found in EClass Type") | |
 | P2-28 | `->sum()` is a Long | `aql:Sequence{1,2}->sum() = 3` then `aql:Sequence{1,2}->sum() = 3.toLong()` | `false` (silent trap), then `true` | |
+| P2-29 | `sep` as one string | `aql:self.eAllContents(la::LogicalComponent)->select(c \| c.actor).name->sep(', ')->toString()` | one line: `Passenger, Cabin Crew, Aircraft, Ground Operator` | |
 
 ## B. Interpreter, deeper element selected
 
