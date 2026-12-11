@@ -115,6 +115,8 @@ Title Block*. A Content cell is evaluated through the session interpreter, so th
 - **Diagram title block**: `self` is the diagram's `viewpoint::DRepresentationDescriptor`.
   `self.name` is the diagram name, `self.target` the model element the diagram is created on,
   `feature:documentation` the diagram's documentation.
+  Checked in Capella 7.1.1 on IFE's "[LAB] IFE System - All Components, CEs":
+  `aql:self.eClass().name` → `DRepresentationDescriptor`, `aql:self.target.name` → `IFE System`.
 - **Element title block**: `self` is the model element the title block references.
 
 Capella's default diagram title block:
