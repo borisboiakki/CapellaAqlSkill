@@ -840,6 +840,8 @@ In the template (inside a table, one row per component):
 {m:endfor}
 ```
 
+- An `{m:for}` written on one line adds nothing between iterations: the items run together
+  (checked in Capella 7.1.1). Put the body in its own paragraph or table row, or end it with a separator.
 - In M2Doc, `{m:…}` takes the expression without `aql:`; `->sep(', ')` is rendered as text
   directly (no `->toString()` needed).
 - Capella Java services (`isActor()`, …) do not exist in M2Doc; use the metamodel features

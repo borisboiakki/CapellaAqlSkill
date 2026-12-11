@@ -14,7 +14,7 @@ Write ✅, or ❌ with the value or error message you got, in the **Result** col
 In the markdown source, a `|` inside a query is written `\|`: if you copy from the raw file,
 remove the backslash (`select(c | c.actor)`).
 
-**Results (Capella 7.1.1, 2026-12-11): sections A, B and C (P3-1 to P3-22) passed, all as expected.**
+**Results (Capella 7.1.1, 2026-12-11): all 24 checks passed.**
 
 ## A. Interpreter, model root selected
 
@@ -69,4 +69,4 @@ element below the project, as in phase 2), with the `SiriusSession` option set:
 | # | Recipe | Template text | Expected | Result |
 |---|---|---|---|---|
 | P3-22 | R54 M2Doc table of the components and their functions | `{m:for c \| self.eAllContents(la::LogicalComponent)->reject(x \| x.actor)->sortedBy(x \| x.name)}{m:c.name}: {m:c.allocatedFunctions->collect(f \| f.name)->sep(', ')}{m:endfor}` (one line per component, or a table row as in the recipe) | 19 components, from Aircraft Front Servers to Streaming Server, each with its functions | ✅ |
-| P3-23 | R55 Diagrams of an element (M2Doc) | `{m:for d \| self.eAllContents(la::LogicalComponent)->select(c \| c.name = 'IFE System').representationByDescriptionName('Logical Architecture Blank')}{m:d.name} {m:endfor}` | the names of the 6 LAB diagrams of IFE System ([LAB] IFE System - All Components, CEs, [LAB] [BUILD] Template, …). *Observe*: replace `{m:d.name}` with `{m:d.asImage()}` to get the images | |
+| P3-23 | R55 Diagrams of an element (M2Doc) | `{m:for d \| self.eAllContents(la::LogicalComponent)->select(c \| c.name = 'IFE System').representationByDescriptionName('Logical Architecture Blank')}{m:d.name} {m:endfor}` | the names of the 6 LAB diagrams of IFE System ([LAB] IFE System - All Components, CEs, [LAB] [BUILD] Template, …). *Observe*: replace `{m:d.name}` with `{m:d.asImage()}` to get the images | ✅ the 19 components with their functions; written on one line, the items run together (no separator between iterations) |

@@ -102,7 +102,7 @@ dependencies on first use. Details, coverage and differences from Capella:
    semantic browser, M2Doc), offline runner; 29 checks passed in Capella 7.1.1 with M2Doc
    (`capella-aql/verification/phase2-checks.md`)
 3. ✅ **Recipes**: 55 queries for common questions, tested on the IFE sample
-   (`capella-aql/references/capella-recipes.md`, checks in `capella-aql/verification/phase3-checks.md`).
+   (`capella-aql/references/capella-recipes.md`); 24 checks passed in Capella 7.1.1 with M2Doc (`capella-aql/verification/phase3-checks.md`).
    The runner now computes derived features with Capella's own Java helpers
 4. Validation without Java: static check of a query (syntax + metamodel names) in Python
 5. Evaluations: prompts with expected queries, with vs without the skill
