@@ -41,6 +41,7 @@ Without `--pretty` it prints one JSON object per expression: `expression`, `synt
 | `eInverse()` | EMF `ECrossReferenceAdapter` on the `.capella` file: the container plus references that have an opposite (derived ones included) | Capella's cross-referencer, built on the same adapter; it may also return diagram elements (check P2-9) |
 | Diagram elements (`self.target`, `view`, …) | not loaded | available |
 | `capella:` queries, M2Doc services | not available | in their contexts |
+| Problem reporting | validation `ERROR` / `WARNING` / `INFO` and evaluation messages, separately | the Interpreter header shows a count ("1 warning detected"); an expression the runner flags as a validation ERROR can appear there as a warning, with a result still printed |
 
 So a validation error about a Capella service is expected offline, but any other error is a real
 error in Capella too.

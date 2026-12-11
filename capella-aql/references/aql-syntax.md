@@ -112,6 +112,9 @@ Traps (all checked):
   side is a String, `+` concatenates).
 - `&&`, `||` and double quotes are syntax errors. The Interpreter may still print a result after
   recovering from the error: read the error list, not only the result.
+- A precedence mistake can give a plausible value: `not 1 = 2` is `(not 1) = 2`, and the Capella
+  Interpreter shows `false` with only "1 warning detected" (checked in Capella 7.1.1). Always
+  parenthesize `not (…)`.
 
 ```aql
 1 + 2 * 3

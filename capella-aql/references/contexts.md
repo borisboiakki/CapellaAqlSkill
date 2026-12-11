@@ -42,8 +42,11 @@ the selection changes. The result is shown in the lower field.
   `self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)`
   from a model element, or the same expression on `self.target` from a diagram element
   (`eContainerOrSelf` works from a part as well).
-- Errors are listed under the result: read them, since a result can still be printed after a
-  syntax error. An unknown type or feature often just gives an empty result.
+- Problems are reported in the view header ("1 warning detected") while a result is still
+  printed: `aql:not 1 = 2` shows `false` with one warning (checked in Capella 7.1.1; the runner
+  reports the same problem as a validation ERROR "Couldn't find the 'not(java.lang.Integer)'
+  service"). Treat any warning as a wrong expression, not as a detail. An unknown type or feature
+  often just gives an empty result.
 - The `capella:` prefix (semantic browser queries, §4), `feature:name` and `var:self` also work here.
 
 To develop a diagram expression (§2) in the Interpreter, select an element of that diagram and
