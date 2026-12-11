@@ -72,9 +72,9 @@ Afterwards, undo (Ctrl+Z) or close the diagram without saving.
 
 | # | Content | Expected | Result |
 |---|---|---|---|
-| P2-23 | `aql:self.eClass().name` | `DRepresentationDescriptor` | |
-| P2-24 | `aql:self.target.name` | `IFE System` | |
-| P2-25 | `aql:self.getLastModificationDate()` | a date (Capella service) | |
+| P2-23 | `aql:self.eClass().name` | `DRepresentationDescriptor` |✅ |
+| P2-24 | `aql:self.target.name` | `IFE System` |✅ |
+| P2-25 | `aql:self.getLastModificationDate()` | a date (Capella service) |✅ |
 
 ## E. M2Doc (only if M2Doc is installed)
 

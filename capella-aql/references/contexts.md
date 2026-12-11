@@ -164,9 +164,9 @@ features: `self.isActor()`. They are **not standard AQL**, are not documented by
 not exist in M2Doc or in the offline runner (`scripts/aql_runner.py` reports "Couldn't find the
 'isActor(…)' service").
 
-They also work in the Interpreter view (checked in Capella 7.1.1: `c.isActor()` selects the 4
-IFE actors). In title blocks they are not yet checked (check P2-25 in
-`verification/phase2-checks.md`): prefer metamodel features there.
+They also work in the Interpreter view and in title blocks (checked in Capella 7.1.1:
+`c.isActor()` selects the 4 IFE actors in the Interpreter; `aql:self.getLastModificationDate()`
+gives a date in a diagram title block).
 
 Read-only services that are often useful (signatures from the Capella 7.1.1 source):
 
