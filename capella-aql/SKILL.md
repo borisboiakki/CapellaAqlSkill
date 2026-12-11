@@ -61,7 +61,8 @@ version both releases ship.
    - "Couldn't find the '…' service" for a Capella Java service (`contexts.md` §5), which only
      exists inside Capella;
    - "Feature f not found in EClass T" where `T` is an abstract declared type and the result is
-     right: valid at run time, but narrow with `->filter(SubType)` (`aql-syntax.md` §7).
+     right: valid at run time, and the Interpreter view shows no warning, but narrow with
+     `->filter(SubType)` so it also passes the VSM and M2Doc validators (`aql-syntax.md` §7).
 
    Then check that the result is plausible. The first run downloads and
    compiles the runner (about 18 MB, 10 s); see `tools/aql-runner/README.md`.

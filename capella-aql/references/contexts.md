@@ -45,6 +45,8 @@ the selection changes. The result is shown in the lower field.
   `self.eContainerOrSelf(capellamodeller::SystemEngineering).eAllContents(la::LogicalComponent)`
   from a model element, or the same expression on `self.target` from a diagram element
   (`eContainerOrSelf` works from a part as well).
+- "No target for evaluation of aql:…" (1 error, no result) means nothing is selected: select an
+  element first (it becomes `self`).
 - Problems are counted in the view header ("1 warning detected", "2 errors detected"); hover
   the count to read the messages. Checked in Capella 7.1.1:
   - syntax errors are **errors** and give no result: `aql:true && true` → 2 × "token

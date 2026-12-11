@@ -189,8 +189,10 @@ if self.name.startsWith('In') then 'yes' else 'no' endif
 Capella references are declared with an abstract supertype: `cs::Part.type` is a
 `capellacore::Type`, `fa::ComponentExchange.source` an `modellingcore::InformationsExchanger`.
 `part.type.allocatedFunctions` then evaluates correctly but is reported as an ERROR
-("Feature allocatedFunctions not found in EClass Type"). Narrow the type to make the expression
-valid everywhere:
+("Feature allocatedFunctions not found in EClass Type") by the validators. The Capella
+Interpreter view does not validate: it shows the 4 functions with no warning (checked in 7.1.1).
+Narrow the type to make the expression valid everywhere (a diagram definition or an M2Doc
+template is validated):
 
 ```aql
 self.eAllContents(cs::Part)->select(p | p.name = 'Seat TV Core Interactions Manager').type->filter(cs::Component).allocatedFunctions.name
