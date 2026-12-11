@@ -18,6 +18,12 @@ Project Explorer.
 
 AQL itself (operators, services) is the same everywhere: `aql-syntax.md`.
 
+`scripts/aql_check.py --context C` checks a query for one of these contexts without Java:
+`interpreter`, `title-block` and `diagram` accept Capella's Java services (§5) and the Sirius
+types (`diagram::DDiagram`, …), `m2doc` accepts the M2Doc services instead (§6), and `aql`
+accepts the standard services only, like `aql_runner.py`. Give the type of `self` with `--self`
+and the other variables with `--var NAME=TYPE` (e.g. `--var view=diagram::DNodeContainer`).
+
 ## 1. Sirius Interpreter view
 
 Open it with *Window > Show View > Other… > Sirius > Interpreter*. Type an expression with the

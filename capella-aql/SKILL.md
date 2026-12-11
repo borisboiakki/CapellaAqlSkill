@@ -12,7 +12,7 @@ types or features), **wrong context** (what `self` is) and **AQL traps**
 in the real Capella 7.0 / 7.1 metamodel (identical in both) and AQL 7.0.0, the
 version both releases ship.
 
-> Status: phase 3 (metamodel, syntax, contexts, offline runner, 55 tested recipes).
+> Status: phase 4 (metamodel, syntax, contexts, offline runner, 55 tested recipes, static checker).
 
 ## Workflow
 
@@ -53,7 +53,19 @@ version both releases ship.
    - `owned…` means stored in, not connected to;
    - never use `allInstances()` (empty in the Capella Interpreter): use `eAllContents(type)` from a root;
    - a misspelled type or feature returns an **empty result without error** in the Interpreter.
-5. **Run the query** when Java 11+ is available and you have a `.capella` file (the user's, or
+5. **Check the query statically**, always (Python only, no Java, no model): it parses the query and
+   follows AQL's own validator on the real metamodel, then adds the Capella traps AQL accepts silently.
+   ```bash
+   python3 scripts/aql_check.py --context interpreter --self la::LogicalComponent "aql:self.allocatedFunctions.name"
+   python3 scripts/aql_check.py --context m2doc --self capellamodeller::SystemEngineering "{m:self.ownedArchitectures.name}"
+   ```
+   `--context` is `interpreter` (default), `title-block`, `diagram`, `m2doc` or `aql` (standard
+   services only). `--self` is the type of `self`, `--var NAME=TYPE` declares another variable,
+   `-f FILE` checks one expression per line. Fix every ERROR and every "not found", read the hints
+   (they name the right feature, type or service), and weigh each WARNING / `[trap]`. Exit code 1 when
+   something must be fixed. It agrees with AQL's validator on every tested query, but it does not
+   evaluate: a query that passes can still return a wrong or empty result.
+6. **Run the query** when Java 11+ is available and you have a `.capella` file (the user's, or
    Capella's IFE sample): `python3 scripts/aql_runner.py run --model FILE.capella --pretty "EXPR"`.
    It parses, validates and evaluates with AQL 7.0.0 on the real metamodel, with `self` = the
    model root (`--self-id ID` for another element). Fix every syntax error, validation ERROR and
@@ -67,9 +79,9 @@ version both releases ship.
 
    Then check that the result is plausible. The first run downloads and
    compiles the runner (about 15 MB, 20 s); see `tools/aql-runner/README.md`.
-6. **Answer** with the query in a code block (with the `aql:` prefix where the context needs it),
+7. **Answer** with the query in a code block (with the `aql:` prefix where the context needs it),
    where to paste it, a one-line explanation of each navigation step, any assumption you made,
-   and whether you ran it (on which model, with which result).
+   and how you checked it (static check; run on which model, with which result).
 
 ## References
 
@@ -93,10 +105,12 @@ access on its first run.
 | Script | Purpose |
 |---|---|
 | `scripts/lookup.py` | query the metamodel index (`data/metamodel.json`) |
+| `scripts/aql_check.py` | static check of a query (syntax, types, features, services, traps), no Java |
 | `scripts/aql_runner.py` | parse, validate and evaluate AQL on a `.capella` file (offline, AQL 7.0.0) |
 | `scripts/check_docs.py` | verify that names quoted in the references exist |
 | `scripts/check_examples.py` | run the `aql` examples of the references through the runner (maintainers) |
 | `scripts/check_recipes.py` | run every recipe and compare with its expected IFE result (maintainers) |
+| `scripts/check_aql_check.py` | compare `aql_check.py` with AQL's validator on examples, recipes and mutations (maintainers) |
 | `scripts/check_derivation_overrides.py` | check the index's AQL equivalents of derived features against Capella's helpers (maintainers) |
 | `scripts/build_metamodel_index.py` | rebuild the index from a Capella source checkout (maintainers) |
 | `scripts/generate_metamodel_docs.py` | regenerate `references/metamodel/` (maintainers) |
@@ -104,3 +118,5 @@ access on its first run.
 | `scripts/build_services_index.py` | regenerate the AQL services reference from the Acceleo sources (maintainers) |
 | `scripts/build_semantic_queries_index.py` | regenerate the `capella:` query list from the Capella sources (maintainers) |
 | `scripts/build_m2doc_services_index.py` | regenerate the M2Doc services reference (maintainers) |
+| `scripts/build_capella_services_index.py` | regenerate `data/capella-services.json`, Capella's Java services (maintainers) |
+| `scripts/build_ecore_index.py` | regenerate `data/ecore.json`, the Ecore classes (maintainers) |

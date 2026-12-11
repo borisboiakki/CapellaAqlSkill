@@ -1,0 +1,99 @@
+# Queries compared by scripts/check_aql_check.py: the offline runner (IFE sample, self = the
+# SystemEngineering root) and aql_check.py --context aql must agree on the worst validation outcome.
+# Mistakes:
+self.eAllContents(la::LogicalComponant)
+self.eAllContents(xx::LogicalComponent)
+self.eAllContents(la::LogicalComponent).nam
+self.eAllContents(la::LogicalComponent)->first().nam
+self.eAllContents(la::LogicalComponent)->first().allocatedFunction
+self.eAllContents(la::LogicalComponent)->first().foo()
+self.eAllContents(la::LogicalComponent)->foo()
+self.eAllContents(la::LogicalComponent)->select(c | c.actor)->size(1)
+pa::PhysicalComponentNature::NOD
+pa::PhysicalComponentNatur::NODE
+x.name
+"abc"
+true && true
+self.eAllContents(la::LogicalComponent)->select(c | c.nature = 'NODE')
+self.eAllContents(pa::PhysicalComponent)->select(c | c.nature = 'NODE')
+not 1 = 2
+5 / 2.0
+self.eAllContents(cs::Part)->first().type.allocatedFunctions
+self.eAllContents(la::LogicalComponent)->first().eContainer().name
+self.eAllContents(la::LogicalComponent)->select(c | )
+self.eAllContents(la::LogicalComponent)->select(c | c.name = 'a'
+self.name.toUpper(
+self.eAllContents(la::LogicalComponent)->first().oclAsType(la::Foo)
+let a = 1 in b
+self.eAllContents(la::LogicalComponent)->select(c | c.actor)->collect(c | c.nam)
+self.eAllContents(la::LogicalComponent)->filter(la::LogicalComponent).allocatedFunctions.outgoing.nam
+'a' + 1
+self.ownedArchitectures->first().name.substring(1,2,3)
+Sequence{1,2}->sum() = 3
+self.eAllContents(la::LogicalComponent)->sortedBy(c | c.name).getLabel()
+self.eAllContents(la::LogicalComponent)->first().getFullLabel()
+self.eAllContents(la::LogicalComponent)->first().isActor()
+self.allInstances()
+la::LogicalComponent.allInstances()
+self.eAllContents(la::LogicalComponent)->select(c | c.actor = 'true')
+self.eAllContents(la::LogicalComponent)->first().ownedPropertyValues->first().value
+# Type inference probes:
+self.eContents()->first().name
+self.eAllContents()->first().name
+self.eAllContents()->first().nam
+self.eInverse()->first().name
+self.eAllContents(cs::Component)->select(c | c.oclIsKindOf(la::LogicalComponent)).allocatedFunctions
+self.eAllContents(cs::Component)->select(c | c.oclIsKindOf(la::LogicalComponent))->first().allocatedFunctions
+self.eAllContents(cs::Component)->first()->collect(c | if c.oclIsKindOf(la::LogicalComponent) then c.allocatedLogicalFunctions else null endif)
+self.eAllContents(cs::Component)->first()->collect(c | if c.oclIsKindOf(la::LogicalComponent) then c.oclAsType(la::LogicalComponent).allocatedLogicalFunctions else null endif)
+self.eAllContents(la::LogicalComponent).select(c | c.actor)
+self.eAllContents(la::LogicalComponent).size()
+self.eAllContents(la::LogicalComponent)->first()->size()
+self.eAllContents(la::LogicalComponent)->first().size()
+self.name.size()
+self.eAllContents(la::LogicalComponent)->first().toUpper()
+self.eAllContents(la::LogicalComponent).name.toUpper()
+self.eAllContents(la::LogicalComponent).toUpper()
+self.eAllContents(la::LogicalComponent)->first().name->toUpper()
+let x = self.eAllContents(la::LogicalComponent)->first() in if true then x else self endif.name
+let x = self.eAllContents(la::LogicalComponent)->first() in if true then x else self.ownedArchitectures->first() endif.nam
+self.eAllContents(la::LogicalComponent)->first().eContainer(la::LogicalComponent).nam
+self.eAllContents(la::LogicalComponent)->first().eContainerOrSelf(la::LogicalComponent).nam
+self.eAllContents({la::LogicalComponent | pa::PhysicalComponent}).nature
+self.eAllContents(la::LogicalComponent)->first().oclAsType(pa::PhysicalComponent).nature
+self.eAllContents(la::LogicalComponent)->any(c | c.actor).nam
+self.eAllContents(la::LogicalComponent)->closure(c | c.subLogicalComponents).nam
+self.eAllContents(la::LogicalComponent)->sortedBy(c | c.nam)
+Sequence{1, 'a'}->first().size()
+self.eAllContents(la::LogicalComponent)->select(c : la::LogicalComponent | c.nam)
+self.eAllContents(la::LogicalComponent)->select(c : pa::PhysicalComponent | c.nature = pa::PhysicalComponentNature::NODE)
+1 < 2.0
+1 = 1.0
+1 + 2.0
+'a' < 'b'
+self.eAllContents(la::LogicalComponent)->first().description.trim()
+self.eAllContents(pa::PhysicalComponent)->first().nature.name
+self.eAllContents(pa::PhysicalComponent)->first().nature.toUpper()
+self.eAllContents(la::LogicalComponent)->first().eClass().name
+self.eAllContents(la::LogicalComponent)->first().eClass().nam
+self.eAllContents(la::LogicalComponent)->first().eGet('name')
+self.eAllContents(la::LogicalComponent)->first().allocatedFunctions->first().eContainer().name
+# Collections of Nothing (a misspelled feature on a collection):
+self.ownedArchitectures.nam->size()
+self.ownedArchitectures.nam->filter(cs::Component)
+self.ownedArchitectures.nam->select(x | true)
+self.ownedArchitectures.nam->select(x | x.foo)
+self.ownedArchitectures.nam->collect(x | x.name)
+self.ownedArchitectures.nam->first()
+self.ownedArchitectures.nam->first().name
+self.ownedArchitectures.nam->sortedBy(x | x)
+self.ownedArchitectures.nam->asSet()
+self.ownedArchitectures.nam->isEmpty()
+self.ownedArchitectures.nam->sep(', ')
+self.ownedArchitectures.nam->including(1)
+self.ownedArchitectures.nam->any(x | true)
+self.ownedArchitectures.nam->exists(x | true)
+self.ownedArchitectures.nam->closure(x | x)
+self.ownedArchitectures.nam + Sequence{1}
+self.ownedArchitectures.nam->sum()
+self.ownedArchitectures.nam->notEmpty() and true

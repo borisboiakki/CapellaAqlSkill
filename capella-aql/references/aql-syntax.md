@@ -185,7 +185,7 @@ if self.name.startsWith('In') then 'yes' else 'no' endif
 | `x.eClass().name` | the class name of `x`, e.g. `'LogicalComponent'` |
 
 **Evaluation** never needs a cast: AQL reads any feature that exists on the actual object.
-**Validation** (the VSM and M2Doc editors, `aql_runner.py`) works on declared types, and some
+**Validation** (the VSM and M2Doc editors, `aql_runner.py`, `aql_check.py`) works on declared types, and some
 Capella references are declared with an abstract supertype: `cs::Part.type` is a
 `capellacore::Type`, `fa::ComponentExchange.source` an `modellingcore::InformationsExchanger`.
 `part.type.allocatedFunctions` then evaluates correctly but is reported as an ERROR
@@ -364,3 +364,5 @@ component); `ownedLogicalComponents`.
 7. No `allInstances()`, no `oclIsUndefined()`, no `->max()`.
 8. Integers, reals and `->sum()` (a Long) are not mixed in arithmetic or comparisons.
 9. The context's `self` and variables are right (`contexts.md`).
+10. `scripts/aql_check.py --context … --self …` reports no ERROR and no "not found" (it checks
+    1–8 against the metamodel, without Java); then run it with `aql_runner.py` when possible.

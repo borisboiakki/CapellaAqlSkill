@@ -18,7 +18,7 @@ Copy or link the `capella-aql/` folder into a skills directory:
 | opencode | `.opencode/skills/capella-aql/` (also reads `.claude/skills/`) | `~/.config/opencode/skills/capella-aql/` |
 
 The folder name must stay `capella-aql` (it matches the `name` in `SKILL.md`).
-The lookup and doc scripts need Python 3.9+ and nothing else. The optional offline AQL runner
+The lookup, static check and doc scripts need Python 3.9+ and nothing else. The optional offline AQL runner
 (`scripts/aql_runner.py`) also needs a JDK 17+ and a local Capella 7.0/7.1 installation, whose jars it uses
 (see `capella-aql/tools/aql-runner/README.md`).
 
@@ -38,11 +38,14 @@ capella-aql/
     metamodel/                     generated: one file per package + class index
   scripts/
     lookup.py                      metamodel lookup CLI used by the agent
+    aql_check.py                   static check of a query in pure Python (syntax, types, names, traps)
+    aqlparse.py                    AQL 7.0.0 lexer and parser used by aql_check.py
     aql_runner.py                  offline AQL runner (parse, validate, evaluate on a .capella file)
     mm.py                          shared index loader
     check_docs.py                  checks names quoted in the references
     check_examples.py              runs the aql examples of the references through the runner
     check_recipes.py               runs the recipes and compares with their expected IFE results
+    check_aql_check.py             compares aql_check.py with AQL's validator (needs the runner)
     check_derivation_overrides.py  checks the AQL equivalents of derived features against Capella
     build_metamodel_index.py       Ecore -> data/metamodel.json
     generate_metamodel_docs.py     metamodel.json -> references/metamodel/
@@ -50,8 +53,11 @@ capella-aql/
     build_services_index.py        Acceleo sources -> data/aql-services.json + reference
     build_semantic_queries_index.py  Capella sources -> data/semantic-browser-queries.json + reference
     build_m2doc_services_index.py  M2Doc docs -> data/m2doc-services.json + reference
+    build_capella_services_index.py  Capella sources -> data/capella-services.json (Java services)
+    build_ecore_index.py           EMF jar -> data/ecore.json (Ecore classes)
   tools/aql-runner/                Java sources of the offline runner (see its README)
-  data/                            generated indexes (metamodel, services, queries)
+  data/                            generated indexes (metamodel, Ecore, services, queries)
+  tests/                           unit tests of the static checker + AQL's recorded verdicts
   verification/                    queries to run in Capella to confirm the documented behaviour
 ```
 
@@ -80,10 +86,17 @@ python3 capella-aql/scripts/build_services_index.py /path/to/acceleo
 python3 capella-aql/scripts/build_semantic_queries_index.py /path/to/capella --version 7.0.1
 # M2Doc: the reference docs are on the gh-pages branch of https://github.com/ObeoNetwork/M2Doc
 python3 capella-aql/scripts/build_m2doc_services_index.py /path/to/M2Doc-gh-pages/ref-doc/4.0.2
+# Capella's Java services (Sirius contexts): the classes named in Capella's .odesign files, plus
+# Sirius' StandardServices.java (org.eclipse.sirius v7.4.x)
+python3 capella-aql/scripts/build_capella_services_index.py /path/to/capella --sirius-standard-services /path/to/StandardServices.java
+# Ecore classes (from the EMF jar the runner downloads, or any org.eclipse.emf.ecore jar)
+python3 capella-aql/scripts/build_ecore_index.py /path/to/org.eclipse.emf.ecore-2.x.jar
 python3 capella-aql/scripts/check_docs.py
 python3 capella-aql/scripts/check_examples.py --model "/path/to/capella/samples/In-Flight Entertainment System/In-Flight Entertainment System.capella"
 python3 capella-aql/scripts/check_recipes.py --model "/path/to/capella/samples/In-Flight Entertainment System/In-Flight Entertainment System.capella"
 python3 capella-aql/scripts/check_derivation_overrides.py "/path/to/capella/samples/In-Flight Entertainment System/In-Flight Entertainment System.capella"
+python3 capella-aql/scripts/check_aql_check.py --model "/path/to/capella/samples/In-Flight Entertainment System/In-Flight Entertainment System.capella" --write-expected
+(cd capella-aql && python3 -m unittest discover -s tests)
 ```
 
 The semantic browser queries are identical in Capella 7.0.1 and 7.1.1.
@@ -95,6 +108,24 @@ without Capella, so the agent can check its queries. It needs Java 11+ and downl
 dependencies on first use. Details, coverage and differences from Capella:
 [`capella-aql/tools/aql-runner/README.md`](capella-aql/tools/aql-runner/README.md).
 
+## Static checker
+
+`scripts/aql_check.py` checks a query without Java and without a model: AQL 7.0.0 syntax, then
+the types of every sub-expression, following AQL's own validator (`AstValidator`,
+`ValidationServices`) on the Capella metamodel, Ecore and the services of the chosen context
+(standard AQL, Capella's Java services in Sirius contexts, M2Doc). It reports the same messages as
+AQL (`Feature nam not found in EClass LogicalComponent`, `Couldn't find the 'x' variable`, …) with
+hints (the closest names, the subtype that declares a feature, the service's arity), plus Capella
+traps that AQL accepts silently (an enumeration or a Boolean compared with a string, a Long sum
+compared with an Integer, `allInstances()`, `->sep` in the Interpreter).
+
+`check_aql_check.py` compares it with the runner's validation on 856 queries (the reference
+examples, the 55 recipes, 94 hand-written mistakes and probes, and mutations of the examples and
+recipes: misspelled features, classes, services and literals, `.` / `->` swaps, Integer / Real
+mix-ups, swapped classes): the outcome (error, warning or none) is the same for every query, and so
+are the messages. The verdicts of the hand-written cases are recorded in `tests/`, so the unit tests
+run without Java.
+
 ## Roadmap
 
 1. ✅ **Metamodel extraction**: index, lookup tool, generated reference, overview
@@ -104,6 +135,9 @@ dependencies on first use. Details, coverage and differences from Capella:
 3. ✅ **Recipes**: 55 queries for common questions, tested on the IFE sample
    (`capella-aql/references/capella-recipes.md`); 23 checks passed in Capella 7.1.1 with M2Doc (`capella-aql/verification/phase3-checks.md`).
    The runner now computes derived features with Capella's own Java helpers
-4. Validation without Java: static check of a query (syntax + metamodel names) in Python
+4. ✅ **Validation without Java**: `scripts/aql_check.py`, a static check of a query (syntax, types,
+   metamodel names, services by context, Capella traps) in pure Python, which agrees with AQL's
+   validator on 856 tested and mutated queries; M2Doc checks to run in Capella:
+   `capella-aql/verification/phase4-checks.md`
 5. Evaluations: prompts with expected queries, with vs without the skill
 6. Packaging and release

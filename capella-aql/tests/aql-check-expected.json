@@ -1,0 +1,904 @@
+{
+ "model": "In-Flight Entertainment System.capella",
+ "self": "capellamodeller::SystemEngineering",
+ "cases": [
+  {
+   "expression": "self.eAllContents(la::LogicalComponant)",
+   "outcome": "ERROR",
+   "messages": [
+    "invalid type literal la::LogicalComponant"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(xx::LogicalComponent)",
+   "outcome": "ERROR",
+   "messages": [
+    "invalid type literal xx::LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent).nam",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().nam",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().allocatedFunction",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature allocatedFunction not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().foo()",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'foo(EClassifier=LogicalComponent)' service"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->foo()",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'foo(Sequence(EClassifier=LogicalComponent))' service"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->select(c | c.actor)->size(1)",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'size(Sequence(EClassifier=LogicalComponent),java.lang.Integer)' service"
+   ]
+  },
+  {
+   "expression": "pa::PhysicalComponentNature::NOD",
+   "outcome": "ERROR",
+   "messages": [
+    "invalid enum literal: no literal registered with this name"
+   ]
+  },
+  {
+   "expression": "pa::PhysicalComponentNatur::NODE",
+   "outcome": "ERROR",
+   "messages": [
+    "invalid enum literal: no literal registered with this name"
+   ]
+  },
+  {
+   "expression": "x.name",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'x' variable"
+   ]
+  },
+  {
+   "expression": "\"abc\"",
+   "outcome": "ERROR",
+   "messages": [
+    "token recognition error at: '\"'"
+   ]
+  },
+  {
+   "expression": "true && true",
+   "outcome": "ERROR",
+   "messages": [
+    "token recognition error at: '&'"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->select(c | c.nature = 'NODE')",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nature not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(pa::PhysicalComponent)->select(c | c.nature = 'NODE')",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "not 1 = 2",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'not(java.lang.Integer)' service"
+   ]
+  },
+  {
+   "expression": "5 / 2.0",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'divOp(java.lang.Integer,java.lang.Double)' service"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(cs::Part)->first().type.allocatedFunctions",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature allocatedFunctions not found in EClass Type"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().eContainer().name",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature name not found in EClass EAnnotation",
+    "Feature name not found in EClass ModelElement"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->select(c | )",
+   "outcome": "ERROR",
+   "messages": [
+    "missing expression"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->select(c | c.name = 'a'",
+   "outcome": "ERROR",
+   "messages": [
+    "missing ')'"
+   ]
+  },
+  {
+   "expression": "self.name.toUpper(",
+   "outcome": "ERROR",
+   "messages": [
+    "missing ')'"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().oclAsType(la::Foo)",
+   "outcome": "ERROR",
+   "messages": [
+    "invalid type literal la::Foo"
+   ]
+  },
+  {
+   "expression": "let a = 1 in b",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'b' variable"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->select(c | c.actor)->collect(c | c.nam)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->filter(la::LogicalComponent).allocatedFunctions.outgoing.nam",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ActivityEdge"
+   ]
+  },
+  {
+   "expression": "'a' + 1",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.ownedArchitectures->first().name.substring(1,2,3)",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'substring(EClassifier=EString,java.lang.Integer,java.lang.Integer,java.lang.Integer)' service"
+   ]
+  },
+  {
+   "expression": "Sequence{1,2}->sum() = 3",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->sortedBy(c | c.name).getLabel()",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().getFullLabel()",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().isActor()",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'isActor(EClassifier=LogicalComponent)' service"
+   ]
+  },
+  {
+   "expression": "self.allInstances()",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'allInstances(EClassifier=SystemEngineering)' service"
+   ]
+  },
+  {
+   "expression": "la::LogicalComponent.allInstances()",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->select(c | c.actor = 'true')",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().ownedPropertyValues->first().value",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature value not found in EClass AbstractPropertyValue"
+   ]
+  },
+  {
+   "expression": "self.eContents()->first().name",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature name not found in EClass AbstractConstraint",
+    "Feature name not found in EClass ElementExtension",
+    "Feature name not found in EClass ModelElement",
+    "Feature name not found in EClass NamingRule",
+    "Feature name not found in EClass ReuseLink",
+    "Feature name not found in EClass Trace"
+   ]
+  },
+  {
+   "expression": "self.eAllContents()->first().name",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature name not found in EClass AbstractCapabilityExtend",
+    "Feature name not found in EClass AbstractCapabilityGeneralization",
+    "Feature name not found in EClass AbstractCapabilityInclude",
+    "Feature name not found in EClass AbstractCapabilityRealization",
+    "Feature name not found in EClass AbstractConstraint",
+    "Feature name not found in EClass AbstractDeploymentLink",
+    "Feature name not found in EClass AbstractFunctionAbstractCapabilityInvolvement",
+    "Feature name not found in EClass AbstractPhysicalInstance",
+    "Feature name not found in EClass AbstractStateRealization",
+    "Feature name not found in EClass ActivityAllocation",
+    "Feature name not found in EClass ActivityEdge",
+    "Feature name not found in EClass ActivityGroup",
+    "Feature name not found in EClass CapabilityExploitation",
+    "Feature name not found in EClass CapabilityInvolvement",
+    "Feature name not found in EClass CapabilityRealizationInvolvement",
+    "Feature name not found in EClass CapellaElement",
+    "Feature name not found in EClass CommunicationLink",
+    "Feature name not found in EClass ComponentExchangeAllocation",
+    "Feature name not found in EClass ComponentExchangeEnd",
+    "Feature name not found in EClass ComponentExchangeFunctionalExchangeAllocation",
+    "Feature name not found in EClass ComponentExchangeRealization",
+    "Feature name not found in EClass ComponentFunctionalAllocation",
+    "Feature name not found in EClass ComponentPortAllocation",
+    "Feature name not found in EClass ComponentPortAllocationEnd",
+    "Feature name not found in EClass ComponentRealization",
+    "Feature name not found in EClass ConceptCompliance",
+    "Feature name not found in EClass ControlNode",
+    "Feature name not found in EClass ElementExtension",
+    "Feature name not found in EClass EntityOperationalCapabilityInvolvement",
+    "Feature name not found in EClass ExceptionHandler",
+    "Feature name not found in EClass ExchangeContainment",
+    "Feature name not found in EClass ExchangeItemRealization",
+    "Feature name not found in EClass ExchangeSpecificationRealization",
+    "Feature name not found in EClass FunctionRealization",
+    "Feature name not found in EClass FunctionalChainAbstractCapabilityInvolvement",
+    "Feature name not found in EClass FunctionalChainInvolvement",
+    "Feature name not found in EClass FunctionalChainRealization",
+    "Feature name not found in EClass FunctionalExchangeRealization",
+    "Feature name not found in EClass Generalization",
+    "Feature name not found in EClass InformationRealization",
+    "Feature name not found in EClass InstanceDeploymentLink",
+    "Feature name not found in EClass InterfaceAllocation",
+    "Feature name not found in EClass InterfaceImplementation",
+    "Feature name not found in EClass InterfaceUse",
+    "Feature name not found in EClass KeyPart",
+    "Feature name not found in EClass KeyValue",
+    "Feature name not found in EClass LibraryReference",
+    "Feature name not found in EClass LogicalArchitectureRealization",
+    "Feature name not found in EClass MessageReference",
+    "Feature name not found in EClass MissionInvolvement",
+    "Feature name not found in EClass ModelElement",
+    "Feature name not found in EClass ModelRoot",
+    "Feature name not found in EClass NamingRule",
+    "Feature name not found in EClass OperationAllocation",
+    "Feature name not found in EClass OperationalAnalysisRealization",
+    "Feature name not found in EClass PhysicalArchitectureRealization",
+    "Feature name not found in EClass PhysicalArtifactRealization",
+    "Feature name not found in EClass PhysicalLinkEnd",
+    "Feature name not found in EClass PhysicalLinkRealization",
+    "Feature name not found in EClass PhysicalPathInvolvement",
+    "Feature name not found in EClass PhysicalPathRealization",
+    "Feature name not found in EClass PhysicalPortRealization",
+    "Feature name not found in EClass PortAllocation",
+    "Feature name not found in EClass PortRealization",
+    "Feature name not found in EClass ReuseLink",
+    "Feature name not found in EClass RoleAllocation",
+    "Feature name not found in EClass ScenarioRealization",
+    "Feature name not found in EClass SequenceLink",
+    "Feature name not found in EClass SequenceMessageValuation",
+    "Feature name not found in EClass StateEventRealization",
+    "Feature name not found in EClass StateTransitionRealization",
+    "Feature name not found in EClass SystemAnalysisRealization",
+    "Feature name not found in EClass Trace",
+    "Feature name not found in EClass ValuePart"
+   ]
+  },
+  {
+   "expression": "self.eAllContents()->first().nam",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass AbstractBooleanValue",
+    "Feature nam not found in EClass AbstractCapabilityExtend",
+    "Feature nam not found in EClass AbstractCapabilityExtensionPoint",
+    "Feature nam not found in EClass AbstractCapabilityGeneralization",
+    "Feature nam not found in EClass AbstractCapabilityInclude",
+    "Feature nam not found in EClass AbstractCapabilityPkg",
+    "Feature nam not found in EClass AbstractCapabilityRealization",
+    "Feature nam not found in EClass AbstractConstraint",
+    "Feature nam not found in EClass AbstractDeploymentLink",
+    "Feature nam not found in EClass AbstractEnumerationValue",
+    "Feature nam not found in EClass AbstractFunction",
+    "Feature nam not found in EClass AbstractFunctionAbstractCapabilityInvolvement",
+    "Feature nam not found in EClass AbstractPhysicalInstance",
+    "Feature nam not found in EClass AbstractPropertyValue",
+    "Feature nam not found in EClass AbstractState",
+    "Feature nam not found in EClass AbstractStateRealization",
+    "Feature nam not found in EClass AbstractStringValue",
+    "Feature nam not found in EClass AbstractType",
+    "Feature nam not found in EClass ActivityAllocation",
+    "Feature nam not found in EClass ActivityEdge",
+    "Feature nam not found in EClass ActivityGroup",
+    "Feature nam not found in EClass ActivityNode",
+    "Feature nam not found in EClass Association",
+    "Feature nam not found in EClass Capability",
+    "Feature nam not found in EClass CapabilityConfiguration",
+    "Feature nam not found in EClass CapabilityExploitation",
+    "Feature nam not found in EClass CapabilityInvolvement",
+    "Feature nam not found in EClass CapabilityPkg",
+    "Feature nam not found in EClass CapabilityRealization",
+    "Feature nam not found in EClass CapabilityRealizationInvolvement",
+    "Feature nam not found in EClass CapabilityRealizationPkg",
+    "Feature nam not found in EClass CapellaElement",
+    "Feature nam not found in EClass Class",
+    "Feature nam not found in EClass Collection",
+    "Feature nam not found in EClass CommunicationLink",
+    "Feature nam not found in EClass CommunicationMean",
+    "Feature nam not found in EClass CommunityOfInterestComposition",
+    "Feature nam not found in EClass CompliancyDefinition",
+    "Feature nam not found in EClass CompliancyDefinitionPkg",
+    "Feature nam not found in EClass ComponentExchange",
+    "Feature nam not found in EClass ComponentExchangeAllocation",
+    "Feature nam not found in EClass ComponentExchangeCategory",
+    "Feature nam not found in EClass ComponentExchangeEnd",
+    "Feature nam not found in EClass ComponentExchangeFunctionalExchangeAllocation",
+    "Feature nam not found in EClass ComponentExchangeRealization",
+    "Feature nam not found in EClass ComponentFunctionalAllocation",
+    "Feature nam not found in EClass ComponentPortAllocation",
+    "Feature nam not found in EClass ComponentPortAllocationEnd",
+    "Feature nam not found in EClass ComponentRealization",
+    "Feature nam not found in EClass Concept",
+    "Feature nam not found in EClass ConceptCompliance",
+    "Feature nam not found in EClass ConceptPkg",
+    "Feature nam not found in EClass ConfigurationItem",
+    "Feature nam not found in EClass ConfigurationItemPkg",
+    "Feature nam not found in EClass ConstraintDuration",
+    "Feature nam not found in EClass ControlNode",
+    "Feature nam not found in EClass DataPkg",
+    "Feature nam not found in EClass DataType",
+    "Feature nam not found in EClass DataValue",
+    "Feature nam not found in EClass DeploymentAspect",
+    "Feature nam not found in EClass DeploymentConfiguration",
+    "Feature nam not found in EClass EPBSArchitecture",
+    "Feature nam not found in EClass ElementExtension",
+    "Feature nam not found in EClass Entity",
+    "Feature nam not found in EClass EntityOperationalCapabilityInvolvement",
+    "Feature nam not found in EClass EntityPkg",
+    "Feature nam not found in EClass EnumerationLiteral",
+    "Feature nam not found in EClass EnumerationPropertyLiteral",
+    "Feature nam not found in EClass EnumerationPropertyType",
+    "Feature nam not found in EClass Event",
+    "Feature nam not found in EClass Exception",
+    "Feature nam not found in EClass ExceptionHandler",
+    "Feature nam not found in EClass ExchangeCategory",
+    "Feature nam not found in EClass ExchangeContainment",
+    "Feature nam not found in EClass ExchangeItem",
+    "Feature nam not found in EClass ExchangeItemAllocation",
+    "Feature nam not found in EClass ExchangeItemElement",
+    "Feature nam not found in EClass ExchangeItemInstance",
+    "Feature nam not found in EClass ExchangeItemRealization",
+    "Feature nam not found in EClass ExchangeLink",
+    "Feature nam not found in EClass ExchangeSpecificationRealization",
+    "Feature nam not found in EClass Feature",
+    "Feature nam not found in EClass Folder",
+    "Feature nam not found in EClass FunctionPkg",
+    "Feature nam not found in EClass FunctionPort",
+    "Feature nam not found in EClass FunctionRealization",
+    "Feature nam not found in EClass FunctionSpecification",
+    "Feature nam not found in EClass FunctionalChain",
+    "Feature nam not found in EClass FunctionalChainAbstractCapabilityInvolvement",
+    "Feature nam not found in EClass FunctionalChainInvolvement",
+    "Feature nam not found in EClass FunctionalChainRealization",
+    "Feature nam not found in EClass FunctionalExchange",
+    "Feature nam not found in EClass FunctionalExchangeRealization",
+    "Feature nam not found in EClass FunctionalExchangeSpecification",
+    "Feature nam not found in EClass Gate",
+    "Feature nam not found in EClass GeneralClass",
+    "Feature nam not found in EClass Generalization",
+    "Feature nam not found in EClass GenericPkg",
+    "Feature nam not found in EClass InformationRealization",
+    "Feature nam not found in EClass InputPin",
+    "Feature nam not found in EClass InstanceDeploymentLink",
+    "Feature nam not found in EClass InstanceRole",
+    "Feature nam not found in EClass InteractionFragment",
+    "Feature nam not found in EClass Interface",
+    "Feature nam not found in EClass InterfaceAllocation",
+    "Feature nam not found in EClass InterfaceImplementation",
+    "Feature nam not found in EClass InterfacePkg",
+    "Feature nam not found in EClass InterfaceUse",
+    "Feature nam not found in EClass ItemInConcept",
+    "Feature nam not found in EClass KeyPart",
+    "Feature nam not found in EClass KeyValue",
+    "Feature nam not found in EClass LibraryReference",
+    "Feature nam not found in EClass LiteralBooleanValue",
+    "Feature nam not found in EClass Location",
+    "Feature nam not found in EClass LogicalArchitecture",
+    "Feature nam not found in EClass LogicalArchitectureRealization",
+    "Feature nam not found in EClass LogicalComponent",
+    "Feature nam not found in EClass LogicalComponentPkg",
+    "Feature nam not found in EClass LogicalFunction",
+    "Feature nam not found in EClass LogicalFunctionPkg",
+    "Feature nam not found in EClass Message",
+    "Feature nam not found in EClass MessageReference",
+    "Feature nam not found in EClass Mission",
+    "Feature nam not found in EClass MissionInvolvement",
+    "Feature nam not found in EClass MissionPkg",
+    "Feature nam not found in EClass ModelElement",
+    "Feature nam not found in EClass ModelRoot",
+    "Feature nam not found in EClass ModellingArchitecture",
+    "Feature nam not found in EClass ModellingArchitecturePkg",
+    "Feature nam not found in EClass NamingRule",
+    "Feature nam not found in EClass NumericValue",
+    "Feature nam not found in EClass OperationAllocation",
+    "Feature nam not found in EClass OperationalActivity",
+    "Feature nam not found in EClass OperationalActivityPkg",
+    "Feature nam not found in EClass OperationalAnalysisRealization",
+    "Feature nam not found in EClass OperationalCapability",
+    "Feature nam not found in EClass OperationalCapabilityPkg",
+    "Feature nam not found in EClass OrganisationalUnitComposition",
+    "Feature nam not found in EClass OutputPin",
+    "Feature nam not found in EClass Parameter",
+    "Feature nam not found in EClass Part",
+    "Feature nam not found in EClass PhysicalArchitecture",
+    "Feature nam not found in EClass PhysicalArchitecturePkg",
+    "Feature nam not found in EClass PhysicalArchitectureRealization",
+    "Feature nam not found in EClass PhysicalArtifactRealization",
+    "Feature nam not found in EClass PhysicalComponent",
+    "Feature nam not found in EClass PhysicalComponentPkg",
+    "Feature nam not found in EClass PhysicalFunction",
+    "Feature nam not found in EClass PhysicalFunctionPkg",
+    "Feature nam not found in EClass PhysicalLink",
+    "Feature nam not found in EClass PhysicalLinkCategory",
+    "Feature nam not found in EClass PhysicalLinkEnd",
+    "Feature nam not found in EClass PhysicalLinkRealization",
+    "Feature nam not found in EClass PhysicalPath",
+    "Feature nam not found in EClass PhysicalPathInvolvement",
+    "Feature nam not found in EClass PhysicalPathRealization",
+    "Feature nam not found in EClass PhysicalPortRealization",
+    "Feature nam not found in EClass PortAllocation",
+    "Feature nam not found in EClass PortRealization",
+    "Feature nam not found in EClass Property",
+    "Feature nam not found in EClass PropertyValueGroup",
+    "Feature nam not found in EClass PropertyValuePkg",
+    "Feature nam not found in EClass Pseudostate",
+    "Feature nam not found in EClass Region",
+    "Feature nam not found in EClass ReuseLink",
+    "Feature nam not found in EClass Role",
+    "Feature nam not found in EClass RoleAllocation",
+    "Feature nam not found in EClass RoleAssemblyUsage",
+    "Feature nam not found in EClass RolePkg",
+    "Feature nam not found in EClass Scenario",
+    "Feature nam not found in EClass ScenarioRealization",
+    "Feature nam not found in EClass SequenceLink",
+    "Feature nam not found in EClass SequenceMessage",
+    "Feature nam not found in EClass SequenceMessageValuation",
+    "Feature nam not found in EClass Signal",
+    "Feature nam not found in EClass SignalInstance",
+    "Feature nam not found in EClass StateEvent",
+    "Feature nam not found in EClass StateEventRealization",
+    "Feature nam not found in EClass StateMachine",
+    "Feature nam not found in EClass StateTransition",
+    "Feature nam not found in EClass StateTransitionRealization",
+    "Feature nam not found in EClass SystemAnalysisRealization",
+    "Feature nam not found in EClass SystemCommunicationHook",
+    "Feature nam not found in EClass SystemComponent",
+    "Feature nam not found in EClass SystemComponentPkg",
+    "Feature nam not found in EClass SystemEngineering",
+    "Feature nam not found in EClass SystemFunction",
+    "Feature nam not found in EClass SystemFunctionPkg",
+    "Feature nam not found in EClass TimeLapse",
+    "Feature nam not found in EClass Trace",
+    "Feature nam not found in EClass Unit",
+    "Feature nam not found in EClass ValuePart",
+    "Feature nam not found in EClass ValueSpecification"
+   ]
+  },
+  {
+   "expression": "self.eInverse()->first().name",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature name not found in EClass AbstractConstraint",
+    "Feature name not found in EClass AbstractTrace",
+    "Feature name not found in EClass CatalogElementLink",
+    "Feature name not found in EClass EAnnotation",
+    "Feature name not found in EClass GenericTrace",
+    "Feature name not found in EClass ModelElement",
+    "Feature name not found in EClass ReuseLink"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(cs::Component)->select(c | c.oclIsKindOf(la::LogicalComponent)).allocatedFunctions",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(cs::Component)->select(c | c.oclIsKindOf(la::LogicalComponent))->first().allocatedFunctions",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(cs::Component)->first()->collect(c | if c.oclIsKindOf(la::LogicalComponent) then c.allocatedLogicalFunctions else null endif)",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(cs::Component)->first()->collect(c | if c.oclIsKindOf(la::LogicalComponent) then c.oclAsType(la::LogicalComponent).allocatedLogicalFunctions else null endif)",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent).select(c | c.actor)",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'select(EClassifier=LogicalComponent,Lambda(EClassifier=LogicalComponent, EClassifier=EBoolean))' service"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent).size()",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'size(EClassifier=LogicalComponent)' service"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first()->size()",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().size()",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'size(EClassifier=LogicalComponent)' service"
+   ]
+  },
+  {
+   "expression": "self.name.size()",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().toUpper()",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'toUpper(EClassifier=LogicalComponent)' service"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent).name.toUpper()",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent).toUpper()",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'toUpper(EClassifier=LogicalComponent)' service"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().name->toUpper()",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'toUpper(Set(EClassifier=EString))' service"
+   ]
+  },
+  {
+   "expression": "let x = self.eAllContents(la::LogicalComponent)->first() in if true then x else self endif.name",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "let x = self.eAllContents(la::LogicalComponent)->first() in if true then x else self.ownedArchitectures->first() endif.nam",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass LogicalComponent",
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().eContainer(la::LogicalComponent).nam",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().eContainerOrSelf(la::LogicalComponent).nam",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents({la::LogicalComponent | pa::PhysicalComponent}).nature",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nature not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().oclAsType(pa::PhysicalComponent).nature",
+   "outcome": "ERROR",
+   "messages": [
+    "EClassifier=LogicalComponent is not compatible with type EClassifierLiteral=PhysicalComponent",
+    "Nothing will be left after calling oclAsType:"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->any(c | c.actor).nam",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->closure(c | c.subLogicalComponents).nam",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->sortedBy(c | c.nam)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "Sequence{1, 'a'}->first().size()",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->select(c : la::LogicalComponent | c.nam)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->select(c : pa::PhysicalComponent | c.nature = pa::PhysicalComponentNature::NODE)",
+   "outcome": "ERROR",
+   "messages": [
+    "EClassifier=LogicalComponent is incompatible with declaration [EClassifier=PhysicalComponent].",
+    "Feature nature not found in EClass LogicalComponent"
+   ]
+  },
+  {
+   "expression": "1 < 2.0",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "1 = 1.0",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "1 + 2.0",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'add(java.lang.Integer,java.lang.Double)' service"
+   ]
+  },
+  {
+   "expression": "'a' < 'b'",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().description.trim()",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(pa::PhysicalComponent)->first().nature.name",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'aqlFeatureAccess(EClassifier=PhysicalComponentNature,java.lang.String)' service"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(pa::PhysicalComponent)->first().nature.toUpper()",
+   "outcome": "ERROR",
+   "messages": [
+    "Couldn't find the 'toUpper(EClassifier=PhysicalComponentNature)' service"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().eClass().name",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().eClass().nam",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass EClass"
+   ]
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().eGet('name')",
+   "outcome": "OK",
+   "messages": []
+  },
+  {
+   "expression": "self.eAllContents(la::LogicalComponent)->first().allocatedFunctions->first().eContainer().name",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature name not found in EClass ActivityGroup",
+    "Feature name not found in EClass EAnnotation",
+    "Feature name not found in EClass ModelElement"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->size()",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->filter(cs::Component)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture",
+    "Nothing will be left after calling filter:"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->select(x | true)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->select(x | x.foo)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->collect(x | x.name)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->first()",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->first().name",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->sortedBy(x | x)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->asSet()",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->isEmpty()",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->sep(', ')",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->including(1)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->any(x | true)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->exists(x | true)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->closure(x | x)",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam + Sequence{1}",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->sum()",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture",
+    "Sum can only be used on a collection of numbers."
+   ]
+  },
+  {
+   "expression": "self.ownedArchitectures.nam->notEmpty() and true",
+   "outcome": "ERROR",
+   "messages": [
+    "Feature nam not found in EClass ModellingArchitecture"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1550 @@
+{
+ "source": "EMF org.eclipse.emf.ecore-2.44.0.jar",
+ "packages": {
+  "ecore": {
+   "nsURI": "http://www.eclipse.org/emf/2002/Ecore",
+   "file": "Ecore.ecore",
+   "parent": null,
+   "description": null
+  }
+ },
+ "classifiers": {
+  "ecore::EAnnotation": {
+   "name": "EAnnotation",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::EModelElement"
+   ],
+   "features": [
+    {
+     "name": "source",
+     "kind": "attribute",
+     "type": "ecore::EString",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "details",
+     "kind": "reference",
+     "type": "ecore::EStringToStringMapEntry",
+     "lower": 0,
+     "many": true,
+     "containment": true
+    },
+    {
+     "name": "eModelElement",
+     "kind": "reference",
+     "type": "ecore::EModelElement",
+     "lower": 0,
+     "many": false,
+     "opposite": "ecore::EModelElement.eAnnotations"
+    },
+    {
+     "name": "contents",
+     "kind": "reference",
+     "type": "ecore::EObject",
+     "lower": 0,
+     "many": true,
+     "containment": true
+    },
+    {
+     "name": "references",
+     "kind": "reference",
+     "type": "ecore::EObject",
+     "lower": 0,
+     "many": true
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EAttribute": {
+   "name": "EAttribute",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::EStructuralFeature"
+   ],
+   "features": [
+    {
+     "name": "iD",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "eAttributeType",
+     "kind": "reference",
+     "type": "ecore::EDataType",
+     "lower": 1,
+     "many": false,
+     "derived": true,
+     "readOnly": true
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EBigDecimal": {
+   "name": "EBigDecimal",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.math.BigDecimal"
+  },
+  "ecore::EBigInteger": {
+   "name": "EBigInteger",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.math.BigInteger"
+  },
+  "ecore::EBoolean": {
+   "name": "EBoolean",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "boolean"
+  },
+  "ecore::EBooleanObject": {
+   "name": "EBooleanObject",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.Boolean"
+  },
+  "ecore::EByte": {
+   "name": "EByte",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "byte"
+  },
+  "ecore::EByteArray": {
+   "name": "EByteArray",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "byte[]"
+  },
+  "ecore::EByteObject": {
+   "name": "EByteObject",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.Byte"
+  },
+  "ecore::EChar": {
+   "name": "EChar",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "char"
+  },
+  "ecore::ECharacterObject": {
+   "name": "ECharacterObject",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.Character"
+  },
+  "ecore::EClass": {
+   "name": "EClass",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::EClassifier"
+   ],
+   "features": [
+    {
+     "name": "abstract",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "interface",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "eSuperTypes",
+     "kind": "reference",
+     "type": "ecore::EClass",
+     "lower": 0,
+     "many": true
+    },
+    {
+     "name": "eOperations",
+     "kind": "reference",
+     "type": "ecore::EOperation",
+     "lower": 0,
+     "many": true,
+     "containment": true,
+     "opposite": "ecore::EOperation.eContainingClass"
+    },
+    {
+     "name": "eAllAttributes",
+     "kind": "reference",
+     "type": "ecore::EAttribute",
+     "lower": 0,
+     "many": true,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eAllReferences",
+     "kind": "reference",
+     "type": "ecore::EReference",
+     "lower": 0,
+     "many": true,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eReferences",
+     "kind": "reference",
+     "type": "ecore::EReference",
+     "lower": 0,
+     "many": true,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eAttributes",
+     "kind": "reference",
+     "type": "ecore::EAttribute",
+     "lower": 0,
+     "many": true,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eAllContainments",
+     "kind": "reference",
+     "type": "ecore::EReference",
+     "lower": 0,
+     "many": true,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eAllOperations",
+     "kind": "reference",
+     "type": "ecore::EOperation",
+     "lower": 0,
+     "many": true,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eAllStructuralFeatures",
+     "kind": "reference",
+     "type": "ecore::EStructuralFeature",
+     "lower": 0,
+     "many": true,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eAllSuperTypes",
+     "kind": "reference",
+     "type": "ecore::EClass",
+     "lower": 0,
+     "many": true,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eIDAttribute",
+     "kind": "reference",
+     "type": "ecore::EAttribute",
+     "lower": 0,
+     "many": false,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eStructuralFeatures",
+     "kind": "reference",
+     "type": "ecore::EStructuralFeature",
+     "lower": 0,
+     "many": true,
+     "containment": true,
+     "opposite": "ecore::EStructuralFeature.eContainingClass"
+    },
+    {
+     "name": "eGenericSuperTypes",
+     "kind": "reference",
+     "type": "ecore::EGenericType",
+     "lower": 0,
+     "many": true,
+     "containment": true
+    },
+    {
+     "name": "eAllGenericSuperTypes",
+     "kind": "reference",
+     "type": "ecore::EGenericType",
+     "lower": 0,
+     "many": true,
+     "derived": true,
+     "readOnly": true
+    }
+   ],
+   "operations": [
+    {
+     "name": "isSuperTypeOf",
+     "type": "ecore::EBoolean",
+     "many": false,
+     "parameters": [
+      {
+       "name": "someClass",
+       "type": "ecore::EClass"
+      }
+     ]
+    },
+    {
+     "name": "getFeatureCount",
+     "type": "ecore::EInt",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "getEStructuralFeature",
+     "type": "ecore::EStructuralFeature",
+     "many": false,
+     "parameters": [
+      {
+       "name": "featureID",
+       "type": "ecore::EInt"
+      }
+     ]
+    },
+    {
+     "name": "getFeatureID",
+     "type": "ecore::EInt",
+     "many": false,
+     "parameters": [
+      {
+       "name": "feature",
+       "type": "ecore::EStructuralFeature"
+      }
+     ]
+    },
+    {
+     "name": "getEStructuralFeature",
+     "type": "ecore::EStructuralFeature",
+     "many": false,
+     "parameters": [
+      {
+       "name": "featureName",
+       "type": "ecore::EString"
+      }
+     ]
+    },
+    {
+     "name": "getOperationCount",
+     "type": "ecore::EInt",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "getEOperation",
+     "type": "ecore::EOperation",
+     "many": false,
+     "parameters": [
+      {
+       "name": "operationID",
+       "type": "ecore::EInt"
+      }
+     ]
+    },
+    {
+     "name": "getOperationID",
+     "type": "ecore::EInt",
+     "many": false,
+     "parameters": [
+      {
+       "name": "operation",
+       "type": "ecore::EOperation"
+      }
+     ]
+    },
+    {
+     "name": "getOverride",
+     "type": "ecore::EOperation",
+     "many": false,
+     "parameters": [
+      {
+       "name": "operation",
+       "type": "ecore::EOperation"
+      }
+     ]
+    },
+    {
+     "name": "getFeatureType",
+     "type": "ecore::EGenericType",
+     "many": false,
+     "parameters": [
+      {
+       "name": "feature",
+       "type": "ecore::EStructuralFeature"
+      }
+     ]
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EClassifier": {
+   "name": "EClassifier",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": true,
+   "interface": false,
+   "superTypes": [
+    "ecore::ENamedElement"
+   ],
+   "features": [
+    {
+     "name": "instanceClassName",
+     "kind": "attribute",
+     "type": "ecore::EString",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "instanceClass",
+     "kind": "attribute",
+     "type": "ecore::EJavaClass",
+     "lower": 0,
+     "many": false,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "defaultValue",
+     "kind": "attribute",
+     "type": "ecore::EJavaObject",
+     "lower": 0,
+     "many": false,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "instanceTypeName",
+     "kind": "attribute",
+     "type": "ecore::EString",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "ePackage",
+     "kind": "reference",
+     "type": "ecore::EPackage",
+     "lower": 0,
+     "many": false,
+     "readOnly": true,
+     "opposite": "ecore::EPackage.eClassifiers"
+    },
+    {
+     "name": "eTypeParameters",
+     "kind": "reference",
+     "type": "ecore::ETypeParameter",
+     "lower": 0,
+     "many": true,
+     "containment": true
+    }
+   ],
+   "operations": [
+    {
+     "name": "isInstance",
+     "type": "ecore::EBoolean",
+     "many": false,
+     "parameters": [
+      {
+       "name": "object",
+       "type": "ecore::EJavaObject"
+      }
+     ]
+    },
+    {
+     "name": "getClassifierID",
+     "type": "ecore::EInt",
+     "many": false,
+     "parameters": []
+    }
+   ],
+   "subTypes": [
+    "ecore::EClass",
+    "ecore::EDataType"
+   ]
+  },
+  "ecore::EDataType": {
+   "name": "EDataType",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::EClassifier"
+   ],
+   "features": [
+    {
+     "name": "serializable",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false,
+     "default": "true"
+    }
+   ],
+   "subTypes": [
+    "ecore::EEnum"
+   ]
+  },
+  "ecore::EDate": {
+   "name": "EDate",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.util.Date"
+  },
+  "ecore::EDiagnosticChain": {
+   "name": "EDiagnosticChain",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "org.eclipse.emf.common.util.DiagnosticChain"
+  },
+  "ecore::EDouble": {
+   "name": "EDouble",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "double"
+  },
+  "ecore::EDoubleObject": {
+   "name": "EDoubleObject",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.Double"
+  },
+  "ecore::EEList": {
+   "name": "EEList",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "org.eclipse.emf.common.util.EList"
+  },
+  "ecore::EEnum": {
+   "name": "EEnum",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::EDataType"
+   ],
+   "features": [
+    {
+     "name": "eLiterals",
+     "kind": "reference",
+     "type": "ecore::EEnumLiteral",
+     "lower": 0,
+     "many": true,
+     "containment": true,
+     "opposite": "ecore::EEnumLiteral.eEnum"
+    }
+   ],
+   "operations": [
+    {
+     "name": "getEEnumLiteral",
+     "type": "ecore::EEnumLiteral",
+     "many": false,
+     "parameters": [
+      {
+       "name": "name",
+       "type": "ecore::EString"
+      }
+     ]
+    },
+    {
+     "name": "getEEnumLiteral",
+     "type": "ecore::EEnumLiteral",
+     "many": false,
+     "parameters": [
+      {
+       "name": "value",
+       "type": "ecore::EInt"
+      }
+     ]
+    },
+    {
+     "name": "getEEnumLiteralByLiteral",
+     "type": "ecore::EEnumLiteral",
+     "many": false,
+     "parameters": [
+      {
+       "name": "literal",
+       "type": "ecore::EString"
+      }
+     ]
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EEnumLiteral": {
+   "name": "EEnumLiteral",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::ENamedElement"
+   ],
+   "features": [
+    {
+     "name": "value",
+     "kind": "attribute",
+     "type": "ecore::EInt",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "instance",
+     "kind": "attribute",
+     "type": "ecore::EEnumerator",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "literal",
+     "kind": "attribute",
+     "type": "ecore::EString",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "eEnum",
+     "kind": "reference",
+     "type": "ecore::EEnum",
+     "lower": 0,
+     "many": false,
+     "readOnly": true,
+     "opposite": "ecore::EEnum.eLiterals"
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EEnumerator": {
+   "name": "EEnumerator",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "org.eclipse.emf.common.util.Enumerator"
+  },
+  "ecore::EFactory": {
+   "name": "EFactory",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::EModelElement"
+   ],
+   "features": [
+    {
+     "name": "ePackage",
+     "kind": "reference",
+     "type": "ecore::EPackage",
+     "lower": 1,
+     "many": false,
+     "opposite": "ecore::EPackage.eFactoryInstance"
+    }
+   ],
+   "operations": [
+    {
+     "name": "create",
+     "type": "ecore::EObject",
+     "many": false,
+     "parameters": [
+      {
+       "name": "eClass",
+       "type": "ecore::EClass"
+      }
+     ]
+    },
+    {
+     "name": "createFromString",
+     "type": "ecore::EJavaObject",
+     "many": false,
+     "parameters": [
+      {
+       "name": "eDataType",
+       "type": "ecore::EDataType"
+      },
+      {
+       "name": "literalValue",
+       "type": "ecore::EString"
+      }
+     ]
+    },
+    {
+     "name": "convertToString",
+     "type": "ecore::EString",
+     "many": false,
+     "parameters": [
+      {
+       "name": "eDataType",
+       "type": "ecore::EDataType"
+      },
+      {
+       "name": "instanceValue",
+       "type": "ecore::EJavaObject"
+      }
+     ]
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EFeatureMap": {
+   "name": "EFeatureMap",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "org.eclipse.emf.ecore.util.FeatureMap"
+  },
+  "ecore::EFeatureMapEntry": {
+   "name": "EFeatureMapEntry",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "org.eclipse.emf.ecore.util.FeatureMap$Entry"
+  },
+  "ecore::EFloat": {
+   "name": "EFloat",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "float"
+  },
+  "ecore::EFloatObject": {
+   "name": "EFloatObject",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.Float"
+  },
+  "ecore::EGenericType": {
+   "name": "EGenericType",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::EObject"
+   ],
+   "features": [
+    {
+     "name": "eUpperBound",
+     "kind": "reference",
+     "type": "ecore::EGenericType",
+     "lower": 0,
+     "many": false,
+     "containment": true
+    },
+    {
+     "name": "eTypeArguments",
+     "kind": "reference",
+     "type": "ecore::EGenericType",
+     "lower": 0,
+     "many": true,
+     "containment": true
+    },
+    {
+     "name": "eRawType",
+     "kind": "reference",
+     "type": "ecore::EClassifier",
+     "lower": 1,
+     "many": false,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eLowerBound",
+     "kind": "reference",
+     "type": "ecore::EGenericType",
+     "lower": 0,
+     "many": false,
+     "containment": true
+    },
+    {
+     "name": "eTypeParameter",
+     "kind": "reference",
+     "type": "ecore::ETypeParameter",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "eClassifier",
+     "kind": "reference",
+     "type": "ecore::EClassifier",
+     "lower": 0,
+     "many": false
+    }
+   ],
+   "operations": [
+    {
+     "name": "isInstance",
+     "type": "ecore::EBoolean",
+     "many": false,
+     "parameters": [
+      {
+       "name": "object",
+       "type": "ecore::EJavaObject"
+      }
+     ]
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EInt": {
+   "name": "EInt",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "int"
+  },
+  "ecore::EIntegerObject": {
+   "name": "EIntegerObject",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.Integer"
+  },
+  "ecore::EInvocationTargetException": {
+   "name": "EInvocationTargetException",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.reflect.InvocationTargetException"
+  },
+  "ecore::EJavaClass": {
+   "name": "EJavaClass",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.Class"
+  },
+  "ecore::EJavaObject": {
+   "name": "EJavaObject",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.Object"
+  },
+  "ecore::ELong": {
+   "name": "ELong",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "long"
+  },
+  "ecore::ELongObject": {
+   "name": "ELongObject",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.Long"
+  },
+  "ecore::EMap": {
+   "name": "EMap",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.util.Map"
+  },
+  "ecore::EModelElement": {
+   "name": "EModelElement",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": true,
+   "interface": false,
+   "superTypes": [
+    "ecore::EObject"
+   ],
+   "features": [
+    {
+     "name": "eAnnotations",
+     "kind": "reference",
+     "type": "ecore::EAnnotation",
+     "lower": 0,
+     "many": true,
+     "containment": true,
+     "opposite": "ecore::EAnnotation.eModelElement"
+    }
+   ],
+   "operations": [
+    {
+     "name": "getEAnnotation",
+     "type": "ecore::EAnnotation",
+     "many": false,
+     "parameters": [
+      {
+       "name": "source",
+       "type": "ecore::EString"
+      }
+     ]
+    }
+   ],
+   "subTypes": [
+    "ecore::EAnnotation",
+    "ecore::EFactory",
+    "ecore::ENamedElement"
+   ]
+  },
+  "ecore::ENamedElement": {
+   "name": "ENamedElement",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": true,
+   "interface": false,
+   "superTypes": [
+    "ecore::EModelElement"
+   ],
+   "features": [
+    {
+     "name": "name",
+     "kind": "attribute",
+     "type": "ecore::EString",
+     "lower": 0,
+     "many": false
+    }
+   ],
+   "subTypes": [
+    "ecore::EClassifier",
+    "ecore::EEnumLiteral",
+    "ecore::EPackage",
+    "ecore::ETypedElement",
+    "ecore::ETypeParameter"
+   ]
+  },
+  "ecore::EObject": {
+   "name": "EObject",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [],
+   "features": [],
+   "operations": [
+    {
+     "name": "eClass",
+     "type": "ecore::EClass",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "eIsProxy",
+     "type": "ecore::EBoolean",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "eResource",
+     "type": "ecore::EResource",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "eContainer",
+     "type": "ecore::EObject",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "eContainingFeature",
+     "type": "ecore::EStructuralFeature",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "eContainmentFeature",
+     "type": "ecore::EReference",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "eContents",
+     "type": "ecore::EEList",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "eAllContents",
+     "type": "ecore::ETreeIterator",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "eCrossReferences",
+     "type": "ecore::EEList",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "eGet",
+     "type": "ecore::EJavaObject",
+     "many": false,
+     "parameters": [
+      {
+       "name": "feature",
+       "type": "ecore::EStructuralFeature"
+      }
+     ]
+    },
+    {
+     "name": "eGet",
+     "type": "ecore::EJavaObject",
+     "many": false,
+     "parameters": [
+      {
+       "name": "feature",
+       "type": "ecore::EStructuralFeature"
+      },
+      {
+       "name": "resolve",
+       "type": "ecore::EBoolean"
+      }
+     ]
+    },
+    {
+     "name": "eSet",
+     "type": null,
+     "many": false,
+     "parameters": [
+      {
+       "name": "feature",
+       "type": "ecore::EStructuralFeature"
+      },
+      {
+       "name": "newValue",
+       "type": "ecore::EJavaObject"
+      }
+     ]
+    },
+    {
+     "name": "eIsSet",
+     "type": "ecore::EBoolean",
+     "many": false,
+     "parameters": [
+      {
+       "name": "feature",
+       "type": "ecore::EStructuralFeature"
+      }
+     ]
+    },
+    {
+     "name": "eUnset",
+     "type": null,
+     "many": false,
+     "parameters": [
+      {
+       "name": "feature",
+       "type": "ecore::EStructuralFeature"
+      }
+     ]
+    },
+    {
+     "name": "eInvoke",
+     "type": "ecore::EJavaObject",
+     "many": false,
+     "parameters": [
+      {
+       "name": "operation",
+       "type": "ecore::EOperation"
+      },
+      {
+       "name": "arguments",
+       "type": "ecore::EEList"
+      }
+     ]
+    }
+   ],
+   "subTypes": [
+    "ecore::EModelElement",
+    "ecore::EStringToStringMapEntry",
+    "ecore::EGenericType"
+   ]
+  },
+  "ecore::EOperation": {
+   "name": "EOperation",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::ETypedElement"
+   ],
+   "features": [
+    {
+     "name": "eContainingClass",
+     "kind": "reference",
+     "type": "ecore::EClass",
+     "lower": 0,
+     "many": false,
+     "readOnly": true,
+     "opposite": "ecore::EClass.eOperations"
+    },
+    {
+     "name": "eTypeParameters",
+     "kind": "reference",
+     "type": "ecore::ETypeParameter",
+     "lower": 0,
+     "many": true,
+     "containment": true
+    },
+    {
+     "name": "eParameters",
+     "kind": "reference",
+     "type": "ecore::EParameter",
+     "lower": 0,
+     "many": true,
+     "containment": true,
+     "opposite": "ecore::EParameter.eOperation"
+    },
+    {
+     "name": "eExceptions",
+     "kind": "reference",
+     "type": "ecore::EClassifier",
+     "lower": 0,
+     "many": true
+    },
+    {
+     "name": "eGenericExceptions",
+     "kind": "reference",
+     "type": "ecore::EGenericType",
+     "lower": 0,
+     "many": true,
+     "containment": true
+    }
+   ],
+   "operations": [
+    {
+     "name": "getOperationID",
+     "type": "ecore::EInt",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "isOverrideOf",
+     "type": "ecore::EBoolean",
+     "many": false,
+     "parameters": [
+      {
+       "name": "someOperation",
+       "type": "ecore::EOperation"
+      }
+     ]
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EPackage": {
+   "name": "EPackage",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::ENamedElement"
+   ],
+   "features": [
+    {
+     "name": "nsURI",
+     "kind": "attribute",
+     "type": "ecore::EString",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "nsPrefix",
+     "kind": "attribute",
+     "type": "ecore::EString",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "eFactoryInstance",
+     "kind": "reference",
+     "type": "ecore::EFactory",
+     "lower": 1,
+     "many": false,
+     "opposite": "ecore::EFactory.ePackage"
+    },
+    {
+     "name": "eClassifiers",
+     "kind": "reference",
+     "type": "ecore::EClassifier",
+     "lower": 0,
+     "many": true,
+     "containment": true,
+     "opposite": "ecore::EClassifier.ePackage"
+    },
+    {
+     "name": "eSubpackages",
+     "kind": "reference",
+     "type": "ecore::EPackage",
+     "lower": 0,
+     "many": true,
+     "containment": true,
+     "opposite": "ecore::EPackage.eSuperPackage"
+    },
+    {
+     "name": "eSuperPackage",
+     "kind": "reference",
+     "type": "ecore::EPackage",
+     "lower": 0,
+     "many": false,
+     "readOnly": true,
+     "opposite": "ecore::EPackage.eSubpackages"
+    }
+   ],
+   "operations": [
+    {
+     "name": "getEClassifier",
+     "type": "ecore::EClassifier",
+     "many": false,
+     "parameters": [
+      {
+       "name": "name",
+       "type": "ecore::EString"
+      }
+     ]
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EParameter": {
+   "name": "EParameter",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::ETypedElement"
+   ],
+   "features": [
+    {
+     "name": "eOperation",
+     "kind": "reference",
+     "type": "ecore::EOperation",
+     "lower": 0,
+     "many": false,
+     "readOnly": true,
+     "opposite": "ecore::EOperation.eParameters"
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EReference": {
+   "name": "EReference",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::EStructuralFeature"
+   ],
+   "features": [
+    {
+     "name": "containment",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "container",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "resolveProxies",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false,
+     "default": "true"
+    },
+    {
+     "name": "eOpposite",
+     "kind": "reference",
+     "type": "ecore::EReference",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "eReferenceType",
+     "kind": "reference",
+     "type": "ecore::EClass",
+     "lower": 1,
+     "many": false,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eKeys",
+     "kind": "reference",
+     "type": "ecore::EAttribute",
+     "lower": 0,
+     "many": true
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EResource": {
+   "name": "EResource",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "org.eclipse.emf.ecore.resource.Resource"
+  },
+  "ecore::EResourceSet": {
+   "name": "EResourceSet",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "org.eclipse.emf.ecore.resource.ResourceSet"
+  },
+  "ecore::EShort": {
+   "name": "EShort",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "short"
+  },
+  "ecore::EShortObject": {
+   "name": "EShortObject",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.Short"
+  },
+  "ecore::EString": {
+   "name": "EString",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "java.lang.String"
+  },
+  "ecore::EStringToStringMapEntry": {
+   "name": "EStringToStringMapEntry",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::EObject"
+   ],
+   "features": [
+    {
+     "name": "key",
+     "kind": "attribute",
+     "type": "ecore::EString",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "value",
+     "kind": "attribute",
+     "type": "ecore::EString",
+     "lower": 0,
+     "many": false
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::EStructuralFeature": {
+   "name": "EStructuralFeature",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": true,
+   "interface": false,
+   "superTypes": [
+    "ecore::ETypedElement"
+   ],
+   "features": [
+    {
+     "name": "changeable",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false,
+     "default": "true"
+    },
+    {
+     "name": "volatile",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "transient",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "defaultValueLiteral",
+     "kind": "attribute",
+     "type": "ecore::EString",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "defaultValue",
+     "kind": "attribute",
+     "type": "ecore::EJavaObject",
+     "lower": 0,
+     "many": false,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "unsettable",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "derived",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "eContainingClass",
+     "kind": "reference",
+     "type": "ecore::EClass",
+     "lower": 0,
+     "many": false,
+     "readOnly": true,
+     "opposite": "ecore::EClass.eStructuralFeatures"
+    }
+   ],
+   "operations": [
+    {
+     "name": "getFeatureID",
+     "type": "ecore::EInt",
+     "many": false,
+     "parameters": []
+    },
+    {
+     "name": "getContainerClass",
+     "type": "ecore::EJavaClass",
+     "many": false,
+     "parameters": []
+    }
+   ],
+   "subTypes": [
+    "ecore::EAttribute",
+    "ecore::EReference"
+   ]
+  },
+  "ecore::ETreeIterator": {
+   "name": "ETreeIterator",
+   "package": "ecore",
+   "kind": "datatype",
+   "instanceClassName": "org.eclipse.emf.common.util.TreeIterator"
+  },
+  "ecore::ETypeParameter": {
+   "name": "ETypeParameter",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": false,
+   "interface": false,
+   "superTypes": [
+    "ecore::ENamedElement"
+   ],
+   "features": [
+    {
+     "name": "eBounds",
+     "kind": "reference",
+     "type": "ecore::EGenericType",
+     "lower": 0,
+     "many": true,
+     "containment": true
+    }
+   ],
+   "subTypes": []
+  },
+  "ecore::ETypedElement": {
+   "name": "ETypedElement",
+   "package": "ecore",
+   "kind": "class",
+   "abstract": true,
+   "interface": false,
+   "superTypes": [
+    "ecore::ENamedElement"
+   ],
+   "features": [
+    {
+     "name": "ordered",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false,
+     "default": "true"
+    },
+    {
+     "name": "unique",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false,
+     "default": "true"
+    },
+    {
+     "name": "lowerBound",
+     "kind": "attribute",
+     "type": "ecore::EInt",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "upperBound",
+     "kind": "attribute",
+     "type": "ecore::EInt",
+     "lower": 0,
+     "many": false,
+     "default": "1"
+    },
+    {
+     "name": "many",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "required",
+     "kind": "attribute",
+     "type": "ecore::EBoolean",
+     "lower": 0,
+     "many": false,
+     "derived": true,
+     "readOnly": true
+    },
+    {
+     "name": "eType",
+     "kind": "reference",
+     "type": "ecore::EClassifier",
+     "lower": 0,
+     "many": false
+    },
+    {
+     "name": "eGenericType",
+     "kind": "reference",
+     "type": "ecore::EGenericType",
+     "lower": 0,
+     "many": false,
+     "containment": true
+    }
+   ],
+   "subTypes": [
+    "ecore::EOperation",
+    "ecore::EParameter",
+    "ecore::EStructuralFeature"
+   ]
+  }
+ }
+}
