@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sum-of-exchanges-threshold
+expected_outcome: |
+  An aql: query that sums per component and compares correctly: ->sum() returns a Long, so it must be compared with a Long (5.toLong()) or the counts flattened and counted with ->size(). 6 components on the IFE sample.

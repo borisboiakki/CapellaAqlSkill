@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vsm-precondition
+expected_outcome: |
+  An aql: Boolean expression where self is the candidate logical component (not the view or the container): not self.actor and allocated functions and component ports not empty. True for Media Server and Cabin Screen; false for Aircraft (actor), Seat TV Core Interactions Manager (no port) and Seat TV Interactions Manager (no function).

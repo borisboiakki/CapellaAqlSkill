@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: title-block-element-and-layer
+expected_outcome: |
+  An aql: expression where self is the diagram descriptor: self.target is the element, its eContainer(cs::BlockArchitecture) the layer: 'IFE System - Logical Architecture' for IFE's LAB diagrams.

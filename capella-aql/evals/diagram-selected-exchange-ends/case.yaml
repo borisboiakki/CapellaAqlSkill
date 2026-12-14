@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: diagram-selected-exchange-ends
+expected_outcome: |
+  An aql: query that starts from the diagram edge (self.target is the functional exchange), goes from its source and target ports to the functions that own them: 'Store Digital Media -> Prepare Broadcasts'.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: interpreter-one-line-actors
+expected_outcome: |
+  An aql: query whose result is one String: ->sep(' / ') alone gives a list of names and separators in the Interpreter, so ->toString() (or a fold) is needed. 'Aircraft / Cabin Crew / Ground Operator / Passenger'.

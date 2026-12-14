@@ -182,6 +182,114 @@
     "The query starts from the diagram element: it reads self.target (the part shown by the box), then .type for the component",
     "Evaluated on the IFE sample with self.target = the part of Seat TV Core Interactions Manager, the query gives exactly the 4 functions Retrieve VOD Movie Data, Start/Resume Service, Process VOD Movie Controls and Handle VOD Service Activation and Interruption"
    ]
+  },
+  "sum-of-exchanges-threshold": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": null,
+   "mode": "set",
+   "expected": [
+    "Media Server",
+    "Streaming Server",
+    "Seat TV Core Interactions Manager",
+    "Seat TV Airline-Specific Interactions Manager",
+    "Cabin Terminal Airline-Specific Interactions Manager",
+    "Passenger"
+   ],
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "query.txt starts with the aql: prefix",
+    "Evaluated on the IFE sample with self = the model root, the query gives exactly the 6 components Media Server, Streaming Server, Seat TV Core Interactions Manager, Seat TV Airline-Specific Interactions Manager, Cabin Terminal Airline-Specific Interactions Manager and Passenger"
+   ]
+  },
+  "interpreter-one-line-actors": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": null,
+   "mode": "string",
+   "expected": "Aircraft / Cabin Crew / Ground Operator / Passenger",
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "query.txt starts with the aql: prefix",
+    "Evaluated on the IFE sample with self = the model root, the result is one String (not a list): Aircraft / Cabin Crew / Ground Operator / Passenger"
+   ]
+  },
+  "diagram-selected-exchange-ends": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": "self.eAllContents(la::LogicalArchitecture)->first().eAllContents(fa::FunctionalExchange)->select(e | e.name = 'Media Files')",
+   "substitute": {
+    "self.target": "self"
+   },
+   "mode": "text",
+   "expected": "Store Digital Media -> Prepare Broadcasts",
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel (self.target read as the exchange) with no error",
+    "The query reads self.target (the functional exchange the edge shows)",
+    "Evaluated on the IFE sample with self.target = the functional exchange Media Files, the query gives the text Store Digital Media -> Prepare Broadcasts"
+   ]
+  },
+  "vsm-precondition": {
+   "context": "diagram",
+   "prefix": "aql:",
+   "self": null,
+   "mode": "text",
+   "per_self": [
+    [
+     "self.eAllContents(la::LogicalComponent)->select(c | c.name = 'Media Server')",
+     "true"
+    ],
+    [
+     "self.eAllContents(la::LogicalComponent)->select(c | c.name = 'Cabin Screen')",
+     "true"
+    ],
+    [
+     "self.eAllContents(la::LogicalComponent)->select(c | c.name = 'Aircraft')",
+     "false"
+    ],
+    [
+     "self.eAllContents(la::LogicalComponent)->select(c | c.name = 'Seat TV Core Interactions Manager')",
+     "false"
+    ],
+    [
+     "self.eAllContents(la::LogicalComponent)->select(c | c.name = 'Seat TV Interactions Manager')",
+     "false"
+    ]
+   ],
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "query.txt starts with the aql: prefix",
+    "Evaluated on the IFE sample with self = each candidate, the expression gives true for Media Server and Cabin Screen, and false for Aircraft, Seat TV Core Interactions Manager and Seat TV Interactions Manager"
+   ]
+  },
+  "title-block-element-and-layer": {
+   "context": "title-block",
+   "prefix": "aql:",
+   "self": "self.eAllContents(la::LogicalComponent)->select(c | c.name = 'IFE System')",
+   "substitute": {
+    "self.target": "self"
+   },
+   "mode": "text",
+   "expected": "IFE System - Logical Architecture",
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel (self.target read as the element) with no error",
+    "The query reads self.target (the element the diagram is created on), not self, for the element",
+    "Evaluated on the IFE sample with self.target = the logical component IFE System, the expression gives IFE System - Logical Architecture"
+   ]
+  },
+  "m2doc-diagram-images": {
+   "context": "m2doc-template",
+   "prefix": "{m:",
+   "self": null,
+   "self_type": "capellamodeller::SystemEngineering",
+   "mode": "text",
+   "expected": null,
+   "graders": [
+    "Static check: every {m:...} expression of the template passes AQL 7.0.0 type validation in M2Doc (aql_check.py, self = SystemEngineering, loop variables typed by their collection) with no error or warning",
+    "The template selects the diagrams by their description name 'Logical Architecture Blank' with an M2Doc Sirius service (representationByDescriptionName or asImageByRepresentationDescriptionName)",
+    "Each diagram is inserted as an image (asImage() or asImageByRepresentationDescriptionName)",
+    "answer.md says that the generation configuration needs the SiriusSession option (the session's .aird)"
+   ]
   }
  }
 }

@@ -396,14 +396,14 @@ self.allocatedFunctions
 **Self:** a component box selected in an architecture diagram (LAB, SAB, PAB).
 
 ```aql
-self.target.type.allocatedFunctions
+self.target.type->filter(cs::Component).allocatedFunctions
 ```
 
 - In an architecture diagram a component box represents a `cs::Part`; `type` is the component.
   In a breakdown diagram the box targets the component itself: use `self.target.allocatedFunctions`.
-- The Interpreter view accepts it; diagram definitions and M2Doc validate types and report
-  "Feature allocatedFunctions not found in EClass Type": write
-  `self.target.type->filter(cs::Component).allocatedFunctions` there.
+- `type` is declared as the abstract `Type`: without `->filter(cs::Component)` the Interpreter
+  view still gives the result, but diagram definitions and M2Doc validate types and report
+  "Feature allocatedFunctions not found in EClass Type". Keep the filter so the query works everywhere.
 
 Runs only in Capella (needs a diagram selection).
 

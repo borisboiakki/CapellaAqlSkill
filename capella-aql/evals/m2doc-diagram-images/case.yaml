@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: m2doc-diagram-images
+expected_outcome: |
+  M2Doc tags that find IFE System and insert its LAB diagrams with an M2Doc Sirius service, e.g. {m:for d | <IFE System>.representationByDescriptionName('Logical Architecture Blank')}{m:d.asImage()}{m:endfor}, or asImageByRepresentationDescriptionName; the generation needs the SiriusSession option.
