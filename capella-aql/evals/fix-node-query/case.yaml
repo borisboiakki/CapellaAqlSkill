@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fix-node-query
+expected_outcome: |
+  A corrected aql: query (pa::PhysicalComponent, ->select, pa::PhysicalComponentNature::NODE) giving the 25 node components, and an explanation of the three mistakes.

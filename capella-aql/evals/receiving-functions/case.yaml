@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: receiving-functions
+expected_outcome: |
+  An aql: query from the selected function that follows its outgoing functional exchanges to the target port and up to the function that owns it: Retrieve VOD Movie Data and Process VOD Movie Controls.

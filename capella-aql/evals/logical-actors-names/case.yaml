@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: logical-actors-names
+expected_outcome: |
+  An aql: query for the Interpreter that returns the names of the 4 logical actors: Passenger, Cabin Crew, Aircraft, Ground Operator (logical components with actor = true; there is no Actor class in Capella 7).

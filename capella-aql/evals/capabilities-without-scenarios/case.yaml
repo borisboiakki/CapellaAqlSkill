@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: capabilities-without-scenarios
+expected_outcome: |
+  An aql: query over ctx::Capability returning those without owned scenarios: 9 capabilities on the IFE sample.

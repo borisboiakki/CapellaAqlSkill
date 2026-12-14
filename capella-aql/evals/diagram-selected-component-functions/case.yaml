@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: diagram-selected-component-functions
+expected_outcome: |
+  An aql: query that starts from the diagram element: self.target is the part, self.target.type the component (narrowed to a component), then its allocated functions: Retrieve VOD Movie Data, Start/Resume Service, Process VOD Movie Controls, Handle VOD Service Activation and Interruption.

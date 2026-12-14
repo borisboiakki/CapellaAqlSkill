@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: component-with-most-functions
+expected_outcome: |
+  An aql: query that returns the logical component with the most allocated functions; on the IFE sample: Aircraft, with 7 functions.

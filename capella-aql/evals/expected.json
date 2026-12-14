@@ -1,0 +1,187 @@
+{
+ "model": "In-Flight Entertainment System.capella",
+ "cases": {
+  "logical-actors-names": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": null,
+   "mode": "set",
+   "expected": [
+    "Passenger",
+    "Cabin Crew",
+    "Aircraft",
+    "Ground Operator"
+   ],
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "query.txt starts with the aql: prefix",
+    "Evaluated on the IFE sample with self = the model root, the query gives exactly the 4 names Passenger, Cabin Crew, Aircraft and Ground Operator (any order)"
+   ]
+  },
+  "count-node-physical-components": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": null,
+   "mode": "count",
+   "expected": 25,
+   "enum_literal": true,
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "query.txt starts with the aql: prefix",
+    "Evaluated on the IFE sample with self = the model root, the query gives 25",
+    "The query compares the nature with the enumeration literal pa::PhysicalComponentNature::NODE (or converts it to a string first), not directly with a string"
+   ]
+  },
+  "receiving-functions": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": "self.eAllContents(la::LogicalFunction)->select(f | f.name = 'Capture VOD Selections')",
+   "mode": "set",
+   "expected": [
+    "Retrieve VOD Movie Data",
+    "Process VOD Movie Controls"
+   ],
+   "dedupe": true,
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "query.txt starts with the aql: prefix",
+    "Evaluated on the IFE sample with self = the logical function Capture VOD Selections, the query gives the function names Retrieve VOD Movie Data and Process VOD Movie Controls and no other name (duplicates allowed)"
+   ]
+  },
+  "component-with-most-functions": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": null,
+   "mode": "first",
+   "expected": "Aircraft",
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "Evaluated on the IFE sample with self = the model root, the query gives Aircraft (as the single result, or as the first element)",
+    "answer.md says that the component is Aircraft, with 7 allocated functions"
+   ]
+  },
+  "unallocated-physical-functions": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": null,
+   "mode": "set",
+   "expected": [
+    "PF8",
+    "PF9"
+   ],
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "query.txt starts with the aql: prefix",
+    "Evaluated on the IFE sample with self = the model root, the query gives exactly PF8 and PF9 (names or elements)"
+   ]
+  },
+  "component-exchanges-other-end": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": "self.eAllContents(la::LogicalComponent)->select(c | c.name = 'Media Server')",
+   "mode": "contains",
+   "expected": [
+    "Seat TV Interactions Manager",
+    "Cabin Terminal Interactions Manager"
+   ],
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "query.txt starts with the aql: prefix",
+    "Evaluated on the IFE sample with self = the logical component Media Server, the result covers the 2 component exchanges and names Seat TV Interactions Manager and Cabin Terminal Interactions Manager"
+   ]
+  },
+  "capabilities-without-scenarios": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": null,
+   "mode": "set",
+   "expected": [
+    "Provide Video Gaming Services",
+    "Provide Wi-Fi Connectivity Service",
+    "Provide Satellite and Internal Telephony Services",
+    "Provide Moving-Map Services",
+    "Provide Audio Entertainment Services",
+    "Provide Personal Device Connectivity",
+    "Provide Testing Interface",
+    "Provide Configuration Means",
+    "Update Entertainment Offer"
+   ],
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "query.txt starts with the aql: prefix",
+    "Evaluated on the IFE sample with self = the model root, the query gives exactly the 9 capabilities without scenario (Provide Video Gaming Services, Provide Wi-Fi Connectivity Service, Provide Satellite and Internal Telephony Services, Provide Moving-Map Services, Provide Audio Entertainment Services, Provide Personal Device Connectivity, Provide Testing Interface, Provide Configuration Means, Update Entertainment Offer)"
+   ]
+  },
+  "fix-node-query": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": null,
+   "mode": "set",
+   "expected": [
+    "IMPLEMENTATION PCs",
+    "Video Server Unit",
+    "VSU Hard Disk",
+    "VSU Processor",
+    "Ethernet Switches",
+    "Private Video Display Unit",
+    "PVDU Processor",
+    "PVDU MPEG Decoder",
+    "PVDU Screen",
+    "PVDU Audio Processing Unit",
+    "BUS",
+    "Digital Analog Converter",
+    "Passenger Remote Control",
+    "Cabin Management Unit",
+    "CMU Processor",
+    "CMU Touch Screen",
+    "Media Loading Unit",
+    "Application Server HW / SW",
+    "ASU Processor",
+    "Cabin Screen Video Splitter",
+    "Cabin Video Display Unit",
+    "Passenger",
+    "Crew",
+    "Aircraft",
+    "Maintenance operator"
+   ],
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "Evaluated on the IFE sample with self = the model root, the query gives the names of the 25 node physical components (actors included)",
+    "answer.md names the three mistakes of the original query: the type needs its package (pa::PhysicalComponent), select on a collection needs '->', and the nature must be compared with the enumeration literal, not the string 'NODE'"
+   ]
+  },
+  "m2doc-actor-list": {
+   "context": "m2doc",
+   "prefix": "{m:",
+   "self": null,
+   "mode": "text",
+   "expected": "Aircraft, Cabin Crew, Ground Operator, Passenger",
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel with no error",
+    "query.txt is an M2Doc expression written {m:...}, without the aql: prefix",
+    "Evaluated on the IFE sample with self = the model root, the expression gives the text Aircraft, Cabin Crew, Ground Operator, Passenger",
+    "The expression uses no Capella Java service (such as isActor()), which M2Doc does not have"
+   ]
+  },
+  "diagram-selected-component-functions": {
+   "context": "interpreter",
+   "prefix": "aql:",
+   "self": "self.eAllContents(cs::Part)->select(p | p.name = 'Seat TV Core Interactions Manager')",
+   "substitute": {
+    "self.target": "self"
+   },
+   "mode": "set",
+   "expected": [
+    "Retrieve VOD Movie Data",
+    "Start/Resume Service",
+    "Process VOD Movie Controls",
+    "Handle VOD Service Activation and Interruption"
+   ],
+   "graders": [
+    "query.txt holds one AQL expression, with the prefix its context needs, that parses and passes AQL 7.0.0 validation on the Capella metamodel (self.target read as the part) with no error",
+    "The query starts from the diagram element: it reads self.target (the part shown by the box), then .type for the component",
+    "Evaluated on the IFE sample with self.target = the part of Seat TV Core Interactions Manager, the query gives exactly the 4 functions Retrieve VOD Movie Data, Start/Resume Service, Process VOD Movie Controls and Handle VOD Service Activation and Interruption"
+   ]
+  }
+ }
+}

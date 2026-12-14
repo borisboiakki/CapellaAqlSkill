@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: component-exchanges-other-end
+expected_outcome: |
+  An aql: query from the selected component that goes through its component ports to their component exchanges and gives, for each, the component at the other end: Seat TV Interactions Manager and Cabin Terminal Interactions Manager.

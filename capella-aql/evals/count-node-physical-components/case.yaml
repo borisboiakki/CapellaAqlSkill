@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: count-node-physical-components
+expected_outcome: |
+  An aql: query that counts the physical components whose nature is NODE (pa::PhysicalComponentNature::NODE, not the string 'NODE'): 25 on the IFE sample.
