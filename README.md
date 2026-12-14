@@ -143,5 +143,6 @@ run without Java.
    (`capella-aql/verification/phase4-checks.md`)
 5. 🔄 **Evaluations**: 10 prompts with expected results on the IFE sample (`capella-aql/evals/`),
    graded by running each answer's query (`scripts/grade_evals.py`). Iteration 1: 97% with the
-   skill, 87% without (`capella-aql/evals/results-iteration-1.md`); harder cases to come
+   skill, 87% without (`capella-aql/evals/results-iteration-1.md`). Iteration 2, harder cases:
+   100% with the skill, 54% without (`capella-aql/evals/results-iteration-2.md`)
 6. Packaging and release

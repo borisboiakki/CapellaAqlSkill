@@ -298,6 +298,8 @@ class Services:
             self.aql.setdefault(name, []).append(
                 {"name": name, "receiver": "Long", "params": [{"name": "r", "type": "Long"}] * nparams,
                  "returns": ret, "cls": "NumberServices"})
+        for s in self.aql.get("toLong", []):
+            s["returns"] = "Long"  # the index writes Integer; at run time it is a Long (checked with the runner)
         cap = json.loads((DATA / "capella-services.json").read_text(encoding="utf-8"))
         self.capella: dict[str, list[dict]] = cap["services"]
         m2 = json.loads((DATA / "m2doc-services.json").read_text(encoding="utf-8"))

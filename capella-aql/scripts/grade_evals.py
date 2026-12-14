@@ -124,7 +124,11 @@ def static_problems(q, check):
                 loopvars[m.group(1)] = ("viewpoint::DRepresentation" if "representationByDescriptionName" in m.group(2)
                                         else None)
                 exprs.append(m.group(2))
-            elif tag in ("endfor", "endif", "else") or tag.startswith("if ") or tag.startswith("elseif "):
+            elif re.match(r"^let\s+(\w+)\s*=", tag):
+                m = re.match(r"^let\s+(\w+)\s*=\s*(.*)$", tag, re.S)
+                loopvars[m.group(1)] = None
+                exprs.append(m.group(2))
+            elif tag in ("endfor", "endlet", "endif", "else") or tag.startswith("if ") or tag.startswith("elseif "):
                 exprs.append(tag[3:] if tag.startswith("if ") else None)
             else:
                 exprs.append(tag)
@@ -152,6 +156,8 @@ def runs_of(case_dir):
             continue
         subs = sorted(glob.glob(os.path.join(cdir, "run-*")))
         for r in subs or [cdir]:
+            if not os.path.isdir(os.path.join(r, "outputs")) or not os.listdir(os.path.join(r, "outputs")):
+                continue  # a run that never started (e.g. stopped by a usage limit)
             yield os.path.relpath(r, os.path.dirname(case_dir)), r
 
 

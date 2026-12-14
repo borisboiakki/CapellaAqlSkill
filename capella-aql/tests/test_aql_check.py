@@ -144,6 +144,7 @@ class Checker(unittest.TestCase):
             "let n = self.eAllContents(la::LogicalFunction)->size() in n * 2 + 1",
             "self.eAllContents(la::LogicalComponent).name->sep(', ')->toString()",
             "Sequence{1, 2}->sum() = 3.toLong()",
+            "Sequence{1, 2}->sum() > 5.toLong()",
             "5.0 / 2.0 > 1.5",
         ):
             with self.subTest(expr=expr):
