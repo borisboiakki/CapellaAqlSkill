@@ -1,6 +1,6 @@
 ---
 name: capella-aql
-description: Write, explain and fix AQL (Acceleo Query Language) queries for Eclipse Capella 7.0 and 7.1 models, as used in the Sirius Interpreter view, diagram title blocks, diagram definitions (filters, styles, labels), the semantic browser (capella: queries) and M2Doc document templates. Use whenever the user asks for an AQL / aql: expression or an M2Doc {m:...} expression, wants to query, count, filter or list Capella model elements (components, functions, exchanges, capabilities, chains, ports, requirements…), or has an AQL query that fails in Capella.
+description: Write, explain and fix AQL (Acceleo Query Language) queries for Eclipse Capella 7.0 and 7.1 models, as used in the Sirius Interpreter view, diagram title blocks, diagram definitions (filters, styles, labels), the semantic browser (capella queries) and M2Doc document templates. Use whenever the user asks for an AQL expression (aql prefix) or an M2Doc {m:...} expression, wants to query, count, filter or list Capella model elements (components, functions, exchanges, capabilities, chains, ports, requirements…), or has an AQL query that fails in Capella.
 ---
 
 # Capella AQL

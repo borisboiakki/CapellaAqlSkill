@@ -17,6 +17,9 @@ Copy or link the `capella-aql/` folder into a skills directory:
 | Claude Code | `.claude/skills/capella-aql/` | `~/.claude/skills/capella-aql/` |
 | opencode | `.opencode/skills/capella-aql/` (also reads `.claude/skills/`) | `~/.config/opencode/skills/capella-aql/` |
 
+You can also download `capella-aql.skill` from the release (a zip of the skill folder) and unzip it
+into one of these directories. For Claude.ai or Claude Desktop, upload that file in Settings, Skills.
+
 The folder name must stay `capella-aql` (it matches the `name` in `SKILL.md`).
 The lookup, static check and doc scripts need Python 3.9+ and nothing else. The optional offline AQL runner
 (`scripts/aql_runner.py`) also needs a JDK 17+ and a local Capella 7.0/7.1 installation, whose jars it uses
@@ -141,8 +144,36 @@ run without Java.
    metamodel names, services by context, Capella traps) in pure Python, which agrees with AQL's
    validator on 856 tested and mutated queries; 7 M2Doc checks passed in Capella 7.1.1
    (`capella-aql/verification/phase4-checks.md`)
-5. 🔄 **Evaluations**: 10 prompts with expected results on the IFE sample (`capella-aql/evals/`),
+5. ✅ **Evaluations**: 10 prompts with expected results on the IFE sample (`capella-aql/evals/`),
    graded by running each answer's query (`scripts/grade_evals.py`). Iteration 1: 97% with the
    skill, 87% without (`capella-aql/evals/results-iteration-1.md`). Iteration 2, harder cases:
    100% with the skill, 54% without (`capella-aql/evals/results-iteration-2.md`)
-6. Packaging and release
+6. ✅ **Packaging and release**: `capella-aql.skill` (see [CHANGELOG.md](CHANGELOG.md))
+
+## Coverage and known limits
+
+- Capella 7.0.x and 7.1.x (same metamodel), AQL 7.0.0, M2Doc 4.0.2. Not checked on Capella 6.x or 7.2+:
+  the metamodel and AQL version may differ there; rebuild the data with the steps above.
+- The semantic browser runs Java queries, not AQL: the skill only lists them.
+- Queries that depend on a diagram (title blocks, VSM expressions, diagram definitions) cannot be run
+  offline; the static checker and the documented contexts cover them, and a few were confirmed by hand in
+  Capella 7.1.1 (`capella-aql/verification/`). M2Doc diagram insertion needs the `SiriusSession` option.
+- The offline runner needs a JDK and a local Capella install; without them the agent still has the lookup
+  tool and the static checker.
+- Evaluation results are from a small set (16 prompts, one run each): they show a clear trend, not a
+  precise percentage.
+
+## Tests and checks
+
+```bash
+(cd capella-aql && python3 -m unittest discover -s tests)   # no Java needed
+python3 capella-aql/scripts/check_docs.py
+```
+The scripts that need the runner and a model are listed under "Rebuilding the other generated references".
+
+## Build the .skill file
+
+```bash
+python -m scripts.package_skill capella-aql dist   # run from the skill-creator folder
+```
+The package leaves out `evals/` and the Python caches.
