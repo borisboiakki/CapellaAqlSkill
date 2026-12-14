@@ -137,7 +137,7 @@ run without Java.
    The runner now computes derived features with Capella's own Java helpers
 4. ✅ **Validation without Java**: `scripts/aql_check.py`, a static check of a query (syntax, types,
    metamodel names, services by context, Capella traps) in pure Python, which agrees with AQL's
-   validator on 856 tested and mutated queries; M2Doc checks to run in Capella:
-   `capella-aql/verification/phase4-checks.md`
+   validator on 856 tested and mutated queries; 7 M2Doc checks passed in Capella 7.1.1
+   (`capella-aql/verification/phase4-checks.md`)
 5. Evaluations: prompts with expected queries, with vs without the skill
 6. Packaging and release
