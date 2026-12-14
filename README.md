@@ -46,6 +46,7 @@ capella-aql/
     check_examples.py              runs the aql examples of the references through the runner
     check_recipes.py               runs the recipes and compares with their expected IFE results
     check_aql_check.py             compares aql_check.py with AQL's validator (needs the runner)
+    grade_evals.py                 grades eval runs by running their queries on the IFE sample
     check_derivation_overrides.py  checks the AQL equivalents of derived features against Capella
     build_metamodel_index.py       Ecore -> data/metamodel.json
     generate_metamodel_docs.py     metamodel.json -> references/metamodel/
@@ -58,6 +59,7 @@ capella-aql/
   tools/aql-runner/                Java sources of the offline runner (see its README)
   data/                            generated indexes (metamodel, Ecore, services, queries)
   tests/                           unit tests of the static checker + AQL's recorded verdicts
+  evals/                           eval prompts, expected results (expected.json), results per iteration
   verification/                    queries to run in Capella to confirm the documented behaviour
 ```
 
@@ -139,5 +141,7 @@ run without Java.
    metamodel names, services by context, Capella traps) in pure Python, which agrees with AQL's
    validator on 856 tested and mutated queries; 7 M2Doc checks passed in Capella 7.1.1
    (`capella-aql/verification/phase4-checks.md`)
-5. Evaluations: prompts with expected queries, with vs without the skill
+5. 🔄 **Evaluations**: 10 prompts with expected results on the IFE sample (`capella-aql/evals/`),
+   graded by running each answer's query (`scripts/grade_evals.py`). Iteration 1: 97% with the
+   skill, 87% without (`capella-aql/evals/results-iteration-1.md`); harder cases to come
 6. Packaging and release
