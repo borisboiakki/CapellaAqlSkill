@@ -1,0 +1,49 @@
+name: Release
+
+# Runs when a tag like v1.0.0 is pushed: tests, builds capella-aql.skill, publishes a GitHub release.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Unit tests (no Java needed)
+        run: cd capella-aql && python3 -m unittest discover -s tests
+
+      - name: Check the names quoted in the references
+        run: python3 capella-aql/scripts/check_docs.py
+
+      - name: Build the .skill file
+        run: python3 tools/package_skill.py dist
+
+      - name: Smoke test the package from a clean copy
+        run: |
+          mkdir /tmp/clean && unzip -q dist/capella-aql.skill -d /tmp/clean
+          cd /tmp/clean/capella-aql
+          python3 scripts/aql_check.py --context interpreter --self la::LogicalComponent "self.name"
+          python3 scripts/lookup.py class la::LogicalComponent > /dev/null
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          # notes: the CHANGELOG section of this version, if there is one
+          awk -v v="$VERSION" '$0 ~ "^## "v"$" {f=1; next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "capella-aql $VERSION" > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/capella-aql.skill \
+            --title "capella-aql $VERSION" --notes-file notes.md
