@@ -43,7 +43,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           # notes: the CHANGELOG section of this version, if there is one
-          awk -v v="$VERSION" '$0 ~ "^## "v"$" {f=1; next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          awk -v v="$VERSION" '$0 ~ "^## "v"$" {f=1; next} /^## [^#]/{f=0} f' CHANGELOG.md > notes.md
           [ -s notes.md ] || echo "capella-aql $VERSION" > notes.md
           gh release create "$GITHUB_REF_NAME" dist/capella-aql.skill \
             --title "capella-aql $VERSION" --notes-file notes.md

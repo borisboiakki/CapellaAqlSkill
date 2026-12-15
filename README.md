@@ -177,3 +177,7 @@ The scripts that need the runner and a model are listed under "Rebuilding the ot
 python -m scripts.package_skill capella-aql dist   # run from the skill-creator folder
 ```
 The package leaves out `evals/` and the Python caches.
+
+Releases are automatic: pushing a tag such as `v1.0.1` runs `.github/workflows/release.yml`, which runs the
+unit tests, builds `capella-aql.skill` with `tools/package_skill.py` (needs PyYAML) and attaches it to a
+GitHub release, using the matching `## 1.0.1` section of `CHANGELOG.md` as the notes.
